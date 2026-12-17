@@ -1,0 +1,15 @@
+{
+  "name": "@tringplay/features",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.4",
+    "lucide-react": "^1.84.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3"
+  }
+}

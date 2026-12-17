@@ -1,0 +1,20 @@
+{
+  "colors": {
+    "background": "#090a0d",
+    "foreground": "#f4f5f7",
+    "card": "#13151a",
+    "card-foreground": "#f4f5f7",
+    "secondary": "#1a1d24",
+    "secondary-foreground": "#f4f5f7",
+    "muted-foreground": "#8b909c",
+    "primary": "#e32652",
+    "primary-foreground": "#ffffff",
+    "destructive": "#e5333a",
+    "destructive-foreground": "#ffffff",
+    "warning": "#f2b233",
+    "warning-foreground": "#1a1300",
+    "border": "#22252d",
+    "ring": "#e32652"
+  },
+  "radius": "0.5rem"
+}

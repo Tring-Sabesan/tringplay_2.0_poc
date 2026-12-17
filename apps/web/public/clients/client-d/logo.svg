@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="40" viewBox="0 0 168 40" role="img" aria-label="ArenaPlay">
+  <rect x="1" y="5" width="30" height="30" rx="7" fill="#c6f432"/>
+  <path d="M12 12l16 8-16 8z" fill="#0a0e13"/>
+  <text x="40" y="26" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="19" font-weight="800" fill="#f4f7fa" letter-spacing="-0.3">Arena<tspan fill="#c6f432">Play</tspan></text>
+</svg>

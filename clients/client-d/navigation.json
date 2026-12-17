@@ -1,0 +1,22 @@
+{
+  "items": [
+    { "id": "home", "label": "Home", "href": "/home", "order": 1 },
+    { "id": "live", "label": "Live", "href": "/watch", "order": 2, "content": { "kind": "live" } },
+    { "id": "guide", "label": "TV Guide", "href": "/epg", "order": 2.5 },
+    {
+      "id": "top-stories",
+      "label": "Highlights",
+      "href": "/top-stories",
+      "order": 3,
+      "content": { "kind": "video" }
+    },
+    { "id": "shows", "label": "Series", "href": "/series", "order": 4 },
+    {
+      "id": "sport",
+      "label": "Football",
+      "href": "/sport",
+      "order": 5,
+      "content": { "category": "Football" }
+    }
+  ]
+}

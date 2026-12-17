@@ -1,0 +1,251 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Default design tokens. Per-client values are injected from clients/<id>/theme.json. */
+:root {
+  --background: #090a0d;
+  --foreground: #f4f5f7;
+  --card: #13151a;
+  --card-foreground: #f4f5f7;
+  --popover: #13151a;
+  --popover-foreground: #f4f5f7;
+  --primary: #4ea1ff;
+  --primary-foreground: #ffffff;
+  --secondary: #1a1d24;
+  --secondary-foreground: #f4f5f7;
+  --muted: #1a1d24;
+  --muted-foreground: #8b909c;
+  --accent: #1a1d24;
+  --accent-foreground: #f4f5f7;
+  --destructive: #e5333a;
+  --destructive-foreground: #ffffff;
+  --warning: #f2b233;
+  --warning-foreground: #1a1300;
+  --border: #22252d;
+  --input: #22252d;
+  --ring: #4ea1ff;
+  --radius: 0.5rem;
+  --sky: #4ea1ff;
+  --coral: #ff7a59;
+  --sun: #f2b233;
+  --mint: #5eead4;
+  --font-family-heading: var(--font-family-sans);
+  --font-family-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-family-mono: ui-monospace, monospace;
+}
+
+@source "../../../../packages";
+
+@custom-variant dark (&:is(.dark *));
+/* Per-component looks: `<component>-<keyword>:` applies when client.json `ui.<component>` is that keyword (data-ui-<component> on <html>). */
+@custom-variant header-tabs (&:where([data-ui-header="tabs"] *));
+@custom-variant header-pills (&:where([data-ui-header="pills"] *));
+@custom-variant header-bold (&:where([data-ui-header="bold"] *));
+@custom-variant card-play (&:where([data-ui-card="play"] *));
+@custom-variant card-glass (&:where([data-ui-card="glass"] *));
+@custom-variant card-soft (&:where([data-ui-card="soft"] *));
+@custom-variant card-panel (&:where([data-ui-card="panel"] *));
+@custom-variant rail-edge (&:where([data-ui-rail="edge"] *));
+@custom-variant rail-roomy (&:where([data-ui-rail="roomy"] *));
+@custom-variant heading-inline (&:where([data-ui-heading="inline"] *));
+@custom-variant top10-tag (&:where([data-ui-top10="tag"] *));
+@custom-variant footer-filled (&:where([data-ui-footer="filled"] *));
+@custom-variant hero-playful (&:where([data-ui-hero="playful"] *));
+
+/* Map design tokens (tokens.css) to Tailwind utilities, e.g. `bg-primary`, `rounded-lg`. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sky: var(--sky);
+  --color-coral: var(--coral);
+  --color-sun: var(--sun);
+  --color-mint: var(--mint);
+
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+  --font-heading: var(--font-family-heading);
+
+  --animate-fade-in-up: fade-in-up 0.5s ease both;
+  --animate-progress-fill: progress-fill 7s linear forwards;
+  --animate-live-pulse: live-pulse 1.8s infinite;
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes progress-fill {
+    to {
+      width: 100%;
+    }
+  }
+  @keyframes live-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--destructive) 60%, transparent);
+    }
+    70% {
+      box-shadow: 0 0 0 7px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+  /* ui.background "aurora": soft glows from the theme colours behind the whole page. */
+  [data-ui-background="aurora"] body {
+    background-image:
+      radial-gradient(
+        60rem 36rem at 6% -8%,
+        color-mix(in oklab, var(--primary) 24%, transparent),
+        transparent 65%
+      ),
+      radial-gradient(
+        50rem 32rem at 98% 2%,
+        color-mix(in oklab, var(--sky) 22%, transparent),
+        transparent 65%
+      ),
+      radial-gradient(
+        46rem 30rem at 50% 108%,
+        color-mix(in oklab, var(--mint) 14%, transparent),
+        transparent 70%
+      );
+    background-attachment: fixed;
+  }
+}
+
+/* Page transitions (React <ViewTransition>, driven by Link `transitionTypes`). See nav-transition.ts. */
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes vt-slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+::view-transition-old(.nav-forward) {
+  --slide-offset: -48px;
+  animation:
+    160ms ease-in both vt-fade reverse,
+    380ms ease-in-out both vt-slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 48px;
+  animation:
+    240ms ease-out 140ms both vt-fade,
+    380ms ease-in-out both vt-slide;
+}
+::view-transition-old(.nav-back) {
+  --slide-offset: 48px;
+  animation:
+    160ms ease-in both vt-fade reverse,
+    380ms ease-in-out both vt-slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -48px;
+  animation:
+    240ms ease-out 140ms both vt-fade,
+    380ms ease-in-out both vt-slide;
+}
+/* Any other navigation: a short cross-fade with a small lift. */
+::view-transition-old(.nav-fade) {
+  animation: 140ms ease-in both vt-fade reverse;
+}
+::view-transition-new(.nav-fade) {
+  animation:
+    220ms ease-out 100ms both vt-fade,
+    300ms ease-out both vt-lift;
+}
+@keyframes vt-lift {
+  from {
+    translate: 0 8px;
+  }
+  to {
+    translate: 0;
+  }
+}
+/* Keep the header fixed so only the content appears to move. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+/* Going to a page without the header (player, sign in): fade it out instead of cutting. */
+::view-transition-old(site-header):only-child {
+  display: block;
+  animation: 160ms ease-in both vt-fade reverse;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* Let clicks reach the live page while a transition runs. */
+::view-transition {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

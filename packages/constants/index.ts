@@ -1,0 +1,130 @@
+export const DEFAULT_CLIENT_ID = "client-a";
+
+/** Shown on any card (thumbnail) that has no image of its own. Lives in apps/web/public. */
+export const PLACEHOLDER_IMAGE = "/placeholder-card.svg";
+
+/** What a collection section can hold: a series (links to its hub) or any content kind. */
+export const COLLECTION_ITEM_TYPES = ["series", "video", "live", "podcast"] as const;
+export type CollectionItemType = (typeof COLLECTION_ITEM_TYPES)[number];
+
+/** The small tag a collection card wears so its type is clear in a mixed rail. */
+export const COLLECTION_TYPE_LABEL: Record<CollectionItemType, string> = {
+  series: "Series",
+  video: "Video",
+  live: "Live",
+  podcast: "Podcast",
+};
+
+/** The three content flows that have a details page: /details/<kind>/<slug>. */
+export const CONTENT_KINDS = ["video", "live", "podcast"] as const;
+export type ContentKind = (typeof CONTENT_KINDS)[number];
+
+/** Blocks a details page is built from (client.json `details.<kind>.blocks`). */
+export const DETAIL_BLOCKS = [
+  "banner",
+  "poster",
+  "info",
+  "watch",
+  "actions",
+  "description",
+  "facts",
+  "related",
+  "epg",
+] as const;
+export type DetailBlockType = (typeof DETAIL_BLOCKS)[number];
+
+/**
+ * Look of each shared component, `client.json` `ui.<component>`. There is one template: every
+ * component renders in every client and a keyword picks its look, like `hero.layout` does for the
+ * hero. Keywords reach the CSS as `data-ui-<component>` on <html> and `<component>-<keyword>:`
+ * Tailwind variants (globals.css); the first keyword of each list is the default look.
+ *  - header: `classic` | `tabs` (bold tabs, blue underline) | `pills` (rounded pill tabs)
+ *  - card: `classic` | `play` (bottom shade + play button on hover, no border) | `glass` (lift + centred glass play) | `soft` (big radius, soft shadow, bobbing lift, sun-coloured play)
+ *  - rail: `classic` | `edge` (hover arrows on the edges, tight) | `roomy` (extra space for lift)
+ *  - heading: `classic` | `inline` (section title with its "See all" link beside it)
+ *  - top10: `overlay` (big number on the poster) | `tag` (rank tag)
+ *  - footer: `classic` | `filled`
+ *  - hero: `classic` | `playful` (gradient tint, rounded bottom corners, bouncy buttons; layout is `hero.layout`)
+ *  - background: `classic` (flat) | `aurora` (soft colour glows from the theme colours)
+ */
+export const UI_STYLES = {
+  header: ["classic", "tabs", "pills", "bold"],
+  card: ["classic", "play", "glass", "soft", "panel"],
+  rail: ["classic", "edge", "roomy"],
+  heading: ["classic", "inline"],
+  top10: ["overlay", "tag"],
+  footer: ["classic", "filled"],
+  hero: ["classic", "playful"],
+  background: ["classic", "aurora"],
+} as const;
+export type UiComponent = keyof typeof UI_STYLES;
+
+/** Font families a theme can pick (client theme.json `fonts`). Loaded in the root layout. */
+export const THEME_FONTS = ["jakarta", "nunito", "fredoka"] as const;
+export type ThemeFont = (typeof THEME_FONTS)[number];
+
+/**
+ * `sidebar`: related content beside the main column on wide screens. `stacked`: one column.
+ * `backdrop`: the content image is the page background behind the leading blocks (poster/banner
+ * blocks are ignored); blocks from the first `facts`/`related` onward sit below it.
+ * `cinematic`: a tall full-bleed hero holds info, buttons and description; facts follow, and
+ * `related` becomes a horizontal rail of posters instead of a row list.
+ * `split`: a blurred backdrop strip holds the image as a framed card beside the info, buttons and
+ * description; facts and a related poster rail follow. Audio falls back to the `cinematic` look.
+ */
+export const DETAIL_LAYOUTS = ["sidebar", "stacked", "backdrop", "cinematic", "split"] as const;
+export type DetailLayout = (typeof DETAIL_LAYOUTS)[number];
+
+/** Blocks shown under the player on the watch page (client.json `player.blocks`). */
+export const PLAYER_BLOCKS = ["info", "description", "related"] as const;
+export type PlayerBlockType = (typeof PLAYER_BLOCKS)[number];
+
+/** Feature key -> folder under packages/features. A feature missing from features.json is disabled. */
+export const FEATURE_MODULES = {
+  authentication: "authentication",
+  subscriptions: "subscriptions",
+  purchases: "purchases",
+  advertising: "advertising",
+  watchlist: "watchlist",
+  search: "search",
+  continueWatching: "continue-watching",
+  recommendations: "recommendations",
+  notifications: "notifications",
+} as const;
+export type FeatureKey = keyof typeof FEATURE_MODULES;
+export const FEATURE_KEYS = Object.keys(FEATURE_MODULES) as [FeatureKey, ...FeatureKey[]];
+
+/** Provider category -> allowed provider types. Adapters live in packages/providers/<category>/<type>. */
+export const PROVIDER_TYPES = {
+  media: ["jwplayer", "streamamg", "custom"],
+  authentication: ["inplayer", "cleeng", "custom"],
+  subscription: ["cleeng", "inplayer", "custom"],
+  payment: ["cleeng", "inplayer", "custom"],
+} as const;
+export type ProviderCategory = keyof typeof PROVIDER_TYPES;
+export const PROVIDER_CATEGORIES = Object.keys(PROVIDER_TYPES) as ProviderCategory[];
+
+/** Sign-in methods a client can offer (client.json `auth.methods`). `password` = email + password forms. */
+export const AUTH_METHODS = ["password", "google"] as const;
+export type AuthMethod = (typeof AUTH_METHODS)[number];
+
+/** Sections the settings page can show (client.json `settings.sections`). */
+export const SETTINGS_SECTIONS = ["playback", "display", "account"] as const;
+export type SettingsSection = (typeof SETTINGS_SECTIONS)[number];
+
+export const VIDEO_QUALITIES = ["auto", "data-saver", "high"] as const;
+export type VideoQuality = (typeof VIDEO_QUALITIES)[number];
+
+/** TanStack Query keys for server/provider data. */
+export const QUERY_KEYS = {
+  currentUser: ["auth", "current-user"],
+  playback: (kind: ContentKind, id: string) => ["playback", kind, id],
+} as const;
+
+/** Promo placements on the home page (a section of `type: "ad"`). banner: full-width image; card: image beside text. */
+export const AD_LAYOUTS = ["banner", "card"] as const;
+export type AdLayout = (typeof AD_LAYOUTS)[number];
+
+/** Height presets for a promo, from a slim strip to a tall feature. */
+export const AD_SIZES = ["sm", "md", "lg"] as const;
+export type AdSize = (typeof AD_SIZES)[number];

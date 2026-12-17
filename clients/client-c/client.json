@@ -1,0 +1,1271 @@
+{
+  "id": "client-c",
+  "brand": {
+    "name": "StarWave Kids",
+    "tagline": "Fun shows, movies and adventures for curious kids. Press play and explore!",
+    "logo": "/clients/client-c/logo.svg"
+  },
+  "user": {
+    "initials": "SW"
+  },
+  "details": {
+    "back": {
+      "label": "Back to home",
+      "href": "/home"
+    },
+    "video": {
+      "layout": "cinematic",
+      "blocks": [
+        {
+          "type": "info"
+        },
+        {
+          "type": "watch"
+        },
+        {
+          "type": "actions"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "facts"
+        },
+        {
+          "type": "related"
+        }
+      ]
+    },
+    "live": {
+      "layout": "cinematic",
+      "blocks": [
+        {
+          "type": "info"
+        },
+        {
+          "type": "watch"
+        },
+        {
+          "type": "actions"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "facts"
+        },
+        {
+          "type": "epg"
+        }
+      ]
+    },
+    "podcast": {
+      "layout": "cinematic",
+      "blocks": [
+        {
+          "type": "info"
+        },
+        {
+          "type": "watch"
+        },
+        {
+          "type": "actions"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "facts"
+        },
+        {
+          "type": "related"
+        }
+      ]
+    }
+  },
+  "player": {
+    "autoplay": false,
+    "backLabel": "Back to details",
+    "blocks": []
+  },
+  "series": {
+    "title": "Series",
+    "subtitle": "Binge every season, one episode at a time.",
+    "items": [
+      {
+        "title": "Blue Lock",
+        "image": "/clients/client-c/hero-blue-lock.jpg",
+        "imagePosition": "50% 0%",
+        "category": "Sports · Drama",
+        "year": "2022",
+        "description": "Three hundred strikers enter a ruthless programme to forge Japan's one true egoist, the forward who will win the World Cup.",
+        "seasons": [
+          {
+            "title": "Season 1",
+            "episodes": [
+              {
+                "title": "Aim for the Top",
+                "duration": "24m"
+              },
+              {
+                "title": "Rivals",
+                "duration": "24m"
+              },
+              {
+                "title": "The Egoist",
+                "duration": "23m"
+              }
+            ]
+          },
+          {
+            "title": "Season 2",
+            "episodes": [
+              {
+                "title": "The New Game",
+                "duration": "24m"
+              },
+              {
+                "title": "Second Selection",
+                "duration": "24m"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Comic Worlds",
+        "image": "/clients/client-c/hero-comics.jpg",
+        "category": "Fantasy · Adventure",
+        "year": "2024",
+        "description": "Stories that jumped from the page to the screen, told one chapter at a time.",
+        "seasons": [
+          {
+            "title": "Season 1",
+            "episodes": [
+              {
+                "title": "Origins",
+                "duration": "42m"
+              },
+              {
+                "title": "The Crossing",
+                "duration": "44m"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "motionThumbnails": ["/clients/client-c/385636_medium.mp4"],
+  "hero": {
+    "layout": "peek",
+    "autoplayMs": 7000,
+    "image": "/clients/client-c/hero-avengers.jpg",
+    "slides": [
+      {
+        "live": false,
+        "image": "/clients/client-c/hero-avengers.jpg",
+        "imagePosition": "50% 40%",
+        "channel": "StarWave Premiere",
+        "title": "Avengers",
+        "category": "Action · Superhero",
+        "time": "Featured",
+        "summary": "Earth's mightiest heroes gather for a showdown against a towering, hooded armoured villain. Lightning, hammers and green fire light up an epic clash.",
+        "primary": "Watch now",
+        "href": "/details/video/avengers",
+        "secondary": "More details"
+      },
+      {
+        "locked": true,
+        "price": {
+          "amount": 3.99,
+          "currency": "USD"
+        },
+        "live": false,
+        "image": "/clients/client-c/hero-dune.jpg",
+        "imagePosition": "50% 45%",
+        "channel": "StarWave Premiere",
+        "title": "Dune: Part Two",
+        "category": "Sci-Fi · Epic",
+        "time": "2024 · 2h 46m",
+        "summary": "Paul Atreides joins the Fremen on the desert planet Arrakis and sets out to avenge his family against the forces that destroyed it.",
+        "primary": "Watch now",
+        "href": "/details/video/dune-part-two",
+        "secondary": "More details"
+      },
+      {
+        "live": false,
+        "image": "/clients/client-c/hero-star-wars.jpg",
+        "imagePosition": "50% 35%",
+        "channel": "StarWave Premiere",
+        "title": "Star Wars",
+        "category": "Sci-Fi · Adventure",
+        "time": "Featured",
+        "summary": "A lone fighter looks back over his shoulder in a galaxy far, far away, where every choice has a price.",
+        "primary": "Watch now",
+        "href": "/details/video/star-wars",
+        "secondary": "More details"
+      }
+    ],
+    "height": "md",
+    "transition": "fade",
+    "arrows": true,
+    "indicators": "dots"
+  },
+  "sections": [
+    {
+      "type": "channels",
+      "title": "Live movie channels",
+      "live": true,
+      "items": [
+        {
+          "code": "CP",
+          "name": "StarWave Premiere",
+          "show": "Fantastic Beasts: The Secrets of Dumbledore",
+          "slot": "8:00 – 10:30 PM",
+          "watching": "48.2K",
+          "progress": 0.62,
+          "description": "A premiere-night screening of the fantasy adventure, with a short making-of feature after the credits.",
+          "image": "/clients/client-c/hero-lord-of-the-rings.jpg"
+        },
+        {
+          "code": "CR",
+          "name": "Classic Reels",
+          "show": "Blade Runner 2049",
+          "slot": "8:30 – 11:15 PM",
+          "watching": "9.4K",
+          "progress": 0.4,
+          "description": "A modern sci-fi classic on the Classic Reels channel, shown uncut.",
+          "image": "/clients/client-c/hero-dune.jpg"
+        },
+        {
+          "code": "AX",
+          "name": "Action Zone",
+          "show": "Mad Max: Fury Road",
+          "slot": "7:30 – 9:30 PM",
+          "watching": "12.9K",
+          "progress": 0.35,
+          "description": "Two hours of non-stop desert chase on Action Zone.",
+          "image": "/clients/client-c/hero-avengers.jpg"
+        },
+        {
+          "code": "FM",
+          "name": "Family Fun",
+          "show": "Spirited Away",
+          "slot": "6:00 – 8:05 PM",
+          "watching": "7.8K",
+          "progress": 0.66,
+          "description": "A family evening with the animated fantasy favourite.",
+          "image": "/clients/client-c/hero-cathedral.jpg"
+        }
+      ]
+    },
+    {
+      "type": "top10",
+      "title": "Top 10 today",
+      "subtitle": "Most watched on StarWave right now",
+      "items": [
+        {
+          "type": "series",
+          "title": "Blue Lock"
+        },
+        {
+          "type": "video",
+          "title": "Dune: Part Two"
+        },
+        {
+          "type": "video",
+          "title": "Spider-Man: Across the Spider-Verse"
+        },
+        {
+          "type": "video",
+          "title": "Inception"
+        },
+        {
+          "type": "video",
+          "title": "The Dark Knight"
+        },
+        {
+          "type": "video",
+          "title": "Interstellar"
+        },
+        {
+          "type": "video",
+          "title": "Mad Max: Fury Road"
+        },
+        {
+          "type": "video",
+          "title": "Blade Runner 2049"
+        },
+        {
+          "type": "video",
+          "title": "Logan"
+        },
+        {
+          "type": "video",
+          "title": "Fantastic Beasts: The Secrets of Dumbledore"
+        }
+      ]
+    },
+    {
+      "type": "ad",
+      "title": "Comic-book month banner",
+      "layout": "banner",
+      "size": "md",
+      "image": "/clients/client-c/hero-comics.jpg",
+      "imagePosition": "50% 40%",
+      "sponsor": "Promoted",
+      "heading": "Comic-Book Month on StarWave",
+      "body": "Twelve films and series that jumped from the page to the screen, all streaming now.",
+      "cta": "Explore the collection",
+      "href": "/home"
+    },
+    {
+      "type": "rail",
+      "title": "Fantasy & adventure",
+      "items": [
+        {
+          "locked": true,
+          "price": {
+            "amount": 2.99,
+            "currency": "USD"
+          },
+          "category": "Fantasy",
+          "time": "2022",
+          "title": "Fantastic Beasts: The Secrets of Dumbledore",
+          "duration": "2h 22m",
+          "image": "/clients/client-c/hero-fantastic-beasts.jpg"
+        },
+        {
+          "category": "Fantasy",
+          "time": "2016",
+          "title": "Fantastic Beasts and Where to Find Them",
+          "duration": "2h 13m",
+          "description": "Magizoologist Newt Scamander arrives in New York in 1926 with a suitcase full of fantastic creatures. When a few of them escape, he and his new friends must find them before the city's hidden wizarding community is exposed. A light-hearted adventure with a darker thread running underneath it.",
+          "image": "/clients/client-c/hero-lord-of-the-rings.jpg"
+        },
+        {
+          "category": "Fantasy",
+          "time": "2004",
+          "title": "Harry Potter and the Prisoner of Azkaban",
+          "duration": "2h 22m",
+          "image": "/clients/client-c/hero-cathedral.jpg"
+        },
+        {
+          "category": "Fantasy",
+          "time": "2001",
+          "title": "The Lord of the Rings: The Fellowship of the Ring",
+          "duration": "2h 58m",
+          "image": "/clients/client-c/hero-cosmic-duel.jpg"
+        },
+        {
+          "category": "Adventure",
+          "time": "2003",
+          "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+          "duration": "2h 23m",
+          "image": "/clients/client-c/hero-urban-jungle.jpg"
+        }
+      ]
+    },
+    {
+      "type": "top10",
+      "title": "Top 10 movies",
+      "subtitle": "The most-watched films this week",
+      "items": [
+        {
+          "type": "video",
+          "title": "The Lord of the Rings: The Fellowship of the Ring"
+        },
+        {
+          "type": "video",
+          "title": "Inception"
+        },
+        {
+          "type": "video",
+          "title": "The Dark Knight"
+        },
+        {
+          "type": "video",
+          "title": "Interstellar"
+        },
+        {
+          "type": "video",
+          "title": "Dune: Part Two"
+        },
+        {
+          "type": "video",
+          "title": "Mad Max: Fury Road"
+        },
+        {
+          "type": "video",
+          "title": "Harry Potter and the Prisoner of Azkaban"
+        },
+        {
+          "type": "video",
+          "title": "Pirates of the Caribbean: The Curse of the Black Pearl"
+        },
+        {
+          "type": "video",
+          "title": "Blade Runner 2049"
+        },
+        {
+          "type": "video",
+          "title": "Logan"
+        }
+      ]
+    },
+    {
+      "type": "collection",
+      "title": "2026",
+      "description": "Our picks for the year: new seasons, big films, live nights and the stories behind them, all in one place.",
+      "image": "/clients/client-c/hero-fantastic-beasts.jpg",
+      "imagePosition": "50% 30%",
+      "items": [
+        {
+          "type": "series",
+          "title": "Blue Lock"
+        },
+        {
+          "type": "series",
+          "title": "Comic Worlds"
+        },
+        {
+          "type": "video",
+          "title": "Dune: Part Two"
+        },
+        {
+          "type": "live",
+          "title": "Awards night live red carpet"
+        },
+        {
+          "type": "podcast",
+          "title": "The Reel Take"
+        }
+      ]
+    },
+    {
+      "type": "rail",
+      "title": "Sci-fi & action",
+      "items": [
+        {
+          "category": "Sci-Fi",
+          "time": "2024",
+          "title": "Dune: Part Two",
+          "duration": "2h 46m",
+          "description": "Paul Atreides joins the Fremen on the desert planet Arrakis and sets out to avenge his family against the forces that destroyed it. As he is drawn between the love he feels for Chani and the fate of the known universe, he must prevent a terrible future that only he can foresee. A sweeping science-fiction epic of war, faith and power, built on enormous desert landscapes and a thundering score.",
+          "image": "/clients/client-c/hero-dune.jpg"
+        },
+        {
+          "locked": true,
+          "price": {
+            "amount": 2.99,
+            "currency": "USD"
+          },
+          "category": "Sci-Fi",
+          "time": "2017",
+          "title": "Blade Runner 2049",
+          "duration": "2h 44m",
+          "description": "Thirty years after the original film, a new blade runner, Officer K, uncovers a long-buried secret that could plunge what remains of society into chaos. His discovery sends him searching for Rick Deckard, a former blade runner who has been missing for decades. A slow, atmospheric neo-noir about memory, identity and what it means to be human, shot in striking neon and fog.",
+          "image": "/clients/client-c/hero-star-wars.jpg"
+        },
+        {
+          "category": "Sci-Fi · Thriller",
+          "time": "2010",
+          "title": "Inception",
+          "duration": "2h 28m",
+          "image": "/clients/client-c/hero-avengers.jpg"
+        },
+        {
+          "category": "Sci-Fi",
+          "time": "2014",
+          "title": "Interstellar",
+          "duration": "2h 49m",
+          "description": "As Earth's crops fail and humanity runs out of time, a former pilot joins a team of explorers who travel through a wormhole in search of a new home. Out among the stars, every decision costs years of life back home. A large-scale science-fiction story that is just as much about a father and his daughter as it is about space and time.",
+          "image": "/clients/client-c/hero-new-world.jpg"
+        },
+        {
+          "category": "Action",
+          "time": "2015",
+          "title": "Mad Max: Fury Road",
+          "duration": "2h",
+          "description": "In a desert wasteland ruled by a tyrant, a lone drifter and a rebel commander flee across the sands with a group of escapees in a war rig, pursued by an army of fanatical warriors. Almost the entire film is one long chase, built from real stunts and vehicles and driven by a pounding, percussive score.",
+          "image": "/clients/client-c/hero-ruins.jpg"
+        },
+        {
+          "category": "Action · Crime",
+          "time": "2008",
+          "title": "The Dark Knight",
+          "duration": "2h 32m",
+          "image": "/clients/client-c/hero-comics.jpg"
+        }
+      ]
+    },
+    {
+      "type": "rail",
+      "title": "Comic-book cinema",
+      "subtitle": "Heroes from the page to the big screen",
+      "items": [
+        {
+          "category": "Animation · Superhero",
+          "time": "2018",
+          "title": "Spider-Man: Into the Spider-Verse",
+          "duration": "1h 57m",
+          "image": "/clients/client-c/hero-comics.jpg",
+          "description": "Teenager Miles Morales becomes Spider-Man of his reality and crosses paths with his counterparts from other dimensions to stop a threat to all realities. Part coming-of-age story and part comic-book love letter, it mixes hand-drawn textures, halftone dots and bold sound-effect lettering into a look unlike any other animated superhero film."
+        },
+        {
+          "category": "Animation · Superhero",
+          "time": "2023",
+          "title": "Spider-Man: Across the Spider-Verse",
+          "duration": "2h 20m",
+          "image": "/clients/client-c/hero-comics.jpg",
+          "description": "Miles Morales is catapulted across the Multiverse, where he meets a team of Spider-People charged with protecting its very existence. When the heroes clash over how to handle a new threat, Miles must redefine what it means to be a hero so he can save the people he loves most. Every universe is drawn in its own animation style, from watercolour to comic-book print."
+        },
+        {
+          "category": "Action · Drama",
+          "time": "2017",
+          "title": "Logan",
+          "duration": "2h 17m",
+          "description": "In a near future where mutants are nearly extinct, an ageing and weary Logan cares for a frail Professor X in a hideout on the Mexican border. When a mysterious young girl is brought to him and a ruthless group pursues her, he is forced to face the past he tried to leave behind. A stripped-back, emotional road movie that closes a long chapter for the character.",
+          "image": "/clients/client-c/hero-avengers.jpg"
+        },
+        {
+          "category": "Crime · Superhero",
+          "time": "2022",
+          "title": "The Batman",
+          "duration": "2h 56m",
+          "image": "/clients/client-c/hero-ruins.jpg"
+        },
+        {
+          "category": "Superhero · Mystery",
+          "time": "2009",
+          "title": "Watchmen",
+          "duration": "2h 42m",
+          "image": "/clients/client-c/hero-cathedral.jpg"
+        }
+      ]
+    },
+    {
+      "type": "ad",
+      "title": "Blue Lock promo card",
+      "layout": "card",
+      "size": "md",
+      "image": "/clients/client-c/hero-blue-lock.jpg",
+      "imagePosition": "50% 30%",
+      "imageSide": "left",
+      "sponsor": "Ad",
+      "heading": "Blue Lock is now streaming",
+      "body": "Eleven strikers, one winner. Start from episode one, free with your account.",
+      "cta": "Watch now",
+      "href": "/details/video/blue-lock"
+    },
+    {
+      "type": "schedule",
+      "title": "Coming up on StarWave",
+      "items": [
+        {
+          "month": "Dec",
+          "day": "18",
+          "title": "Fantasy Film Marathon Night",
+          "when": "Fri · 6:00 PM",
+          "description": "An evening of fantasy favourites back to back, with trivia between films.",
+          "image": "/clients/client-c/hero-lord-of-the-rings.jpg"
+        },
+        {
+          "month": "Dec",
+          "day": "31",
+          "title": "New Year's Eve Movie Marathon",
+          "when": "Thu · 4:00 PM",
+          "description": "See out the year with a lineup of crowd-pleasers chosen by our viewers.",
+          "image": "/clients/client-c/hero-dune.jpg"
+        },
+        {
+          "month": "Feb",
+          "day": "28",
+          "title": "Awards night live red carpet",
+          "when": "Sun · 5:30 PM",
+          "description": "Live red-carpet coverage and reactions as the season's biggest names arrive.",
+          "image": "/clients/client-c/hero-avengers.jpg"
+        }
+      ]
+    },
+    {
+      "type": "rail",
+      "title": "Anime & animation",
+      "items": [
+        {
+          "category": "Sports · Drama",
+          "time": "Series",
+          "title": "Blue Lock",
+          "image": "/clients/client-c/hero-blue-lock.jpg"
+        },
+        {
+          "category": "Anime · Romance",
+          "time": "2016",
+          "title": "Your Name",
+          "duration": "1h 46m",
+          "description": "Two strangers, a country girl and a Tokyo boy, discover they are swapping bodies in their sleep. As they leave notes for each other and slowly begin to know one another, they realise something much bigger links their two lives. A romance, a mystery and a visual feast of skies, trains and city lights.",
+          "image": "/clients/client-c/hero-cosmic-duel.jpg"
+        },
+        {
+          "category": "Animation · Fantasy",
+          "time": "2001",
+          "title": "Spirited Away",
+          "duration": "2h 5m",
+          "image": "/clients/client-c/hero-comics.jpg"
+        },
+        {
+          "category": "Anime · Sci-Fi",
+          "time": "1988",
+          "title": "Akira",
+          "duration": "2h 4m",
+          "image": "/clients/client-c/hero-new-world.jpg"
+        },
+        {
+          "category": "Anime · Action",
+          "time": "2020",
+          "title": "Demon Slayer: Mugen Train",
+          "duration": "1h 57m",
+          "image": "/clients/client-c/hero-ruins.jpg"
+        }
+      ]
+    },
+    {
+      "type": "rail",
+      "title": "Latest additions",
+      "items": [
+        {
+          "category": "Action · Superhero",
+          "time": "New",
+          "title": "Avengers",
+          "duration": "2h 20m",
+          "image": "/clients/client-c/hero-avengers.jpg",
+          "description": "Earth's mightiest heroes gather for a showdown against a towering, hooded armoured villain."
+        },
+        {
+          "category": "Sci-Fi · Adventure",
+          "time": "New",
+          "title": "Star Wars",
+          "duration": "2h 05m",
+          "image": "/clients/client-c/hero-star-wars.jpg",
+          "description": "A lone fighter looks back over his shoulder in a galaxy far, far away."
+        },
+        {
+          "category": "Fantasy · Epic",
+          "time": "New",
+          "title": "The Lord of the Rings",
+          "duration": "2h 30m",
+          "image": "/clients/client-c/hero-lord-of-the-rings.jpg",
+          "description": "A crowned lord stands before a sky of fire, his dark court at his back."
+        },
+        {
+          "category": "Fantasy · Thriller",
+          "time": "New",
+          "title": "Cathedral of Shadows",
+          "duration": "2h 10m",
+          "image": "/clients/client-c/hero-cathedral.jpg",
+          "description": "A hooded, armoured figure descends a grand staircase beneath towering stained-glass windows, watched by silent robed figures."
+        },
+        {
+          "category": "Action · Superhero",
+          "time": "New",
+          "title": "Heroes of the Ruins",
+          "duration": "2h 15m",
+          "image": "/clients/client-c/hero-ruins.jpg",
+          "description": "Two heroes stand among smoking wreckage as an energy beam lights up the sky and a hulking threat rises behind them."
+        },
+        {
+          "category": "Adventure · Comedy",
+          "time": "New",
+          "title": "Urban Jungle",
+          "duration": "1h 58m",
+          "image": "/clients/client-c/hero-urban-jungle.jpg",
+          "description": "A team of explorers faces a very tall surprise in a snowy city street, where a giraffe rises from an open manhole."
+        },
+        {
+          "category": "Sci-Fi · Epic",
+          "time": "New",
+          "title": "New World",
+          "duration": "2h 40m",
+          "image": "/clients/client-c/hero-new-world.jpg",
+          "description": "Two faces turn toward the horizon as a wandering sage keeps watch, between a wrecked desert and a shining new city."
+        },
+        {
+          "category": "Fantasy · Epic",
+          "time": "New",
+          "title": "Cosmic Duel",
+          "duration": "2h 05m",
+          "image": "/clients/client-c/hero-cosmic-duel.jpg",
+          "description": "Two warriors, one glowing blue and one burning red, face off across a nebula of stars."
+        },
+        {
+          "category": "Sci-Fi · Comedy",
+          "time": "2022",
+          "title": "Everything Everywhere All at Once",
+          "duration": "2h 19m",
+          "image": "/clients/client-c/hero-comics.jpg"
+        },
+        {
+          "category": "Thriller · Drama",
+          "time": "2019",
+          "title": "Parasite",
+          "duration": "2h 12m",
+          "image": "/clients/client-c/hero-fantastic-beasts.jpg"
+        },
+        {
+          "category": "Sci-Fi",
+          "time": "2024",
+          "title": "Dune: Part Two",
+          "duration": "2h 46m",
+          "description": "Paul Atreides joins the Fremen on the desert planet Arrakis and sets out to avenge his family against the forces that destroyed it. As he is drawn between the love he feels for Chani and the fate of the known universe, he must prevent a terrible future that only he can foresee. A sweeping science-fiction epic of war, faith and power, built on enormous desert landscapes and a thundering score.",
+          "image": "/clients/client-c/hero-dune.jpg"
+        },
+        {
+          "category": "Animation",
+          "time": "2023",
+          "title": "Spider-Man: Across the Spider-Verse",
+          "duration": "2h 20m",
+          "description": "Miles Morales is catapulted across the Multiverse, where he meets a team of Spider-People charged with protecting its very existence. When the heroes clash over how to handle a new threat, Miles must redefine what it means to be a hero so he can save the people he loves most. Every universe is drawn in its own animation style, from watercolour to comic-book print.",
+          "image": "/clients/client-c/hero-blue-lock.jpg"
+        },
+        {
+          "category": "Crime",
+          "time": "2022",
+          "title": "The Batman",
+          "duration": "2h 56m",
+          "image": "/clients/client-c/hero-avengers.jpg"
+        },
+        {
+          "category": "Sports",
+          "time": "Series",
+          "title": "Blue Lock",
+          "image": "/clients/client-c/hero-blue-lock.jpg"
+        }
+      ]
+    },
+    {
+      "type": "podcast-square",
+      "title": "Podcasts",
+      "subtitle": "Listen to the stories behind the screen",
+      "items": [
+        {
+          "locked": true,
+          "price": {
+            "amount": 1.99,
+            "currency": "USD"
+          },
+          "title": "The Reel Take",
+          "show": "StarWave Audio",
+          "category": "Film",
+          "episode": "Ep 212 · Today",
+          "duration": "42 min",
+          "description": "A weekly conversation about the films everyone is talking about, with spoiler warnings up front.",
+          "image": "/clients/client-c/hero-dune.jpg"
+        },
+        {
+          "title": "Frame by Frame",
+          "show": "Cinematography Club",
+          "category": "Craft",
+          "episode": "Ep 64 · Yesterday",
+          "duration": "38 min",
+          "description": "One scene, broken down shot by shot: lighting, lenses and why it works.",
+          "image": "/clients/client-c/hero-avengers.jpg"
+        },
+        {
+          "title": "Page to Screen",
+          "show": "Comics on Film",
+          "category": "Comics",
+          "episode": "Ep 91 · 2 days ago",
+          "duration": "47 min",
+          "description": "How comic-book stories get adapted, and what changes between the page and the screen.",
+          "image": "/clients/client-c/hero-ruins.jpg"
+        },
+        {
+          "title": "Score & Sound",
+          "show": "Soundtrack Weekly",
+          "category": "Music",
+          "episode": "Ep 48 · 3 days ago",
+          "duration": "33 min",
+          "description": "Composers and sound designers on the music and noise that make a film.",
+          "image": "/clients/client-c/hero-urban-jungle.jpg"
+        },
+        {
+          "title": "Anime Hour",
+          "show": "Otaku Radio",
+          "category": "Anime",
+          "episode": "Ep 120 · 4 days ago",
+          "duration": "36 min",
+          "description": "New series, classic films and everything in between.",
+          "image": "/clients/client-c/hero-blue-lock.jpg"
+        },
+        {
+          "title": "Cutting Room",
+          "show": "Edit Suite",
+          "category": "Craft",
+          "episode": "Ep 33 · 5 days ago",
+          "duration": "29 min",
+          "description": "Editors talk about the cuts you never notice.",
+          "image": "/clients/client-c/hero-lord-of-the-rings.jpg"
+        }
+      ]
+    },
+    {
+      "type": "topics",
+      "title": "Genres",
+      "items": [
+        {
+          "name": "Fantasy",
+          "sub": "Magic"
+        },
+        {
+          "name": "Sci-Fi",
+          "sub": "Futures"
+        },
+        {
+          "name": "Action",
+          "sub": "Blockbusters"
+        },
+        {
+          "name": "Anime",
+          "sub": "Japan"
+        },
+        {
+          "name": "Superhero",
+          "sub": "Comics"
+        },
+        {
+          "name": "Drama",
+          "sub": "Stories"
+        },
+        {
+          "name": "Thriller",
+          "sub": "Suspense"
+        },
+        {
+          "name": "Animation",
+          "sub": "Family"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "columns": [
+      {
+        "title": "Browse",
+        "links": ["Movies", "Series", "Anime", "Live"]
+      },
+      {
+        "title": "Help",
+        "links": ["Help centre", "Supported devices", "Account"]
+      },
+      {
+        "title": "Legal",
+        "links": [
+          {
+            "label": "Terms of use",
+            "href": "/terms"
+          },
+          {
+            "label": "Privacy",
+            "href": "/privacy"
+          },
+          "Cookie settings"
+        ]
+      }
+    ]
+  },
+  "auth": {
+    "methods": ["password", "google"]
+  },
+  "legal": {
+    "privacy": {
+      "title": "Privacy policy",
+      "updated": "1 December 2026",
+      "intro": "This policy explains what StarWave collects when you watch, listen or create an account, and the choices you have.",
+      "sections": [
+        {
+          "heading": "Information we collect",
+          "paragraphs": [
+            "Account details you give us, such as your name and email address when you sign up, or the basic profile your Google account shares if you choose to sign in with Google.",
+            "Information about how you use the service, such as the films, live channels and podcasts you open, and technical details about your device and browser."
+          ]
+        },
+        {
+          "heading": "How we use it",
+          "paragraphs": [
+            "To run the service: sign you in, keep you signed in, play the content you choose and remember your preferences.",
+            "To keep the service secure, fix problems and understand which content is useful so we can improve it."
+          ]
+        },
+        {
+          "heading": "Who we share it with",
+          "paragraphs": [
+            "We use trusted providers to sign you in and deliver video and audio. They process your information on our behalf and only as needed to provide those services. We do not sell your personal information."
+          ]
+        },
+        {
+          "heading": "Settings stored on your device",
+          "paragraphs": [
+            "Your viewing settings, such as captions and video quality, are saved in your browser on this device. They are not sent to us. You can clear them at any time from the Settings page or by clearing your browser data."
+          ]
+        },
+        {
+          "heading": "Your choices",
+          "paragraphs": [
+            "You can ask to see, correct or delete the personal information we hold about you. Signing out stops the service from recognising you on that device."
+          ]
+        },
+        {
+          "heading": "Changes to this policy",
+          "paragraphs": [
+            "If we make material changes we will update the date above and, where appropriate, let you know in the service."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "updated": "1 December 2026",
+      "intro": "These terms apply to your use of StarWave. By using the service you agree to them.",
+      "sections": [
+        {
+          "heading": "Using the service",
+          "paragraphs": [
+            "You may use the service for your personal, non-commercial use. You are responsible for the device and connection you use to access it."
+          ]
+        },
+        {
+          "heading": "Your account",
+          "paragraphs": [
+            "Keep your sign-in details secure. You are responsible for activity on your account, and you should tell us promptly if you think it has been used without your permission."
+          ]
+        },
+        {
+          "heading": "Content",
+          "paragraphs": [
+            "Films, video, audio and other content on StarWave belongs to us or our content partners and is protected by copyright. You may watch and listen through the service, but you may not copy, download, redistribute or sell it unless we say so in writing."
+          ]
+        },
+        {
+          "heading": "Acceptable use",
+          "paragraphs": [
+            "Do not misuse the service: no attempts to break or bypass security or access controls, no automated scraping, and no interference with other people's use of the service."
+          ]
+        },
+        {
+          "heading": "Availability",
+          "paragraphs": [
+            "We aim to keep the service running, but we do not promise it will always be available or error free. Live schedules and content may change without notice."
+          ]
+        },
+        {
+          "heading": "Changes and ending access",
+          "paragraphs": [
+            "We may update these terms and will change the date above when we do. We may suspend or end access if these terms are broken."
+          ]
+        }
+      ]
+    }
+  },
+  "settings": {
+    "sections": ["playback", "display", "account"]
+  },
+  "epg": {
+    "title": "TV Guide",
+    "subtitle": "What's on now and next across our live channels. Times are in your local time.",
+    "channels": [
+      {
+        "code": "CP",
+        "name": "StarWave Premiere",
+        "programs": [
+          {
+            "title": "Dune: Part Two",
+            "start": "00:00",
+            "end": "02:46",
+            "category": "Sci-Fi"
+          },
+          {
+            "title": "Avengers",
+            "start": "02:46",
+            "end": "05:06",
+            "category": "Action"
+          },
+          {
+            "title": "Star Wars",
+            "start": "05:06",
+            "end": "07:11",
+            "category": "Sci-Fi"
+          },
+          {
+            "title": "Fantastic Beasts: The Secrets of Dumbledore",
+            "start": "07:11",
+            "end": "09:33",
+            "category": "Fantasy"
+          },
+          {
+            "title": "The Lord of the Rings",
+            "start": "09:33",
+            "end": "12:03",
+            "category": "Fantasy"
+          },
+          {
+            "title": "Dune: Part Two",
+            "start": "12:03",
+            "end": "14:49",
+            "category": "Sci-Fi"
+          },
+          {
+            "title": "Avengers",
+            "start": "14:49",
+            "end": "17:09",
+            "category": "Action"
+          },
+          {
+            "title": "Star Wars",
+            "start": "17:09",
+            "end": "19:14",
+            "category": "Sci-Fi"
+          },
+          {
+            "title": "Fantastic Beasts: The Secrets of Dumbledore",
+            "start": "19:14",
+            "end": "21:36",
+            "category": "Fantasy"
+          },
+          {
+            "title": "The Lord of the Rings",
+            "start": "21:36",
+            "end": "24:00",
+            "category": "Fantasy"
+          }
+        ]
+      },
+      {
+        "code": "CR",
+        "name": "Classic Reels",
+        "programs": [
+          {
+            "title": "Blade Runner 2049",
+            "start": "00:00",
+            "end": "02:44",
+            "category": "Sci-Fi"
+          },
+          {
+            "title": "Inception",
+            "start": "02:44",
+            "end": "05:12",
+            "category": "Thriller"
+          },
+          {
+            "title": "Interstellar",
+            "start": "05:12",
+            "end": "08:01",
+            "category": "Sci-Fi"
+          },
+          {
+            "title": "The Dark Knight",
+            "start": "08:01",
+            "end": "10:33",
+            "category": "Crime"
+          },
+          {
+            "title": "Logan",
+            "start": "10:33",
+            "end": "12:50",
+            "category": "Action"
+          },
+          {
+            "title": "Blade Runner 2049",
+            "start": "12:50",
+            "end": "15:34",
+            "category": "Sci-Fi"
+          },
+          {
+            "title": "Inception",
+            "start": "15:34",
+            "end": "18:02",
+            "category": "Thriller"
+          },
+          {
+            "title": "Interstellar",
+            "start": "18:02",
+            "end": "20:51",
+            "category": "Sci-Fi"
+          },
+          {
+            "title": "The Dark Knight",
+            "start": "20:51",
+            "end": "23:23",
+            "category": "Crime"
+          },
+          {
+            "title": "Logan",
+            "start": "23:23",
+            "end": "24:00",
+            "category": "Action"
+          }
+        ]
+      },
+      {
+        "code": "AX",
+        "name": "Action Zone",
+        "programs": [
+          {
+            "title": "Mad Max: Fury Road",
+            "start": "00:00",
+            "end": "02:00",
+            "category": "Action"
+          },
+          {
+            "title": "Heroes of the Ruins",
+            "start": "02:00",
+            "end": "04:15",
+            "category": "Action"
+          },
+          {
+            "title": "The Batman",
+            "start": "04:15",
+            "end": "07:11",
+            "category": "Crime"
+          },
+          {
+            "title": "Watchmen",
+            "start": "07:11",
+            "end": "09:53",
+            "category": "Superhero"
+          },
+          {
+            "title": "Urban Jungle",
+            "start": "09:53",
+            "end": "11:51",
+            "category": "Adventure"
+          },
+          {
+            "title": "Mad Max: Fury Road",
+            "start": "11:51",
+            "end": "13:51",
+            "category": "Action"
+          },
+          {
+            "title": "Heroes of the Ruins",
+            "start": "13:51",
+            "end": "16:06",
+            "category": "Action"
+          },
+          {
+            "title": "The Batman",
+            "start": "16:06",
+            "end": "19:02",
+            "category": "Crime"
+          },
+          {
+            "title": "Watchmen",
+            "start": "19:02",
+            "end": "21:44",
+            "category": "Superhero"
+          },
+          {
+            "title": "Urban Jungle",
+            "start": "21:44",
+            "end": "23:42",
+            "category": "Adventure"
+          },
+          {
+            "title": "Mad Max: Fury Road",
+            "start": "23:42",
+            "end": "24:00",
+            "category": "Action"
+          }
+        ]
+      },
+      {
+        "code": "FM",
+        "name": "Family Fun",
+        "programs": [
+          {
+            "title": "Spirited Away",
+            "start": "00:00",
+            "end": "02:05",
+            "category": "Animation"
+          },
+          {
+            "title": "Urban Jungle",
+            "start": "02:05",
+            "end": "04:03",
+            "category": "Adventure"
+          },
+          {
+            "title": "Your Name",
+            "start": "04:03",
+            "end": "05:49",
+            "category": "Anime"
+          },
+          {
+            "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+            "start": "05:49",
+            "end": "08:12",
+            "category": "Adventure"
+          },
+          {
+            "title": "Cosmic Duel",
+            "start": "08:12",
+            "end": "10:17",
+            "category": "Fantasy"
+          },
+          {
+            "title": "Spirited Away",
+            "start": "10:17",
+            "end": "12:22",
+            "category": "Animation"
+          },
+          {
+            "title": "Urban Jungle",
+            "start": "12:22",
+            "end": "14:20",
+            "category": "Adventure"
+          },
+          {
+            "title": "Your Name",
+            "start": "14:20",
+            "end": "16:06",
+            "category": "Anime"
+          },
+          {
+            "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+            "start": "16:06",
+            "end": "18:29",
+            "category": "Adventure"
+          },
+          {
+            "title": "Cosmic Duel",
+            "start": "18:29",
+            "end": "20:34",
+            "category": "Fantasy"
+          },
+          {
+            "title": "Spirited Away",
+            "start": "20:34",
+            "end": "22:39",
+            "category": "Animation"
+          },
+          {
+            "title": "Urban Jungle",
+            "start": "22:39",
+            "end": "24:00",
+            "category": "Adventure"
+          }
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "header": "pills",
+    "card": "soft",
+    "rail": "roomy",
+    "heading": "inline",
+    "top10": "tag",
+    "footer": "filled",
+    "hero": "playful",
+    "background": "aurora"
+  }
+}
