@@ -4,7 +4,7 @@ import { ChevronRight, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { Thumb } from "@tringplay/components/common";
+import { ContentCard } from "@tringplay/components/content-card";
 import type { SeriesDetail } from "@tringplay/types";
 
 const first = (s: SeriesDetail) => s.seasons[0]?.episodes[0]?.slug;
@@ -28,17 +28,23 @@ export function SeriesGrid({
           const episodes = s.seasons.reduce((n, season) => n + season.episodes.length, 0);
           return (
             <li key={s.slug} className="group relative">
-              <Link href={seriesHref(s.title)} transitionTypes={["nav-forward"]} className="block">
-                <Thumb src={s.image} sizes="(min-width: 1024px) 20vw, 50vw" />
-                <div className="mt-2 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
-                  {[s.category, s.year].filter(Boolean).join(" · ")}
-                </div>
-                <div className="line-clamp-2 text-[13px] leading-snug font-semibold">{s.title}</div>
-                <div className="text-xs text-muted-foreground">
-                  {s.seasons.length} {s.seasons.length === 1 ? "season" : "seasons"} · {episodes}{" "}
-                  episodes
-                </div>
-              </Link>
+              <ContentCard
+                href={seriesHref(s.title)}
+                image={s.image}
+                sizes="(min-width: 1024px) 20vw, 50vw"
+                title={s.title}
+                eyebrow={
+                  <div className="mt-2 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
+                    {[s.category, s.year].filter(Boolean).join(" · ")}
+                  </div>
+                }
+                meta={
+                  <div className="text-xs text-muted-foreground">
+                    {s.seasons.length} {s.seasons.length === 1 ? "season" : "seasons"} · {episodes}{" "}
+                    episodes
+                  </div>
+                }
+              />
               {/* Hover preview (pointer devices only): scales up over the card. */}
               <div className="invisible absolute top-1/2 left-1/2 z-30 w-[140%] min-w-[260px] -translate-x-1/2 -translate-y-1/2 scale-90 overflow-hidden rounded-xl border border-border bg-card opacity-0 shadow-2xl transition-[opacity,transform,visibility] duration-300 ease-out group-hover:visible group-hover:scale-100 group-hover:opacity-100 group-hover:delay-200 motion-reduce:transition-none max-md:hidden">
                 <Link

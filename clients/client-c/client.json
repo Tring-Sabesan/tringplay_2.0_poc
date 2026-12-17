@@ -94,7 +94,7 @@
     "items": [
       {
         "title": "Blue Lock",
-        "image": "/clients/client-c/hero-blue-lock.jpg",
+        "image": "/clients/client-c/kids-bluey.jpg",
         "imagePosition": "50% 0%",
         "category": "Sports · Drama",
         "year": "2022",
@@ -134,7 +134,7 @@
       },
       {
         "title": "Comic Worlds",
-        "image": "/clients/client-c/hero-comics.jpg",
+        "image": "/clients/client-c/kids-angry-birds.jpg",
         "category": "Fantasy · Adventure",
         "year": "2024",
         "description": "Stories that jumped from the page to the screen, told one chapter at a time.",
@@ -156,15 +156,14 @@
       }
     ]
   },
-  "motionThumbnails": ["/clients/client-c/385636_medium.mp4"],
   "hero": {
     "layout": "peek",
     "autoplayMs": 7000,
-    "image": "/clients/client-c/hero-avengers.jpg",
+    "image": "/clients/client-c/kids-ice-age.jpg",
     "slides": [
       {
         "live": false,
-        "image": "/clients/client-c/hero-avengers.jpg",
+        "image": "/clients/client-c/kids-ice-age.jpg",
         "imagePosition": "50% 40%",
         "channel": "StarWave Premiere",
         "title": "Avengers",
@@ -182,7 +181,7 @@
           "currency": "USD"
         },
         "live": false,
-        "image": "/clients/client-c/hero-dune.jpg",
+        "image": "/clients/client-c/kids-aang.jpg",
         "imagePosition": "50% 45%",
         "channel": "StarWave Premiere",
         "title": "Dune: Part Two",
@@ -195,7 +194,7 @@
       },
       {
         "live": false,
-        "image": "/clients/client-c/hero-star-wars.jpg",
+        "image": "/clients/client-c/kids-mario.jpg",
         "imagePosition": "50% 35%",
         "channel": "StarWave Premiere",
         "title": "Star Wars",
@@ -226,7 +225,7 @@
           "watching": "48.2K",
           "progress": 0.62,
           "description": "A premiere-night screening of the fantasy adventure, with a short making-of feature after the credits.",
-          "image": "/clients/client-c/hero-lord-of-the-rings.jpg"
+          "image": "/clients/client-c/kids-beavers.jpg"
         },
         {
           "code": "CR",
@@ -236,7 +235,7 @@
           "watching": "9.4K",
           "progress": 0.4,
           "description": "A modern sci-fi classic on the Classic Reels channel, shown uncut.",
-          "image": "/clients/client-c/hero-dune.jpg"
+          "image": "/clients/client-c/kids-aang.jpg"
         },
         {
           "code": "AX",
@@ -246,7 +245,7 @@
           "watching": "12.9K",
           "progress": 0.35,
           "description": "Two hours of non-stop desert chase on Action Zone.",
-          "image": "/clients/client-c/hero-avengers.jpg"
+          "image": "/clients/client-c/kids-ice-age.jpg"
         },
         {
           "code": "FM",
@@ -256,7 +255,7 @@
           "watching": "7.8K",
           "progress": 0.66,
           "description": "A family evening with the animated fantasy favourite.",
-          "image": "/clients/client-c/hero-cathedral.jpg"
+          "image": "/clients/client-c/kids-girl-stars.jpg"
         }
       ]
     },
@@ -312,7 +311,7 @@
       "title": "Comic-book month banner",
       "layout": "banner",
       "size": "md",
-      "image": "/clients/client-c/hero-comics.jpg",
+      "image": "/clients/client-c/kids-angry-birds.jpg",
       "imagePosition": "50% 40%",
       "sponsor": "Promoted",
       "heading": "Comic-Book Month on StarWave",
@@ -334,7 +333,7 @@
           "time": "2022",
           "title": "Fantastic Beasts: The Secrets of Dumbledore",
           "duration": "2h 22m",
-          "image": "/clients/client-c/hero-fantastic-beasts.jpg"
+          "image": "/clients/client-c/kids-bluey.jpg"
         },
         {
           "category": "Fantasy",
@@ -342,28 +341,28 @@
           "title": "Fantastic Beasts and Where to Find Them",
           "duration": "2h 13m",
           "description": "Magizoologist Newt Scamander arrives in New York in 1926 with a suitcase full of fantastic creatures. When a few of them escape, he and his new friends must find them before the city's hidden wizarding community is exposed. A light-hearted adventure with a darker thread running underneath it.",
-          "image": "/clients/client-c/hero-lord-of-the-rings.jpg"
+          "image": "/clients/client-c/kids-beavers.jpg"
         },
         {
           "category": "Fantasy",
           "time": "2004",
           "title": "Harry Potter and the Prisoner of Azkaban",
           "duration": "2h 22m",
-          "image": "/clients/client-c/hero-cathedral.jpg"
+          "image": "/clients/client-c/kids-girl-stars.jpg"
         },
         {
           "category": "Fantasy",
           "time": "2001",
           "title": "The Lord of the Rings: The Fellowship of the Ring",
           "duration": "2h 58m",
-          "image": "/clients/client-c/hero-cosmic-duel.jpg"
+          "image": "/clients/client-c/kids-beaver.jpg"
         },
         {
           "category": "Adventure",
           "time": "2003",
           "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
           "duration": "2h 23m",
-          "image": "/clients/client-c/hero-urban-jungle.jpg"
+          "image": "/clients/client-c/kids-beavers.jpg"
         }
       ]
     },
@@ -418,7 +417,7 @@
       "type": "collection",
       "title": "2026",
       "description": "Our picks for the year: new seasons, big films, live nights and the stories behind them, all in one place.",
-      "image": "/clients/client-c/hero-fantastic-beasts.jpg",
+      "image": "/clients/client-c/kids-bluey.jpg",
       "imagePosition": "50% 30%",
       "items": [
         {
@@ -453,7 +452,7 @@
           "title": "Dune: Part Two",
           "duration": "2h 46m",
           "description": "Paul Atreides joins the Fremen on the desert planet Arrakis and sets out to avenge his family against the forces that destroyed it. As he is drawn between the love he feels for Chani and the fate of the known universe, he must prevent a terrible future that only he can foresee. A sweeping science-fiction epic of war, faith and power, built on enormous desert landscapes and a thundering score.",
-          "image": "/clients/client-c/hero-dune.jpg"
+          "image": "/clients/client-c/kids-aang.jpg"
         },
         {
           "locked": true,
@@ -466,14 +465,14 @@
           "title": "Blade Runner 2049",
           "duration": "2h 44m",
           "description": "Thirty years after the original film, a new blade runner, Officer K, uncovers a long-buried secret that could plunge what remains of society into chaos. His discovery sends him searching for Rick Deckard, a former blade runner who has been missing for decades. A slow, atmospheric neo-noir about memory, identity and what it means to be human, shot in striking neon and fog.",
-          "image": "/clients/client-c/hero-star-wars.jpg"
+          "image": "/clients/client-c/kids-mario.jpg"
         },
         {
           "category": "Sci-Fi · Thriller",
           "time": "2010",
           "title": "Inception",
           "duration": "2h 28m",
-          "image": "/clients/client-c/hero-avengers.jpg"
+          "image": "/clients/client-c/kids-ice-age.jpg"
         },
         {
           "category": "Sci-Fi",
@@ -481,7 +480,7 @@
           "title": "Interstellar",
           "duration": "2h 49m",
           "description": "As Earth's crops fail and humanity runs out of time, a former pilot joins a team of explorers who travel through a wormhole in search of a new home. Out among the stars, every decision costs years of life back home. A large-scale science-fiction story that is just as much about a father and his daughter as it is about space and time.",
-          "image": "/clients/client-c/hero-new-world.jpg"
+          "image": "/clients/client-c/kids-girl-stars.jpg"
         },
         {
           "category": "Action",
@@ -489,14 +488,14 @@
           "title": "Mad Max: Fury Road",
           "duration": "2h",
           "description": "In a desert wasteland ruled by a tyrant, a lone drifter and a rebel commander flee across the sands with a group of escapees in a war rig, pursued by an army of fanatical warriors. Almost the entire film is one long chase, built from real stunts and vehicles and driven by a pounding, percussive score.",
-          "image": "/clients/client-c/hero-ruins.jpg"
+          "image": "/clients/client-c/kids-mario.jpg"
         },
         {
           "category": "Action · Crime",
           "time": "2008",
           "title": "The Dark Knight",
           "duration": "2h 32m",
-          "image": "/clients/client-c/hero-comics.jpg"
+          "image": "/clients/client-c/kids-angry-birds.jpg"
         }
       ]
     },
@@ -510,7 +509,7 @@
           "time": "2018",
           "title": "Spider-Man: Into the Spider-Verse",
           "duration": "1h 57m",
-          "image": "/clients/client-c/hero-comics.jpg",
+          "image": "/clients/client-c/kids-angry-birds.jpg",
           "description": "Teenager Miles Morales becomes Spider-Man of his reality and crosses paths with his counterparts from other dimensions to stop a threat to all realities. Part coming-of-age story and part comic-book love letter, it mixes hand-drawn textures, halftone dots and bold sound-effect lettering into a look unlike any other animated superhero film."
         },
         {
@@ -518,7 +517,7 @@
           "time": "2023",
           "title": "Spider-Man: Across the Spider-Verse",
           "duration": "2h 20m",
-          "image": "/clients/client-c/hero-comics.jpg",
+          "image": "/clients/client-c/kids-angry-birds.jpg",
           "description": "Miles Morales is catapulted across the Multiverse, where he meets a team of Spider-People charged with protecting its very existence. When the heroes clash over how to handle a new threat, Miles must redefine what it means to be a hero so he can save the people he loves most. Every universe is drawn in its own animation style, from watercolour to comic-book print."
         },
         {
@@ -527,21 +526,21 @@
           "title": "Logan",
           "duration": "2h 17m",
           "description": "In a near future where mutants are nearly extinct, an ageing and weary Logan cares for a frail Professor X in a hideout on the Mexican border. When a mysterious young girl is brought to him and a ruthless group pursues her, he is forced to face the past he tried to leave behind. A stripped-back, emotional road movie that closes a long chapter for the character.",
-          "image": "/clients/client-c/hero-avengers.jpg"
+          "image": "/clients/client-c/kids-ice-age.jpg"
         },
         {
           "category": "Crime · Superhero",
           "time": "2022",
           "title": "The Batman",
           "duration": "2h 56m",
-          "image": "/clients/client-c/hero-ruins.jpg"
+          "image": "/clients/client-c/kids-mario.jpg"
         },
         {
           "category": "Superhero · Mystery",
           "time": "2009",
           "title": "Watchmen",
           "duration": "2h 42m",
-          "image": "/clients/client-c/hero-cathedral.jpg"
+          "image": "/clients/client-c/kids-girl-stars.jpg"
         }
       ]
     },
@@ -550,7 +549,7 @@
       "title": "Blue Lock promo card",
       "layout": "card",
       "size": "md",
-      "image": "/clients/client-c/hero-blue-lock.jpg",
+      "image": "/clients/client-c/kids-bluey.jpg",
       "imagePosition": "50% 30%",
       "imageSide": "left",
       "sponsor": "Ad",
@@ -569,7 +568,7 @@
           "title": "Fantasy Film Marathon Night",
           "when": "Fri · 6:00 PM",
           "description": "An evening of fantasy favourites back to back, with trivia between films.",
-          "image": "/clients/client-c/hero-lord-of-the-rings.jpg"
+          "image": "/clients/client-c/kids-beavers.jpg"
         },
         {
           "month": "Dec",
@@ -577,7 +576,7 @@
           "title": "New Year's Eve Movie Marathon",
           "when": "Thu · 4:00 PM",
           "description": "See out the year with a lineup of crowd-pleasers chosen by our viewers.",
-          "image": "/clients/client-c/hero-dune.jpg"
+          "image": "/clients/client-c/kids-aang.jpg"
         },
         {
           "month": "Feb",
@@ -585,7 +584,7 @@
           "title": "Awards night live red carpet",
           "when": "Sun · 5:30 PM",
           "description": "Live red-carpet coverage and reactions as the season's biggest names arrive.",
-          "image": "/clients/client-c/hero-avengers.jpg"
+          "image": "/clients/client-c/kids-ice-age.jpg"
         }
       ]
     },
@@ -597,7 +596,7 @@
           "category": "Sports · Drama",
           "time": "Series",
           "title": "Blue Lock",
-          "image": "/clients/client-c/hero-blue-lock.jpg"
+          "image": "/clients/client-c/kids-bluey.jpg"
         },
         {
           "category": "Anime · Romance",
@@ -605,28 +604,28 @@
           "title": "Your Name",
           "duration": "1h 46m",
           "description": "Two strangers, a country girl and a Tokyo boy, discover they are swapping bodies in their sleep. As they leave notes for each other and slowly begin to know one another, they realise something much bigger links their two lives. A romance, a mystery and a visual feast of skies, trains and city lights.",
-          "image": "/clients/client-c/hero-cosmic-duel.jpg"
+          "image": "/clients/client-c/kids-beaver.jpg"
         },
         {
           "category": "Animation · Fantasy",
           "time": "2001",
           "title": "Spirited Away",
           "duration": "2h 5m",
-          "image": "/clients/client-c/hero-comics.jpg"
+          "image": "/clients/client-c/kids-angry-birds.jpg"
         },
         {
           "category": "Anime · Sci-Fi",
           "time": "1988",
           "title": "Akira",
           "duration": "2h 4m",
-          "image": "/clients/client-c/hero-new-world.jpg"
+          "image": "/clients/client-c/kids-girl-stars.jpg"
         },
         {
           "category": "Anime · Action",
           "time": "2020",
           "title": "Demon Slayer: Mugen Train",
           "duration": "1h 57m",
-          "image": "/clients/client-c/hero-ruins.jpg"
+          "image": "/clients/client-c/kids-mario.jpg"
         }
       ]
     },
@@ -639,7 +638,7 @@
           "time": "New",
           "title": "Avengers",
           "duration": "2h 20m",
-          "image": "/clients/client-c/hero-avengers.jpg",
+          "image": "/clients/client-c/kids-ice-age.jpg",
           "description": "Earth's mightiest heroes gather for a showdown against a towering, hooded armoured villain."
         },
         {
@@ -647,7 +646,7 @@
           "time": "New",
           "title": "Star Wars",
           "duration": "2h 05m",
-          "image": "/clients/client-c/hero-star-wars.jpg",
+          "image": "/clients/client-c/kids-mario.jpg",
           "description": "A lone fighter looks back over his shoulder in a galaxy far, far away."
         },
         {
@@ -655,7 +654,7 @@
           "time": "New",
           "title": "The Lord of the Rings",
           "duration": "2h 30m",
-          "image": "/clients/client-c/hero-lord-of-the-rings.jpg",
+          "image": "/clients/client-c/kids-beavers.jpg",
           "description": "A crowned lord stands before a sky of fire, his dark court at his back."
         },
         {
@@ -663,7 +662,7 @@
           "time": "New",
           "title": "Cathedral of Shadows",
           "duration": "2h 10m",
-          "image": "/clients/client-c/hero-cathedral.jpg",
+          "image": "/clients/client-c/kids-girl-stars.jpg",
           "description": "A hooded, armoured figure descends a grand staircase beneath towering stained-glass windows, watched by silent robed figures."
         },
         {
@@ -671,7 +670,7 @@
           "time": "New",
           "title": "Heroes of the Ruins",
           "duration": "2h 15m",
-          "image": "/clients/client-c/hero-ruins.jpg",
+          "image": "/clients/client-c/kids-mario.jpg",
           "description": "Two heroes stand among smoking wreckage as an energy beam lights up the sky and a hulking threat rises behind them."
         },
         {
@@ -679,7 +678,7 @@
           "time": "New",
           "title": "Urban Jungle",
           "duration": "1h 58m",
-          "image": "/clients/client-c/hero-urban-jungle.jpg",
+          "image": "/clients/client-c/kids-beavers.jpg",
           "description": "A team of explorers faces a very tall surprise in a snowy city street, where a giraffe rises from an open manhole."
         },
         {
@@ -687,7 +686,7 @@
           "time": "New",
           "title": "New World",
           "duration": "2h 40m",
-          "image": "/clients/client-c/hero-new-world.jpg",
+          "image": "/clients/client-c/kids-girl-stars.jpg",
           "description": "Two faces turn toward the horizon as a wandering sage keeps watch, between a wrecked desert and a shining new city."
         },
         {
@@ -695,7 +694,7 @@
           "time": "New",
           "title": "Cosmic Duel",
           "duration": "2h 05m",
-          "image": "/clients/client-c/hero-cosmic-duel.jpg",
+          "image": "/clients/client-c/kids-beaver.jpg",
           "description": "Two warriors, one glowing blue and one burning red, face off across a nebula of stars."
         },
         {
@@ -703,14 +702,14 @@
           "time": "2022",
           "title": "Everything Everywhere All at Once",
           "duration": "2h 19m",
-          "image": "/clients/client-c/hero-comics.jpg"
+          "image": "/clients/client-c/kids-angry-birds.jpg"
         },
         {
           "category": "Thriller · Drama",
           "time": "2019",
           "title": "Parasite",
           "duration": "2h 12m",
-          "image": "/clients/client-c/hero-fantastic-beasts.jpg"
+          "image": "/clients/client-c/kids-bluey.jpg"
         },
         {
           "category": "Sci-Fi",
@@ -718,7 +717,7 @@
           "title": "Dune: Part Two",
           "duration": "2h 46m",
           "description": "Paul Atreides joins the Fremen on the desert planet Arrakis and sets out to avenge his family against the forces that destroyed it. As he is drawn between the love he feels for Chani and the fate of the known universe, he must prevent a terrible future that only he can foresee. A sweeping science-fiction epic of war, faith and power, built on enormous desert landscapes and a thundering score.",
-          "image": "/clients/client-c/hero-dune.jpg"
+          "image": "/clients/client-c/kids-aang.jpg"
         },
         {
           "category": "Animation",
@@ -726,20 +725,20 @@
           "title": "Spider-Man: Across the Spider-Verse",
           "duration": "2h 20m",
           "description": "Miles Morales is catapulted across the Multiverse, where he meets a team of Spider-People charged with protecting its very existence. When the heroes clash over how to handle a new threat, Miles must redefine what it means to be a hero so he can save the people he loves most. Every universe is drawn in its own animation style, from watercolour to comic-book print.",
-          "image": "/clients/client-c/hero-blue-lock.jpg"
+          "image": "/clients/client-c/kids-bluey.jpg"
         },
         {
           "category": "Crime",
           "time": "2022",
           "title": "The Batman",
           "duration": "2h 56m",
-          "image": "/clients/client-c/hero-avengers.jpg"
+          "image": "/clients/client-c/kids-ice-age.jpg"
         },
         {
           "category": "Sports",
           "time": "Series",
           "title": "Blue Lock",
-          "image": "/clients/client-c/hero-blue-lock.jpg"
+          "image": "/clients/client-c/kids-bluey.jpg"
         }
       ]
     },
@@ -760,7 +759,7 @@
           "episode": "Ep 212 · Today",
           "duration": "42 min",
           "description": "A weekly conversation about the films everyone is talking about, with spoiler warnings up front.",
-          "image": "/clients/client-c/hero-dune.jpg"
+          "image": "/clients/client-c/kids-aang.jpg"
         },
         {
           "title": "Frame by Frame",
@@ -769,7 +768,7 @@
           "episode": "Ep 64 · Yesterday",
           "duration": "38 min",
           "description": "One scene, broken down shot by shot: lighting, lenses and why it works.",
-          "image": "/clients/client-c/hero-avengers.jpg"
+          "image": "/clients/client-c/kids-ice-age.jpg"
         },
         {
           "title": "Page to Screen",
@@ -778,7 +777,7 @@
           "episode": "Ep 91 · 2 days ago",
           "duration": "47 min",
           "description": "How comic-book stories get adapted, and what changes between the page and the screen.",
-          "image": "/clients/client-c/hero-ruins.jpg"
+          "image": "/clients/client-c/kids-mario.jpg"
         },
         {
           "title": "Score & Sound",
@@ -787,7 +786,7 @@
           "episode": "Ep 48 · 3 days ago",
           "duration": "33 min",
           "description": "Composers and sound designers on the music and noise that make a film.",
-          "image": "/clients/client-c/hero-urban-jungle.jpg"
+          "image": "/clients/client-c/kids-beavers.jpg"
         },
         {
           "title": "Anime Hour",
@@ -796,7 +795,7 @@
           "episode": "Ep 120 · 4 days ago",
           "duration": "36 min",
           "description": "New series, classic films and everything in between.",
-          "image": "/clients/client-c/hero-blue-lock.jpg"
+          "image": "/clients/client-c/kids-bluey.jpg"
         },
         {
           "title": "Cutting Room",
@@ -805,7 +804,7 @@
           "episode": "Ep 33 · 5 days ago",
           "duration": "29 min",
           "description": "Editors talk about the cuts you never notice.",
-          "image": "/clients/client-c/hero-lord-of-the-rings.jpg"
+          "image": "/clients/client-c/kids-beavers.jpg"
         }
       ]
     },

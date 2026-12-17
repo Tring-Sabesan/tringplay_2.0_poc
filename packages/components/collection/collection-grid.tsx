@@ -1,7 +1,7 @@
 import { detailsHref } from "@tringplay/helpers";
-import Link from "next/link";
 
-import { Badge, Thumb } from "@tringplay/components/common";
+import { Badge } from "@tringplay/components/common";
+import { ContentCard } from "@tringplay/components/content-card";
 import type { ContentDetail } from "@tringplay/types";
 
 function subtitle(c: ContentDetail): string {
@@ -29,27 +29,21 @@ export function CollectionGrid({
         <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {items.map((c) => (
             <li key={`${c.kind}/${c.slug}`}>
-              <Link
+              <ContentCard
                 href={detailsHref(c.kind, c.slug)}
-                transitionTypes={["nav-forward"]}
-                className="group block"
-              >
-                <Thumb
-                  src={c.image}
-                  sizes="(min-width: 1024px) 20vw, 50vw"
-                  className={c.kind === "podcast" ? "aspect-square" : undefined}
-                >
-                  {c.kind === "live" && c.status === "live" && (
+                image={c.image}
+                aspect={c.kind === "podcast" ? "square" : "video"}
+                sizes="(min-width: 1024px) 20vw, 50vw"
+                title={c.title}
+                overlay={
+                  c.kind === "live" && c.status === "live" ? (
                     <span className="absolute top-2 left-2">
                       <Badge kind="live" />
                     </span>
-                  )}
-                </Thumb>
-                <div className="mt-2 line-clamp-2 text-[13px] leading-snug font-semibold group-hover:underline group-hover:underline-offset-2">
-                  {c.title}
-                </div>
-                <div className="text-xs text-muted-foreground">{subtitle(c)}</div>
-              </Link>
+                  ) : undefined
+                }
+                meta={<div className="text-xs text-muted-foreground">{subtitle(c)}</div>}
+              />
             </li>
           ))}
         </ul>

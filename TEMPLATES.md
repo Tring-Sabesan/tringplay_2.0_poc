@@ -89,3 +89,7 @@ client-a has no `ui` block, so it uses every default.
 1. Edit `clients/<id>/client.json` (`ui`, `hero.layout`, `details`) and `theme.json`.
 2. `pnpm validate:config <id>` checks the keywords against the schemas.
 3. `NEXT_PUBLIC_CLIENT_ID=<id>` in `.env.local` plus a `pnpm dev` restart shows it. `pnpm build:client <id>` builds it and checks that other clients' brands are absent from the bundle.
+
+## 7. See every look live
+
+Run `pnpm dev` and open `/design-showcase`. It renders every keyword and layout above with the real components, lets you switch theme, font, radius and device width, expand or compare previews, and shows each client's full home page. Dev only: it returns 404 in production builds.

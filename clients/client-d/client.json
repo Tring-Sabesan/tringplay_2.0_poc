@@ -94,7 +94,7 @@
     "items": [
       {
         "title": "Strikers",
-        "image": "/clients/client-d/hero-blue-lock.jpg",
+        "image": "/clients/client-d/sport-lamine-yamal.jpg",
         "imagePosition": "50% 0%",
         "category": "Football · Drama",
         "year": "2026",
@@ -134,7 +134,7 @@
       },
       {
         "title": "Road to the Final",
-        "image": "/clients/client-d/hero-comics.jpg",
+        "image": "/clients/client-d/sport-kobe-bryant.jpg",
         "category": "Football · Docuseries",
         "year": "2026",
         "description": "Cameras follow two clubs through every training session, dressing room and nervous night on the way to the cup final.",
@@ -160,7 +160,7 @@
       },
       {
         "title": "Full Throttle",
-        "image": "/clients/client-d/hero-cathedral.jpg",
+        "image": "/clients/client-d/sport-csk-logo.jpg",
         "category": "Motorsport · Docuseries",
         "year": "2025",
         "description": "Drivers, engineers and team bosses go behind the scenes of a full championship season.",
@@ -186,15 +186,14 @@
       }
     ]
   },
-  "motionThumbnails": ["/clients/client-d/385636_medium.mp4"],
   "hero": {
     "layout": "fade-left",
     "autoplayMs": 7000,
-    "image": "/clients/client-d/hero-avengers.jpg",
+    "image": "/clients/client-d/sport-lamine-yamal.jpg",
     "slides": [
       {
         "live": false,
-        "image": "/clients/client-d/hero-avengers.jpg",
+        "image": "/clients/client-d/sport-lamine-yamal.jpg",
         "imagePosition": "50% 40%",
         "channel": "Arena One",
         "title": "Apex Cup Final: Rovers vs Atlas",
@@ -212,7 +211,7 @@
       },
       {
         "live": false,
-        "image": "/clients/client-d/hero-cosmic-duel.jpg",
+        "image": "/clients/client-d/sport-nfl.jpg",
         "imagePosition": "50% 45%",
         "channel": "Ringside",
         "title": "Title Fight: Blue Corner vs Red Corner",
@@ -230,7 +229,7 @@
       },
       {
         "live": false,
-        "image": "/clients/client-d/hero-lord-of-the-rings.jpg",
+        "image": "/clients/client-d/sport-world-cup-2023.jpg",
         "imagePosition": "50% 35%",
         "channel": "Pitch Live",
         "title": "Night Final: Lions vs Titans",
@@ -261,7 +260,7 @@
           "watching": "84.6K",
           "progress": 0.55,
           "description": "The big match of the night live from the stadium, with pre-match build-up and full analysis afterwards.",
-          "image": "/clients/client-d/hero-star-wars.jpg"
+          "image": "/clients/client-d/sport-rcb.jpg"
         },
         {
           "code": "PL",
@@ -271,7 +270,7 @@
           "watching": "31.2K",
           "progress": 0.3,
           "description": "Floodlit cricket from the first ball to the presentation.",
-          "image": "/clients/client-d/hero-lord-of-the-rings.jpg"
+          "image": "/clients/client-d/sport-world-cup-2023.jpg"
         },
         {
           "code": "FL",
@@ -281,7 +280,7 @@
           "watching": "22.7K",
           "progress": 0.7,
           "description": "Every lap of the night race with onboard cameras and team radio.",
-          "image": "/clients/client-d/hero-cathedral.jpg"
+          "image": "/clients/client-d/sport-csk-logo.jpg"
         },
         {
           "code": "RS",
@@ -291,7 +290,7 @@
           "watching": "18.9K",
           "progress": 0.15,
           "description": "The full fight card live, with the main event after the undercard.",
-          "image": "/clients/client-d/hero-cosmic-duel.jpg"
+          "image": "/clients/client-d/sport-nfl.jpg"
         }
       ]
     },
@@ -347,7 +346,7 @@
       "title": "Cup month banner",
       "layout": "banner",
       "size": "md",
-      "image": "/clients/client-d/hero-avengers.jpg",
+      "image": "/clients/client-d/sport-lamine-yamal.jpg",
       "imagePosition": "50% 40%",
       "sponsor": "Promoted",
       "heading": "Cup Month on ArenaPlay",
@@ -369,7 +368,7 @@
           "time": "2026",
           "title": "Apex Cup Final: Rovers vs Atlas",
           "duration": "2h 05m",
-          "image": "/clients/client-d/hero-avengers.jpg",
+          "image": "/clients/client-d/sport-lamine-yamal.jpg",
           "description": "The two best sides of the season meet at a packed national stadium. Extra time, a penalty shootout and a final whistle nobody saw coming."
         },
         {
@@ -377,7 +376,7 @@
           "time": "2026",
           "title": "Derby Night: Northside vs Southside",
           "duration": "1h 58m",
-          "image": "/clients/client-d/hero-star-wars.jpg",
+          "image": "/clients/client-d/sport-rcb.jpg",
           "description": "The city's oldest rivalry under the floodlights, with every tackle, chant and last-gasp chance."
         },
         {
@@ -385,7 +384,7 @@
           "time": "2026",
           "title": "Goal of the Season 2026",
           "duration": "48m",
-          "image": "/clients/client-d/hero-cosmic-duel.jpg",
+          "image": "/clients/client-d/sport-nfl.jpg",
           "description": "Fans voted for the strikes that shook the net this year. Volleys, long-range rockets and one overhead kick you have to see twice."
         },
         {
@@ -393,7 +392,7 @@
           "time": "2026",
           "title": "Matchday Extra: Week 30",
           "duration": "1h 12m",
-          "image": "/clients/client-d/hero-dune.jpg",
+          "image": "/clients/client-d/sport-cummins-australia.jpg",
           "description": "Every goal, save and talking point from the weekend's fixtures, with the studio panel breaking down the key moments."
         },
         {
@@ -401,7 +400,7 @@
           "time": "2025",
           "title": "Last-Minute Winners",
           "duration": "54m",
-          "image": "/clients/client-d/hero-ruins.jpg",
+          "image": "/clients/client-d/sport-mumbai-indians.jpg",
           "description": "Ten matches decided in the dying seconds, and the players who delivered when it mattered most."
         }
       ]
@@ -457,7 +456,7 @@
       "type": "collection",
       "title": "Season 2026",
       "description": "The stories of the year: finals, rivalries and the people who made them happen, all in one place.",
-      "image": "/clients/client-d/hero-fantastic-beasts.jpg",
+      "image": "/clients/client-d/sport-world-cup-2023.jpg",
       "imagePosition": "50% 30%",
       "items": [
         {
@@ -496,7 +495,7 @@
           "time": "2026",
           "title": "Night Final: Lions vs Titans",
           "duration": "3h 10m",
-          "image": "/clients/client-d/hero-lord-of-the-rings.jpg",
+          "image": "/clients/client-d/sport-world-cup-2023.jpg",
           "description": "A floodlit final that goes down to the last over. Big hitting, a stunning catch on the boundary and a nerve-shredding finish."
         },
         {
@@ -504,7 +503,7 @@
           "time": "2026",
           "title": "Test Match Day Five Highlights",
           "duration": "1h 30m",
-          "image": "/clients/client-d/hero-cathedral.jpg",
+          "image": "/clients/client-d/sport-csk-logo.jpg",
           "description": "The final day of a five-day battle: a stubborn defence, a collapse and a chase that went to the wire."
         },
         {
@@ -512,7 +511,7 @@
           "time": "2025",
           "title": "Super Over Specials",
           "duration": "52m",
-          "image": "/clients/client-d/hero-urban-jungle.jpg",
+          "image": "/clients/client-d/sport-csk-logo.jpg",
           "description": "When one over decides the match. The tensest tie-breakers of the past three seasons."
         },
         {
@@ -520,7 +519,7 @@
           "time": "2025",
           "title": "Bowlers Who Changed Games",
           "duration": "1h 05m",
-          "image": "/clients/client-d/hero-new-world.jpg",
+          "image": "/clients/client-d/sport-cummins-australia.jpg",
           "description": "Spells of pace and spin that turned matches on their head, with the bowlers themselves looking back."
         }
       ]
@@ -535,7 +534,7 @@
           "time": "2026",
           "title": "Desert Rally: Final Stage",
           "duration": "1h 45m",
-          "image": "/clients/client-d/hero-dune.jpg",
+          "image": "/clients/client-d/sport-cummins-australia.jpg",
           "description": "Dust, dunes and a one-second gap at the start of the last stage. Cars and bikes race to the finish line."
         },
         {
@@ -548,7 +547,7 @@
           "time": "2026",
           "title": "Grand Prix: Night Race",
           "duration": "2h 00m",
-          "image": "/clients/client-d/hero-cathedral.jpg",
+          "image": "/clients/client-d/sport-csk-logo.jpg",
           "description": "Lights, speed and a tyre strategy gamble under the city skyline in the season's most dramatic race."
         },
         {
@@ -556,7 +555,7 @@
           "time": "2026",
           "title": "Qualifying Shootout",
           "duration": "1h 10m",
-          "image": "/clients/client-d/hero-new-world.jpg",
+          "image": "/clients/client-d/sport-cummins-australia.jpg",
           "description": "The fastest laps of the weekend, corner by corner, with onboard cameras from the front row."
         },
         {
@@ -564,7 +563,7 @@
           "time": "2025",
           "title": "Pit Lane Stories",
           "duration": "52m",
-          "image": "/clients/client-d/hero-ruins.jpg",
+          "image": "/clients/client-d/sport-mumbai-indians.jpg",
           "description": "Mechanics, strategists and drivers explain what really happens in two seconds at a pit stop."
         }
       ]
@@ -574,7 +573,7 @@
       "title": "Strikers promo card",
       "layout": "card",
       "size": "md",
-      "image": "/clients/client-d/hero-blue-lock.jpg",
+      "image": "/clients/client-d/sport-lamine-yamal.jpg",
       "imagePosition": "50% 30%",
       "imageSide": "left",
       "sponsor": "Ad",
@@ -593,7 +592,7 @@
           "title": "Cup Semi-Final: Live",
           "when": "Sun · 7:30 PM",
           "description": "Both semi-finals back to back, with the draw for the final afterwards.",
-          "image": "/clients/client-d/hero-avengers.jpg"
+          "image": "/clients/client-d/sport-lamine-yamal.jpg"
         },
         {
           "month": "Jan",
@@ -601,7 +600,7 @@
           "title": "Night Race Season Opener",
           "when": "Fri · 8:00 PM",
           "description": "The new season starts under the lights with qualifying and the full race.",
-          "image": "/clients/client-d/hero-cathedral.jpg"
+          "image": "/clients/client-d/sport-csk-logo.jpg"
         },
         {
           "month": "Jan",
@@ -609,7 +608,7 @@
           "title": "Heavyweight Title Night",
           "when": "Sat · 9:00 PM",
           "description": "The full card live from the arena, with the walk-outs and the main event.",
-          "image": "/clients/client-d/hero-cosmic-duel.jpg"
+          "image": "/clients/client-d/sport-nfl.jpg"
         }
       ]
     },
@@ -627,7 +626,7 @@
           "time": "2026",
           "title": "Title Fight: Blue Corner vs Red Corner",
           "duration": "2h 30m",
-          "image": "/clients/client-d/hero-cosmic-duel.jpg",
+          "image": "/clients/client-d/sport-nfl.jpg",
           "description": "Two unbeaten champions, one belt. Twelve rounds, one decision and a rematch clause nobody expected."
         },
         {
@@ -635,7 +634,7 @@
           "time": "2025",
           "title": "Knockout of the Year",
           "duration": "40m",
-          "image": "/clients/client-d/hero-avengers.jpg",
+          "image": "/clients/client-d/sport-lamine-yamal.jpg",
           "description": "The punches that ended the night early, replayed from every angle with the fighters' own commentary."
         },
         {
@@ -643,7 +642,7 @@
           "time": "2026",
           "title": "Heavyweight Rematch",
           "duration": "2h 10m",
-          "image": "/clients/client-d/hero-cathedral.jpg",
+          "image": "/clients/client-d/sport-csk-logo.jpg",
           "description": "A grudge settled in the ring after two years. Full card, walk-outs and the main event."
         },
         {
@@ -651,7 +650,7 @@
           "time": "2025",
           "title": "Fight Camp Diaries",
           "duration": "55m",
-          "image": "/clients/client-d/hero-comics.jpg",
+          "image": "/clients/client-d/sport-kobe-bryant.jpg",
           "description": "Twelve weeks of training, cuts and doubts in the lead-up to the biggest fight of a career."
         }
       ]
@@ -665,7 +664,7 @@
           "time": "2026",
           "title": "Centre Court: Championship Final",
           "duration": "3h 05m",
-          "image": "/clients/client-d/hero-urban-jungle.jpg",
+          "image": "/clients/client-d/sport-csk-logo.jpg",
           "description": "Five sets, two champions and a tiebreak for the title on the sport's most famous lawn."
         },
         {
@@ -673,7 +672,7 @@
           "time": "2026",
           "title": "Hoops Night: Eagles vs Wolves",
           "duration": "2h 20m",
-          "image": "/clients/client-d/hero-lord-of-the-rings.jpg",
+          "image": "/clients/client-d/sport-world-cup-2023.jpg",
           "description": "A back-and-forth game decided by a buzzer-beater from half court."
         },
         {
@@ -681,7 +680,7 @@
           "time": "2025",
           "title": "Slam Dunk Contest",
           "duration": "1h 15m",
-          "image": "/clients/client-d/hero-fantastic-beasts.jpg",
+          "image": "/clients/client-d/sport-world-cup-2023.jpg",
           "description": "The league's high flyers go head to head for the trophy, with a few jaw-dropping dunks."
         },
         {
@@ -689,7 +688,7 @@
           "time": "2026",
           "title": "Sprint Kings: 100m Final",
           "duration": "1h 00m",
-          "image": "/clients/client-d/hero-star-wars.jpg",
+          "image": "/clients/client-d/sport-rcb.jpg",
           "description": "Nine seconds, eight lanes and a photo finish. Heats, semis and the final from the world championships."
         },
         {
@@ -697,7 +696,7 @@
           "time": "2026",
           "title": "Rugby: The Big Decider",
           "duration": "1h 50m",
-          "image": "/clients/client-d/hero-ruins.jpg",
+          "image": "/clients/client-d/sport-mumbai-indians.jpg",
           "description": "Two packs, one trophy and a try in the corner that sent the stadium wild."
         }
       ]
@@ -710,19 +709,19 @@
           "category": "Football · Series",
           "time": "Series",
           "title": "Strikers",
-          "image": "/clients/client-d/hero-blue-lock.jpg"
+          "image": "/clients/client-d/sport-lamine-yamal.jpg"
         },
         {
           "category": "Football · Series",
           "time": "Series",
           "title": "Road to the Final",
-          "image": "/clients/client-d/hero-comics.jpg"
+          "image": "/clients/client-d/sport-kobe-bryant.jpg"
         },
         {
           "category": "Motorsport · Series",
           "time": "Series",
           "title": "Full Throttle",
-          "image": "/clients/client-d/hero-cathedral.jpg"
+          "image": "/clients/client-d/sport-csk-logo.jpg"
         }
       ]
     },
@@ -735,7 +734,7 @@
           "time": "New",
           "title": "Pre-Season Preview Show",
           "duration": "42m",
-          "image": "/clients/client-d/hero-dune.jpg",
+          "image": "/clients/client-d/sport-cummins-australia.jpg",
           "description": "New signings, new kits and new hopes: our experts preview the campaign ahead."
         },
         {
@@ -743,7 +742,7 @@
           "time": "New",
           "title": "Women's Cup Semi-Final",
           "duration": "1h 55m",
-          "image": "/clients/client-d/hero-avengers.jpg",
+          "image": "/clients/client-d/sport-lamine-yamal.jpg",
           "description": "A packed semi-final with a late equaliser and a shootout to decide who goes through."
         },
         {
@@ -751,7 +750,7 @@
           "time": "New",
           "title": "City Marathon Live Recap",
           "duration": "1h 20m",
-          "image": "/clients/client-d/hero-urban-jungle.jpg",
+          "image": "/clients/client-d/sport-csk-logo.jpg",
           "description": "Forty-two kilometres through the streets, from the elite start to the last finisher across the line."
         },
         {
@@ -759,7 +758,7 @@
           "time": "New",
           "title": "Mountain Stage: Tour Highlights",
           "duration": "1h 05m",
-          "image": "/clients/client-d/hero-new-world.jpg",
+          "image": "/clients/client-d/sport-cummins-australia.jpg",
           "description": "The queen stage of the tour: five climbs, a breakaway and a descent that decided the race."
         },
         {
@@ -767,7 +766,7 @@
           "time": "New",
           "title": "Open Championship Round Three",
           "duration": "2h 00m",
-          "image": "/clients/client-d/hero-cathedral.jpg",
+          "image": "/clients/client-d/sport-csk-logo.jpg",
           "description": "Moving day on the links as the leaderboard reshuffles in wind and rain."
         },
         {
@@ -775,7 +774,7 @@
           "time": "New",
           "title": "Swim Meet Finals Night",
           "duration": "1h 40m",
-          "image": "/clients/client-d/hero-comics.jpg",
+          "image": "/clients/client-d/sport-kobe-bryant.jpg",
           "description": "Records fall in the pool as the world's fastest swimmers go for gold."
         },
         {
@@ -783,7 +782,7 @@
           "time": "New",
           "title": "Esports Arena Grand Final",
           "duration": "2h 15m",
-          "image": "/clients/client-d/hero-cosmic-duel.jpg",
+          "image": "/clients/client-d/sport-nfl.jpg",
           "description": "Five games, ten players and a stadium full of fans for the biggest esports final of the year."
         },
         {
@@ -791,7 +790,7 @@
           "time": "New",
           "title": "Rally Raid Daily Digest",
           "duration": "30m",
-          "image": "/clients/client-d/hero-ruins.jpg",
+          "image": "/clients/client-d/sport-mumbai-indians.jpg",
           "description": "A half-hour recap of every stage, every crash and every comeback from the rally."
         }
       ]
@@ -813,7 +812,7 @@
           "episode": "Ep 212 · Today",
           "duration": "42 min",
           "description": "A weekly conversation about the weekend's matches, the managers under pressure and the transfer rumours.",
-          "image": "/clients/client-d/hero-dune.jpg"
+          "image": "/clients/client-d/sport-cummins-australia.jpg"
         },
         {
           "title": "Wicket Talk",
@@ -822,7 +821,7 @@
           "episode": "Ep 64 · Yesterday",
           "duration": "38 min",
           "description": "Pitch reports, selection debates and the over that changed the match.",
-          "image": "/clients/client-d/hero-lord-of-the-rings.jpg"
+          "image": "/clients/client-d/sport-world-cup-2023.jpg"
         },
         {
           "title": "Box to Box",
@@ -831,7 +830,7 @@
           "episode": "Ep 91 · 2 days ago",
           "duration": "47 min",
           "description": "One match, broken down move by move: shape, pressing and why it worked.",
-          "image": "/clients/client-d/hero-avengers.jpg"
+          "image": "/clients/client-d/sport-lamine-yamal.jpg"
         },
         {
           "title": "Pit Wall",
@@ -840,7 +839,7 @@
           "episode": "Ep 48 · 3 days ago",
           "duration": "33 min",
           "description": "Strategists and drivers on the calls that win and lose races.",
-          "image": "/clients/client-d/hero-cathedral.jpg"
+          "image": "/clients/client-d/sport-csk-logo.jpg"
         },
         {
           "title": "Ringside Radio",
@@ -849,7 +848,7 @@
           "episode": "Ep 120 · 4 days ago",
           "duration": "36 min",
           "description": "Fight previews, camp news and the judges' scorecards.",
-          "image": "/clients/client-d/hero-cosmic-duel.jpg"
+          "image": "/clients/client-d/sport-nfl.jpg"
         },
         {
           "title": "The Warm-Up",
@@ -858,7 +857,7 @@
           "episode": "Ep 33 · 5 days ago",
           "duration": "29 min",
           "description": "Athletes on training, recovery and what it takes to stay at the top.",
-          "image": "/clients/client-d/hero-urban-jungle.jpg"
+          "image": "/clients/client-d/sport-csk-logo.jpg"
         }
       ]
     },

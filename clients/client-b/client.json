@@ -156,7 +156,6 @@
       }
     ]
   },
-  "motionThumbnails": ["/clients/client-b/385636_medium.mp4"],
   "hero": {
     "layout": "thumbnails",
     "autoplayMs": 7000,
