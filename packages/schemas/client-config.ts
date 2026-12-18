@@ -1,6 +1,7 @@
 import {
   AD_LAYOUTS,
   AD_SIZES,
+  AD_TONES,
   AUTH_METHODS,
   COLLECTION_ITEM_TYPES,
   CONTENT_KINDS,
@@ -10,6 +11,7 @@ import {
   PLAYER_BLOCKS,
   PLAYLIST_COMPONENTS,
   SECTION_COMPONENTS,
+  SECTION_DISPLAYS,
   SECTION_TYPES,
   PROVIDER_TYPES,
   SETTINGS_SECTIONS,
@@ -21,7 +23,14 @@ import { z } from "zod";
 
 const badgeSchema = z.enum(["breaking", "developing"]);
 
-export const HERO_LAYOUTS = ["cinematic", "fade-left", "thumbnails", "peek"] as const;
+export const HERO_LAYOUTS = [
+  "cinematic",
+  "fade-left",
+  "thumbnails",
+  "peek",
+  "editorial",
+  "tilt",
+] as const;
 export const HERO_TRANSITIONS = ["fade", "slide"] as const;
 export const HERO_HEIGHTS = ["sm", "md", "lg", "screen"] as const;
 export const HERO_ALIGNS = ["left", "center"] as const;
@@ -113,6 +122,8 @@ const storySchema = z.object({
   time: z.string(),
   title: z.string(),
   duration: z.string().optional(),
+  /** A short tag some looks show on the title (e.g. the featured tile of a mosaic: "Pick of the week"). */
+  label: z.string().optional(),
 });
 
 export const legalDocSchema = z.object({
@@ -156,6 +167,8 @@ const adPresentation = {
     .optional(),
   /** Which side the image sits on in the `card` layout (from the `sm` breakpoint up). */
   imageSide: z.enum(["left", "right"]).default("left"),
+  /** `solid` draws a block of the primary colour instead of the picture. */
+  tone: z.enum(AD_TONES).default("image"),
 };
 
 /** The slider as a home section: slides here, its options come from the template variant. */
@@ -191,7 +204,14 @@ export const sectionBodySchema = z.discriminatedUnion("type", [
     ...baseSection,
     type: z.literal("top10"),
     items: z
-      .array(z.object({ type: z.enum(COLLECTION_ITEM_TYPES), title: z.string() }))
+      .array(
+        z.object({
+          type: z.enum(COLLECTION_ITEM_TYPES),
+          title: z.string(),
+          /** Rank change shown by the `list` display: "+3", "-2", "new" or "same". */
+          trend: z.string().optional(),
+        }),
+      )
       .min(1)
       .max(10),
   }),
@@ -287,6 +307,8 @@ export const sectionSchema = z.intersection(
   z.object({
     ...sectionPresentation,
     ...adPresentation,
+    /** How the section kind draws itself (see SECTION_DISPLAYS). From the template. */
+    display: z.enum(SECTION_DISPLAYS).default("default"),
     /** Slider options when the section is a hero (from the template variant). */
     heroOptions: heroOptionsSchema.optional(),
   }),
@@ -301,6 +323,8 @@ export const sectionTemplateSchema = z.object({
   size: adPresentation.size.optional(),
   aspectRatio: adPresentation.aspectRatio,
   imageSide: adPresentation.imageSide.optional(),
+  tone: adPresentation.tone.optional(),
+  display: z.enum(SECTION_DISPLAYS).optional(),
 });
 
 const variantBase = {
@@ -324,9 +348,11 @@ export const variantSchema = z.discriminatedUnion("component", [
     size: adPresentation.size.optional(),
     aspectRatio: adPresentation.aspectRatio,
     imageSide: adPresentation.imageSide.optional(),
+    tone: adPresentation.tone.optional(),
   }),
   z.object({
     ...variantBase,
+    display: z.enum(SECTION_DISPLAYS).optional(),
     component: z.enum(
       SECTION_COMPONENTS.filter((c) => c !== "hero" && c !== "ad") as [
         Exclude<(typeof SECTION_COMPONENTS)[number], "hero" | "ad">,

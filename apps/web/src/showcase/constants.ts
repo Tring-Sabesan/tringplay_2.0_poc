@@ -17,16 +17,16 @@ export const UI_KIND: Partial<Record<PreviewKind, UiComponent>> = {
 
 /** The keywords the showcase brief expects. Anything missing from the code is shown as unsupported. */
 const EXPECTED: Record<string, readonly string[]> = {
-  header: ["classic", "tabs", "pills", "bold"],
-  card: ["classic", "play", "glass", "soft", "panel"],
+  header: ["classic", "tabs", "pills", "bold", "floating"],
+  card: ["classic", "play", "glass", "soft", "panel", "tile", "chunky"],
   rail: ["classic", "edge", "roomy"],
   heading: ["classic", "inline"],
   top10: ["overlay", "tag"],
-  footer: ["classic", "filled"],
+  footer: ["classic", "filled", "giant"],
   "hero-look": ["classic", "playful"],
   background: ["classic", "aurora"],
-  "hero-layout": ["cinematic", "fade-left", "thumbnails", "peek"],
-  details: ["sidebar", "stacked", "backdrop", "cinematic", "split"],
+  "hero-layout": ["cinematic", "fade-left", "thumbnails", "peek", "editorial", "tilt"],
+  details: ["sidebar", "stacked", "backdrop", "cinematic", "split", "editorial"],
 };
 
 const cap = (v: string) =>
@@ -41,6 +41,8 @@ const DESCRIPTION: Record<string, string> = {
     "Bar fades from solid to translucent. Nav items are rounded pills, the active one filled.",
   "header:bold":
     "64px bar with a divider after the logo. Small uppercase, widely spaced labels. Active item in the primary colour.",
+  "header:floating":
+    "A rounded bar floating over the page with the nav centred. Search is an icon; the active item is a filled pill.",
   "card:classic": "Rounded poster with a slight zoom on hover.",
   "card:play":
     "Sharper corners. On hover a shade appears and a round primary play button rises in.",
@@ -48,6 +50,10 @@ const DESCRIPTION: Record<string, string> = {
     "On hover the poster grows with a deep shadow, dims, and shows a centred frosted play button.",
   "card:soft":
     "Very rounded with a soft shadow. On hover the poster lifts and a yellow play button pops in.",
+  "card:chunky":
+    "A rounded panel with a raised bottom edge around the poster. A round play button always sits on the art; the title is bold in the heading font. Hover lifts the card.",
+  "card:tile":
+    "Listing pages draw each title as a rounded image tile with the category and title over it, like the editorial home.",
   "card:panel":
     "The card sits in a bordered panel. On hover the border turns primary and a small play button slides in.",
   "rail:classic": "Normal gaps with round arrow buttons in the header.",
@@ -60,6 +66,7 @@ const DESCRIPTION: Record<string, string> = {
   "top10:tag": 'A "Top 10 #n" tag hangs from the top of the poster.',
   "footer:classic": "Transparent footer with a top border.",
   "footer:filled": "A filled panel footer.",
+  "footer:giant": "The logo very large, the links in one underlined row and one small line below.",
   "hero-look:classic": "Plain hero buttons and title.",
   "hero-look:playful":
     "Colour glows, rounded bottom corners, bouncy buttons and a title shadow. Shown on the thumbnails layout.",
@@ -71,8 +78,14 @@ const DESCRIPTION: Record<string, string> = {
     "Artwork fades in from the right. Text and dots centred on the left, tall edge arrows.",
   "hero-layout:thumbnails":
     "Full-bleed image, text bottom-left, slide thumbnails bottom-right that double as the picker.",
+  "hero-layout:tilt":
+    "A chunky rounded panel in the secondary colour: text on the left, the artwork as a tilted card on the right, with a coral dot and a quarter circle.",
   "hero-layout:peek":
     "The whole artwork in a rounded card with neighbours peeking in at the sides. Arrows at mid-height.",
+  "hero-layout:editorial":
+    'Centred "Featured 01 / 03" line and a huge title, then the artwork as a wide rounded card with slide bars, the next title and round arrows.',
+  "details:editorial":
+    "Centred category line and a huge title, buttons and text below, then the artwork as a wide rounded card, the facts in one row and related titles as rounded tiles. Matches the editorial home page.",
   "details:sidebar": "Main column with the related list beside it on wide screens.",
   "details:stacked": "One column: poster, info, then related below.",
   "details:backdrop": "The content image is the page background behind the leading blocks.",

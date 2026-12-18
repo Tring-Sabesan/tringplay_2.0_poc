@@ -81,6 +81,8 @@ export type CollectionEntry = {
   image?: string;
   subtitle?: string;
   preview?: string;
+  /** Rank change from a `top10` reference ("+3", "-2", "new", "same"). */
+  trend?: string;
 };
 
 /** One program on the TV guide, positioned in minutes since local midnight. */

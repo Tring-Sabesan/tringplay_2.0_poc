@@ -1,6 +1,7 @@
 import { PLACEHOLDER_IMAGE, type DetailBlockType } from "@tringplay/constants";
 import { COLLECTION_TYPE_LABEL } from "@tringplay/constants";
 import { contentHref, detailsHref, watchHref } from "@tringplay/helpers";
+import { cn } from "@tringplay/utilities";
 import { ChevronLeft, Lock, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,6 +10,7 @@ import { Fragment } from "react";
 import { ScrollRail } from "@tringplay/components/carousel";
 import { Badge } from "@tringplay/components/common";
 import { ContentCard, ContentRow } from "@tringplay/components/content-card";
+import { DisplayHeading } from "@tringplay/components/content-card/display-heading";
 import { EpgGrid } from "@tringplay/components/epg";
 import type { ContentDetail, Epg } from "@tringplay/types";
 
@@ -16,9 +18,11 @@ import { DetailActions } from "./detail-actions";
 import { DETAIL_BUTTON } from "./detail-styles";
 import { ExpandableText } from "./expandable-text";
 
+import type { ReactNode } from "react";
+
 /** The client's resolved details layout for one content kind (see `getDetailsView` in core). */
 export type DetailsViewProps = {
-  layout: "sidebar" | "stacked" | "backdrop" | "cinematic" | "split";
+  layout: "sidebar" | "stacked" | "backdrop" | "cinematic" | "split" | "editorial";
   blocks: DetailBlockType[];
   relatedTitle?: string;
   back: { label: string; href: string };
@@ -143,6 +147,73 @@ export function InfoBlock({
         ))}
       </div>
     </div>
+  );
+}
+
+/** `editorial`: a small category line, a huge centred title and the facts as one line. */
+function EditorialInfo({ content }: Readonly<{ content: ContentDetail }>) {
+  const live = content.kind === "live" && content.status === "live";
+  const meta = metaFor(content);
+  return (
+    <div className="min-w-0 text-center">
+      <div className="mb-3 flex items-center justify-center gap-2.5">
+        {live && <Badge kind="live" />}
+        {content.kind === "video" && <Badge kind={content.badge} />}
+        <span className="text-[11px] font-semibold tracking-[0.25em] text-muted-foreground uppercase">
+          {COLLECTION_TYPE_LABEL[content.kind]}
+          {content.category && <> · {content.category}</>}
+        </span>
+      </div>
+      <h1
+        className={cn(
+          "leading-[0.95] font-black tracking-tighter text-balance",
+          content.title.length > 24
+            ? "text-[clamp(32px,5.2vw,68px)]"
+            : "text-[clamp(40px,8vw,104px)]",
+        )}
+      >
+        {content.title}
+      </h1>
+      {meta.length > 0 && <p className="mt-6 text-xs text-muted-foreground">{meta.join(" · ")}</p>}
+    </div>
+  );
+}
+
+/** `editorial`: related titles as rounded tiles, the same look as the home page's mosaic. */
+function EditorialRelated({
+  related,
+  title,
+}: Readonly<{ related: ContentDetail[]; title: string }>) {
+  return (
+    <section aria-label={title} className="py-8">
+      <div className="mx-auto max-w-[1440px] px-[clamp(16px,3vw,44px)]">
+        <DisplayHeading title={title} />
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {related.slice(0, 8).map((r) => (
+            <Link
+              key={`${r.kind}-${r.slug}`}
+              href={detailsHref(r.kind, r.slug)}
+              className="group relative flex min-h-44 flex-col justify-between gap-6 overflow-hidden rounded-3xl border border-border bg-secondary p-4 sm:aspect-[4/3]"
+            >
+              <Image
+                src={r.image ?? PLACEHOLDER_IMAGE}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+              />
+              <span className="absolute inset-0 bg-linear-to-t from-background/90 via-background/30 to-background/10" />
+              <span className="relative text-[10px] font-semibold tracking-[0.18em] text-foreground/70 uppercase">
+                {r.category ?? COLLECTION_TYPE_LABEL[r.kind]}
+              </span>
+              <span className="relative text-base leading-tight font-extrabold tracking-tight sm:text-lg">
+                {r.title}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -405,6 +476,66 @@ export function ContentDetails({
             </ul>
           </section>
         )}
+      </div>
+    );
+  }
+
+  // Magazine look, matching the editorial home page: centred header, wide rounded artwork card,
+  // facts in one row, related as rounded tiles. Blocks keep their configured order and toggles.
+  if (view.layout === "editorial") {
+    const head = view.blocks.filter(
+      (b) => b !== "poster" && b !== "banner" && b !== "related" && b !== "facts" && b !== "epg",
+    );
+    const square = content.kind === "podcast";
+    // `info` gets the editorial header; each run of other blocks goes through `items` so the
+    // watch and actions buttons still share one row.
+    const headItems = (types: DetailBlockType[]) => {
+      const out: ReactNode[] = [];
+      let run: DetailBlockType[] = [];
+      const flush = () => {
+        if (run.length > 0) out.push(...items(run));
+        run = [];
+      };
+      for (const type of types) {
+        if (type === "info") {
+          flush();
+          out.push(<EditorialInfo key="info" content={content} />);
+        } else run.push(type);
+      }
+      flush();
+      return out;
+    };
+    return (
+      <div>
+        <div className="mx-auto max-w-[1440px] px-[clamp(16px,3vw,44px)] pt-6 pb-8">
+          {backLink}
+          <div className="mx-auto mt-6 grid max-w-3xl gap-6 sm:mt-8 [&_.tp-btn]:px-7 [&_.tp-btn]:py-3 [&_.tp-btn]:text-[15px] [&>div]:justify-center [&>div]:text-center [&>div:not(:first-child)]:mx-auto">
+            {headItems(head)}
+          </div>
+          <div
+            className={`relative mt-10 overflow-hidden rounded-[28px] border border-border bg-card ${
+              square ? "mx-auto aspect-square max-w-sm" : "aspect-[16/9] sm:aspect-[21/9]"
+            }`}
+          >
+            <Image
+              src={content.image ?? PLACEHOLDER_IMAGE}
+              alt=""
+              fill
+              priority
+              sizes={square ? "384px" : "(min-width: 1440px) 1352px, 100vw"}
+              className="object-cover"
+            />
+          </div>
+          {view.blocks.includes("facts") && (
+            <div className="mx-auto mt-8 max-w-3xl [&>div>dl]:justify-between">
+              {items(["facts"])}
+            </div>
+          )}
+        </div>
+        {hasRelated && related.length > 0 && (
+          <EditorialRelated related={related} title={relatedTitle} />
+        )}
+        {epgSection}
       </div>
     );
   }

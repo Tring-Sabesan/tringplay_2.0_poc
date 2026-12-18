@@ -33,6 +33,10 @@ export default async function NavPage({ params }: Readonly<{ params: Params }>) 
   const item = findNavPage(config, (await params).slug);
   if (!item) notFound();
   return (
-    <CollectionGrid title={item.label} items={getNavCollection(getContentCatalog(config), item)} />
+    <CollectionGrid
+      title={item.label}
+      items={getNavCollection(getContentCatalog(config), item)}
+      tiles={config.client.ui.card === "tile"}
+    />
   );
 }

@@ -39,7 +39,7 @@ export type DetailBlockType = (typeof DETAIL_BLOCKS)[number];
  * hero. Keywords reach the CSS as `data-ui-<component>` on <html> and `<component>-<keyword>:`
  * Tailwind variants (globals.css); the first keyword of each list is the default look.
  *  - header: `classic` | `tabs` (bold tabs, blue underline) | `pills` (rounded pill tabs)
- *  - card: `classic` | `play` (bottom shade + play button on hover, no border) | `glass` (lift + centred glass play) | `soft` (big radius, soft shadow, bobbing lift, sun-coloured play)
+ *  - card: `classic` | `play` (bottom shade + play button on hover, no border) | `glass` (lift + centred glass play) | `soft` (big radius, soft shadow, bobbing lift, sun-coloured play) | `tile` (listing pages draw rounded image tiles with the title over the art) | `chunky` (a rounded panel with a raised bottom edge around the poster, a round play button always on it, bold heading-font title)
  *  - rail: `classic` | `edge` (hover arrows on the edges, tight) | `roomy` (extra space for lift)
  *  - heading: `classic` | `inline` (section title with its "See all" link beside it)
  *  - top10: `overlay` (big number on the poster) | `tag` (rank tag)
@@ -48,12 +48,12 @@ export type DetailBlockType = (typeof DETAIL_BLOCKS)[number];
  *  - background: `classic` (flat) | `aurora` (soft colour glows from the theme colours)
  */
 export const UI_STYLES = {
-  header: ["classic", "tabs", "pills", "bold"],
-  card: ["classic", "play", "glass", "soft", "panel"],
+  header: ["classic", "tabs", "pills", "bold", "floating"],
+  card: ["classic", "play", "glass", "soft", "panel", "tile", "chunky"],
   rail: ["classic", "edge", "roomy"],
   heading: ["classic", "inline"],
   top10: ["overlay", "tag"],
-  footer: ["classic", "filled"],
+  footer: ["classic", "filled", "giant"],
   hero: ["classic", "playful"],
   background: ["classic", "aurora"],
 } as const;
@@ -79,7 +79,14 @@ export type ThemeFont = (typeof THEME_FONTS)[number];
  * `split`: a blurred backdrop strip holds the image as a framed card beside the info, buttons and
  * description; facts and a related poster rail follow. Audio falls back to the `cinematic` look.
  */
-export const DETAIL_LAYOUTS = ["sidebar", "stacked", "backdrop", "cinematic", "split"] as const;
+export const DETAIL_LAYOUTS = [
+  "sidebar",
+  "stacked",
+  "backdrop",
+  "cinematic",
+  "split",
+  "editorial",
+] as const;
 export type DetailLayout = (typeof DETAIL_LAYOUTS)[number];
 
 /** Components a home section can render (`hero` is the slider; the rest are rails and blocks). */
@@ -161,5 +168,18 @@ export const AD_LAYOUTS = ["banner", "card"] as const;
 export type AdLayout = (typeof AD_LAYOUTS)[number];
 
 /** Height presets for a promo, from a slim strip to a tall feature. */
+/** `image`: the promo's picture with text over it. `solid`: a block of the primary colour with big type and a button. */
+export const AD_TONES = ["image", "solid"] as const;
+export type AdTone = (typeof AD_TONES)[number];
+
+/**
+ * How a section kind draws itself (template.json `sections[].display` or a variant's `display`).
+ * `default` is the plain rail / card row. `mosaic` (rail): one big tile beside four small ones.
+ * `list` (top10): a two-column ranked list with a trend. `wave` (podcast-square): audio cards
+ * with a waveform. A value that does not belong to the section's kind draws the default.
+ */
+export const SECTION_DISPLAYS = ["default", "mosaic", "list", "wave", "portrait"] as const;
+export type SectionDisplay = (typeof SECTION_DISPLAYS)[number];
+
 export const AD_SIZES = ["sm", "md", "lg"] as const;
 export type AdSize = (typeof AD_SIZES)[number];

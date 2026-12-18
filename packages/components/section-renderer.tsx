@@ -7,7 +7,10 @@ import {
   CollectionSection,
   ContentCard,
   EventCard,
+  MosaicSection,
   PodcastSquareCard,
+  PodcastWaveSection,
+  RankingSection,
   StoryCard,
 } from "@tringplay/components/content-card";
 import { TopicsSection } from "@tringplay/components/content-card/topics-section";
@@ -50,15 +53,22 @@ export function SectionRenderer({
         </ScrollRail>
       );
     case "rail":
+      if (section.display === "mosaic") return <MosaicSection section={section} />;
+      const portrait = section.display === "portrait";
       return (
         <ScrollRail
           title={section.title}
           subtitle={section.subtitle}
-          columns="sm:auto-cols-[minmax(200px,calc((100%-24px)/5.2))]"
+          columns={
+            portrait
+              ? "auto-cols-[calc(42%+8px)] sm:auto-cols-[minmax(158px,calc((100%-36px)/7.2+8px))]"
+              : "sm:auto-cols-[minmax(200px,calc((100%-24px)/5.2))]"
+          }
         >
           {section.items.map((it) => (
             <StoryCard
               key={it.title}
+              aspect={portrait ? "portrait" : undefined}
               href={contentHref("video", it.title)}
               preview={pickPreview(previews, slugify(it.title))}
               {...it}
@@ -78,6 +88,7 @@ export function SectionRenderer({
         </ScrollRail>
       );
     case "podcast-square":
+      if (section.display === "wave") return <PodcastWaveSection section={section} />;
       return (
         <ScrollRail
           title={section.title}
@@ -91,6 +102,7 @@ export function SectionRenderer({
       );
     case "top10":
       if (entries.length === 0) return null;
+      if (section.display === "list") return <RankingSection section={section} entries={entries} />;
       return (
         <ScrollRail
           title={section.title}

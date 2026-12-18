@@ -14,6 +14,8 @@ type StoryCardProps = {
   duration?: string;
   locked?: boolean;
   preview?: string;
+  /** Poster shape; `portrait` draws a vertical 2:3 card. */
+  aspect?: "video" | "portrait";
 };
 
 export function StoryCard({
@@ -26,12 +28,14 @@ export function StoryCard({
   duration,
   locked,
   preview,
+  aspect,
 }: Readonly<StoryCardProps>) {
   return (
     <ContentCard
       href={href}
       image={image}
       preview={preview}
+      aspect={aspect}
       title={title}
       eyebrow={<Meta category={category} time={time} badge={badge} />}
       overlay={

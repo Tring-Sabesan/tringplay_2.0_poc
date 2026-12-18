@@ -41,7 +41,8 @@
     },
     {
       "id": "rail-3",
-      "type": "rail"
+      "type": "rail",
+      "display": "portrait"
     },
     {
       "id": "ad-2",
@@ -60,7 +61,8 @@
     },
     {
       "id": "rail-5",
-      "type": "rail"
+      "type": "rail",
+      "display": "portrait"
     },
     {
       "id": "podcast-square-1",

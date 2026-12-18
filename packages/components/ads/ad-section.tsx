@@ -106,6 +106,43 @@ function AdText({ ad, className }: Readonly<{ ad: Ad; className?: string }>) {
   );
 }
 
+/** `tone: "solid"`: a block of the primary colour with big type and a button, no picture. */
+function SolidAd({ ad }: Readonly<{ ad: Ad }>) {
+  return (
+    <section aria-label={ad.title} className="py-5">
+      <div className="mx-auto max-w-[1440px] px-[clamp(16px,3vw,44px)]">
+        <AdLink
+          href={ad.href}
+          label={ad.heading ?? ad.title}
+          className="group flex flex-col gap-6 overflow-hidden rounded-[28px] bg-primary p-7 text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:flex-row sm:items-center sm:justify-between sm:p-12"
+        >
+          <div className="min-w-0">
+            <p className="text-[11px] font-bold tracking-[0.2em] uppercase opacity-80">
+              {ad.sponsor ?? "Ad"}
+            </p>
+            {ad.heading && (
+              <p className="mt-3 text-5xl leading-none font-black tracking-tighter sm:text-7xl">
+                {ad.heading}
+              </p>
+            )}
+            {ad.body && (
+              <p className="mt-3 max-w-[52ch] text-sm font-medium opacity-80 sm:text-base">
+                {ad.body}
+              </p>
+            )}
+          </div>
+          {ad.cta && (
+            <span className="tp-btn inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-background px-6 py-3 text-sm font-bold text-foreground transition-opacity group-hover:opacity-90 sm:self-center">
+              {ad.cta}
+              <ArrowRight className="size-4" />
+            </span>
+          )}
+        </AdLink>
+      </div>
+    </section>
+  );
+}
+
 /**
  * A promotional placement between home sections. Position, visibility and order come from where the
  * section sits in `client.json` (`enabled`, `order`); look and size come from `layout` and `size`.
@@ -114,6 +151,8 @@ export function AdSection({ section: ad }: Readonly<{ section: Ad }>) {
   const frame =
     "group relative block overflow-hidden rounded-xl border border-border bg-linear-to-br from-secondary to-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
   const ratio = ad.aspectRatio ? ({ "--ad-ratio": ad.aspectRatio } as CSSProperties) : undefined;
+
+  if (ad.tone === "solid") return <SolidAd ad={ad} />;
 
   return (
     <section aria-label={ad.title} className="py-5">

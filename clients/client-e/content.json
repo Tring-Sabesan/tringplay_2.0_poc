@@ -1,0 +1,724 @@
+{
+  "id": "client-e",
+  "brand": {
+    "name": "Cinegrid",
+    "tagline": "Blockbusters, anime and comic-book cinema. Stream the big screen, anytime.",
+    "logo": "/clients/client-e/logo.svg"
+  },
+  "user": {
+    "initials": "AR"
+  },
+  "hero": {
+    "image": "/clients/client-e/hero-avengers.jpg",
+    "slides": [
+      {
+        "live": false,
+        "image": "/clients/client-e/hero-avengers.jpg",
+        "imagePosition": "50% 40%",
+        "channel": "Cinegrid Premiere",
+        "title": "Avengers",
+        "category": "Action · Superhero",
+        "time": "Featured",
+        "summary": "Earth's mightiest heroes gather for a showdown against a towering, hooded armoured villain. Lightning, hammers and green fire light up an epic clash.",
+        "primary": "Watch now",
+        "href": "/details/video/avengers",
+        "secondary": "More details"
+      },
+      {
+        "locked": true,
+        "price": {
+          "amount": 3.99,
+          "currency": "USD"
+        },
+        "live": false,
+        "image": "/clients/client-e/hero-dune.jpg",
+        "imagePosition": "50% 45%",
+        "channel": "Cinegrid Premiere",
+        "title": "Dune: Part Two",
+        "category": "Sci-Fi · Epic",
+        "time": "2024 · 2h 46m",
+        "summary": "Paul Atreides joins the Fremen on the desert planet Arrakis and sets out to avenge his family against the forces that destroyed it.",
+        "primary": "Watch now",
+        "href": "/details/video/dune-part-two",
+        "secondary": "More details"
+      },
+      {
+        "live": false,
+        "image": "/clients/client-e/hero-star-wars.jpg",
+        "imagePosition": "50% 35%",
+        "channel": "Cinegrid Premiere",
+        "title": "Star Wars",
+        "category": "Sci-Fi · Adventure",
+        "time": "Featured",
+        "summary": "A lone fighter looks back over his shoulder in a galaxy far, far away, where every choice has a price.",
+        "primary": "Watch now",
+        "href": "/details/video/star-wars",
+        "secondary": "More details"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "playlist-1",
+      "type": "playlist",
+      "title": "Editor's picks",
+      "subtitle": "Hand-chosen every Friday by the Cinegrid team.",
+      "contentId": "PgphOMrk",
+      "custom": {
+        "variant": "editors_picks"
+      }
+    },
+    {
+      "id": "top10-1",
+      "type": "top10",
+      "title": "Top 10 this week",
+      "subtitle": "Most watched on Cinegrid right now",
+      "items": [
+        {
+          "type": "series",
+          "title": "Blue Lock",
+          "trend": "same"
+        },
+        {
+          "type": "series",
+          "title": "Comic Worlds",
+          "trend": "+3"
+        },
+        {
+          "type": "video",
+          "title": "Fantastic Beasts: The Secrets of Dumbledore",
+          "trend": "+1"
+        },
+        {
+          "type": "video",
+          "title": "Fantastic Beasts and Where to Find Them",
+          "trend": "-2"
+        },
+        {
+          "type": "video",
+          "title": "Harry Potter and the Prisoner of Azkaban",
+          "trend": "new"
+        },
+        {
+          "type": "video",
+          "title": "The Lord of the Rings: The Fellowship of the Ring",
+          "trend": "+4"
+        },
+        {
+          "type": "video",
+          "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+          "trend": "-1"
+        },
+        {
+          "type": "video",
+          "title": "Avengers",
+          "trend": "+2"
+        },
+        {
+          "type": "video",
+          "title": "Dune: Part Two",
+          "trend": "same"
+        },
+        {
+          "type": "video",
+          "title": "Star Wars",
+          "trend": "new"
+        }
+      ]
+    },
+    {
+      "id": "ad-2",
+      "type": "ad",
+      "title": "Blue Lock promo",
+      "sponsor": "Now streaming · Free with an account",
+      "heading": "Blue Lock",
+      "body": "Eleven strikers, one winner. Start from episode one.",
+      "cta": "Watch episode 1",
+      "href": "/series/blue-lock"
+    },
+    {
+      "id": "podcast-square-1",
+      "type": "podcast-square",
+      "title": "Listen",
+      "subtitle": "Listen to the stories behind the screen",
+      "items": [
+        {
+          "locked": true,
+          "price": {
+            "amount": 1.99,
+            "currency": "USD"
+          },
+          "title": "The Reel Take",
+          "show": "Cinegrid Audio",
+          "category": "Film",
+          "episode": "Ep 212 · Today",
+          "duration": "42 min",
+          "description": "A weekly conversation about the films everyone is talking about, with spoiler warnings up front.",
+          "image": "/clients/client-e/hero-dune.jpg"
+        },
+        {
+          "title": "Frame by Frame",
+          "show": "Cinematography Club",
+          "category": "Craft",
+          "episode": "Ep 64 · Yesterday",
+          "duration": "38 min",
+          "description": "One scene, broken down shot by shot: lighting, lenses and why it works.",
+          "image": "/clients/client-e/hero-avengers.jpg"
+        },
+        {
+          "title": "Page to Screen",
+          "show": "Comics on Film",
+          "category": "Comics",
+          "episode": "Ep 91 · 2 days ago",
+          "duration": "47 min",
+          "description": "How comic-book stories get adapted, and what changes between the page and the screen.",
+          "image": "/clients/client-e/hero-ruins.jpg"
+        },
+        {
+          "title": "Score & Sound",
+          "show": "Soundtrack Weekly",
+          "category": "Music",
+          "episode": "Ep 48 · 3 days ago",
+          "duration": "33 min",
+          "description": "Composers and sound designers on the music and noise that make a film.",
+          "image": "/clients/client-e/hero-urban-jungle.jpg"
+        }
+      ]
+    }
+  ],
+  "series": {
+    "title": "Series",
+    "subtitle": "Binge every season, one episode at a time.",
+    "items": [
+      {
+        "title": "Blue Lock",
+        "image": "/clients/client-e/hero-blue-lock.jpg",
+        "imagePosition": "50% 0%",
+        "category": "Sports · Drama",
+        "year": "2022",
+        "description": "Three hundred strikers enter a ruthless programme to forge Japan's one true egoist, the forward who will win the World Cup.",
+        "seasons": [
+          {
+            "title": "Season 1",
+            "episodes": [
+              {
+                "title": "Aim for the Top",
+                "duration": "24m"
+              },
+              {
+                "title": "Rivals",
+                "duration": "24m"
+              },
+              {
+                "title": "The Egoist",
+                "duration": "23m"
+              }
+            ]
+          },
+          {
+            "title": "Season 2",
+            "episodes": [
+              {
+                "title": "The New Game",
+                "duration": "24m"
+              },
+              {
+                "title": "Second Selection",
+                "duration": "24m"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Comic Worlds",
+        "image": "/clients/client-e/hero-comics.jpg",
+        "category": "Fantasy · Adventure",
+        "year": "2024",
+        "description": "Stories that jumped from the page to the screen, told one chapter at a time.",
+        "seasons": [
+          {
+            "title": "Season 1",
+            "episodes": [
+              {
+                "title": "Origins",
+                "duration": "42m"
+              },
+              {
+                "title": "The Crossing",
+                "duration": "44m"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "epg": {
+    "title": "TV Guide",
+    "subtitle": "What's on now and next across our live channels. Times are in your local time.",
+    "channels": [
+      {
+        "code": "CP",
+        "name": "Cinegrid Premiere",
+        "programs": [
+          {
+            "title": "Dune: Part Two",
+            "start": "00:00",
+            "end": "02:46",
+            "category": "Sci-Fi"
+          },
+          {
+            "title": "Avengers",
+            "start": "02:46",
+            "end": "05:06",
+            "category": "Action"
+          },
+          {
+            "title": "Star Wars",
+            "start": "05:06",
+            "end": "07:11",
+            "category": "Sci-Fi"
+          },
+          {
+            "title": "Fantastic Beasts: The Secrets of Dumbledore",
+            "start": "07:11",
+            "end": "09:33",
+            "category": "Fantasy"
+          },
+          {
+            "title": "The Lord of the Rings",
+            "start": "09:33",
+            "end": "12:03",
+            "category": "Fantasy"
+          },
+          {
+            "title": "Dune: Part Two",
+            "start": "12:03",
+            "end": "14:49",
+            "category": "Sci-Fi"
+          },
+          {
+            "title": "Avengers",
+            "start": "14:49",
+            "end": "17:09",
+            "category": "Action"
+          },
+          {
+            "title": "Star Wars",
+            "start": "17:09",
+            "end": "19:14",
+            "category": "Sci-Fi"
+          },
+          {
+            "title": "Fantastic Beasts: The Secrets of Dumbledore",
+            "start": "19:14",
+            "end": "21:36",
+            "category": "Fantasy"
+          },
+          {
+            "title": "The Lord of the Rings",
+            "start": "21:36",
+            "end": "24:00",
+            "category": "Fantasy"
+          }
+        ]
+      },
+      {
+        "code": "CR",
+        "name": "Classic Reels",
+        "programs": [
+          {
+            "title": "Blade Runner 2049",
+            "start": "00:00",
+            "end": "02:44",
+            "category": "Sci-Fi"
+          },
+          {
+            "title": "Inception",
+            "start": "02:44",
+            "end": "05:12",
+            "category": "Thriller"
+          },
+          {
+            "title": "Interstellar",
+            "start": "05:12",
+            "end": "08:01",
+            "category": "Sci-Fi"
+          },
+          {
+            "title": "The Dark Knight",
+            "start": "08:01",
+            "end": "10:33",
+            "category": "Crime"
+          },
+          {
+            "title": "Logan",
+            "start": "10:33",
+            "end": "12:50",
+            "category": "Action"
+          },
+          {
+            "title": "Blade Runner 2049",
+            "start": "12:50",
+            "end": "15:34",
+            "category": "Sci-Fi"
+          },
+          {
+            "title": "Inception",
+            "start": "15:34",
+            "end": "18:02",
+            "category": "Thriller"
+          },
+          {
+            "title": "Interstellar",
+            "start": "18:02",
+            "end": "20:51",
+            "category": "Sci-Fi"
+          },
+          {
+            "title": "The Dark Knight",
+            "start": "20:51",
+            "end": "23:23",
+            "category": "Crime"
+          },
+          {
+            "title": "Logan",
+            "start": "23:23",
+            "end": "24:00",
+            "category": "Action"
+          }
+        ]
+      },
+      {
+        "code": "AX",
+        "name": "Action Zone",
+        "programs": [
+          {
+            "title": "Mad Max: Fury Road",
+            "start": "00:00",
+            "end": "02:00",
+            "category": "Action"
+          },
+          {
+            "title": "Heroes of the Ruins",
+            "start": "02:00",
+            "end": "04:15",
+            "category": "Action"
+          },
+          {
+            "title": "The Batman",
+            "start": "04:15",
+            "end": "07:11",
+            "category": "Crime"
+          },
+          {
+            "title": "Watchmen",
+            "start": "07:11",
+            "end": "09:53",
+            "category": "Superhero"
+          },
+          {
+            "title": "Urban Jungle",
+            "start": "09:53",
+            "end": "11:51",
+            "category": "Adventure"
+          },
+          {
+            "title": "Mad Max: Fury Road",
+            "start": "11:51",
+            "end": "13:51",
+            "category": "Action"
+          },
+          {
+            "title": "Heroes of the Ruins",
+            "start": "13:51",
+            "end": "16:06",
+            "category": "Action"
+          },
+          {
+            "title": "The Batman",
+            "start": "16:06",
+            "end": "19:02",
+            "category": "Crime"
+          },
+          {
+            "title": "Watchmen",
+            "start": "19:02",
+            "end": "21:44",
+            "category": "Superhero"
+          },
+          {
+            "title": "Urban Jungle",
+            "start": "21:44",
+            "end": "23:42",
+            "category": "Adventure"
+          },
+          {
+            "title": "Mad Max: Fury Road",
+            "start": "23:42",
+            "end": "24:00",
+            "category": "Action"
+          }
+        ]
+      },
+      {
+        "code": "FM",
+        "name": "Family Fun",
+        "programs": [
+          {
+            "title": "Spirited Away",
+            "start": "00:00",
+            "end": "02:05",
+            "category": "Animation"
+          },
+          {
+            "title": "Urban Jungle",
+            "start": "02:05",
+            "end": "04:03",
+            "category": "Adventure"
+          },
+          {
+            "title": "Your Name",
+            "start": "04:03",
+            "end": "05:49",
+            "category": "Anime"
+          },
+          {
+            "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+            "start": "05:49",
+            "end": "08:12",
+            "category": "Adventure"
+          },
+          {
+            "title": "Cosmic Duel",
+            "start": "08:12",
+            "end": "10:17",
+            "category": "Fantasy"
+          },
+          {
+            "title": "Spirited Away",
+            "start": "10:17",
+            "end": "12:22",
+            "category": "Animation"
+          },
+          {
+            "title": "Urban Jungle",
+            "start": "12:22",
+            "end": "14:20",
+            "category": "Adventure"
+          },
+          {
+            "title": "Your Name",
+            "start": "14:20",
+            "end": "16:06",
+            "category": "Anime"
+          },
+          {
+            "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+            "start": "16:06",
+            "end": "18:29",
+            "category": "Adventure"
+          },
+          {
+            "title": "Cosmic Duel",
+            "start": "18:29",
+            "end": "20:34",
+            "category": "Fantasy"
+          },
+          {
+            "title": "Spirited Away",
+            "start": "20:34",
+            "end": "22:39",
+            "category": "Animation"
+          },
+          {
+            "title": "Urban Jungle",
+            "start": "22:39",
+            "end": "24:00",
+            "category": "Adventure"
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "columns": [
+      {
+        "title": "Links",
+        "links": [
+          "Help",
+          "Devices",
+          {
+            "label": "Terms",
+            "href": "/terms"
+          },
+          {
+            "label": "Privacy",
+            "href": "/privacy"
+          }
+        ]
+      }
+    ]
+  },
+  "legal": {
+    "privacy": {
+      "title": "Privacy policy",
+      "updated": "1 December 2026",
+      "intro": "This policy explains what Cinegrid collects when you watch, listen or create an account, and the choices you have.",
+      "sections": [
+        {
+          "heading": "Information we collect",
+          "paragraphs": [
+            "Account details you give us, such as your name and email address when you sign up, or the basic profile your Google account shares if you choose to sign in with Google.",
+            "Information about how you use the service, such as the films, live channels and podcasts you open, and technical details about your device and browser."
+          ]
+        },
+        {
+          "heading": "How we use it",
+          "paragraphs": [
+            "To run the service: sign you in, keep you signed in, play the content you choose and remember your preferences.",
+            "To keep the service secure, fix problems and understand which content is useful so we can improve it."
+          ]
+        },
+        {
+          "heading": "Who we share it with",
+          "paragraphs": [
+            "We use trusted providers to sign you in and deliver video and audio. They process your information on our behalf and only as needed to provide those services. We do not sell your personal information."
+          ]
+        },
+        {
+          "heading": "Settings stored on your device",
+          "paragraphs": [
+            "Your viewing settings, such as captions and video quality, are saved in your browser on this device. They are not sent to us. You can clear them at any time from the Settings page or by clearing your browser data."
+          ]
+        },
+        {
+          "heading": "Your choices",
+          "paragraphs": [
+            "You can ask to see, correct or delete the personal information we hold about you. Signing out stops the service from recognising you on that device."
+          ]
+        },
+        {
+          "heading": "Changes to this policy",
+          "paragraphs": [
+            "If we make material changes we will update the date above and, where appropriate, let you know in the service."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "updated": "1 December 2026",
+      "intro": "These terms apply to your use of Cinegrid. By using the service you agree to them.",
+      "sections": [
+        {
+          "heading": "Using the service",
+          "paragraphs": [
+            "You may use the service for your personal, non-commercial use. You are responsible for the device and connection you use to access it."
+          ]
+        },
+        {
+          "heading": "Your account",
+          "paragraphs": [
+            "Keep your sign-in details secure. You are responsible for activity on your account, and you should tell us promptly if you think it has been used without your permission."
+          ]
+        },
+        {
+          "heading": "Content",
+          "paragraphs": [
+            "Films, video, audio and other content on Cinegrid belongs to us or our content partners and is protected by copyright. You may watch and listen through the service, but you may not copy, download, redistribute or sell it unless we say so in writing."
+          ]
+        },
+        {
+          "heading": "Acceptable use",
+          "paragraphs": [
+            "Do not misuse the service: no attempts to break or bypass security or access controls, no automated scraping, and no interference with other people's use of the service."
+          ]
+        },
+        {
+          "heading": "Availability",
+          "paragraphs": [
+            "We aim to keep the service running, but we do not promise it will always be available or error free. Live schedules and content may change without notice."
+          ]
+        },
+        {
+          "heading": "Changes and ending access",
+          "paragraphs": [
+            "We may update these terms and will change the date above when we do. We may suspend or end access if these terms are broken."
+          ]
+        }
+      ]
+    }
+  },
+  "playlists": {
+    "PgphOMrk": [
+      {
+        "locked": true,
+        "price": {
+          "amount": 2.99,
+          "currency": "USD"
+        },
+        "category": "Fantasy",
+        "time": "2022",
+        "title": "Fantastic Beasts: The Secrets of Dumbledore",
+        "duration": "2h 22m",
+        "image": "/clients/client-e/hero-fantastic-beasts.jpg",
+        "label": "Pick of the week"
+      },
+      {
+        "category": "Fantasy",
+        "time": "2016",
+        "title": "Fantastic Beasts and Where to Find Them",
+        "duration": "2h 13m",
+        "description": "Magizoologist Newt Scamander arrives in New York in 1926 with a suitcase full of fantastic creatures. When a few of them escape, he and his new friends must find them before the city's hidden wizarding community is exposed. A light-hearted adventure with a darker thread running underneath it.",
+        "image": "/clients/client-e/hero-lord-of-the-rings.jpg"
+      },
+      {
+        "category": "Fantasy",
+        "time": "2004",
+        "title": "Harry Potter and the Prisoner of Azkaban",
+        "duration": "2h 22m",
+        "image": "/clients/client-e/hero-cathedral.jpg"
+      },
+      {
+        "category": "Fantasy",
+        "time": "2001",
+        "title": "The Lord of the Rings: The Fellowship of the Ring",
+        "duration": "2h 58m",
+        "image": "/clients/client-e/hero-cosmic-duel.jpg"
+      },
+      {
+        "category": "Adventure",
+        "time": "2003",
+        "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+        "duration": "2h 23m",
+        "image": "/clients/client-e/hero-urban-jungle.jpg"
+      },
+      {
+        "category": "Action · Superhero",
+        "time": "New",
+        "title": "Avengers",
+        "duration": "2h 20m",
+        "image": "/clients/client-e/hero-avengers.jpg",
+        "description": "Earth's mightiest heroes gather for a showdown against a towering, hooded armoured villain."
+      },
+      {
+        "category": "Sci-Fi",
+        "time": "2024",
+        "title": "Dune: Part Two",
+        "duration": "2h 46m",
+        "description": "Paul Atreides joins the Fremen on the desert planet Arrakis and sets out to avenge his family against the forces that destroyed it. As he is drawn between the love he feels for Chani and the fate of the known universe, he must prevent a terrible future that only he can foresee. A sweeping science-fiction epic of war, faith and power, built on enormous desert landscapes and a thundering score.",
+        "image": "/clients/client-e/hero-dune.jpg"
+      },
+      {
+        "category": "Sci-Fi · Adventure",
+        "time": "New",
+        "title": "Star Wars",
+        "duration": "2h 05m",
+        "image": "/clients/client-e/hero-star-wars.jpg",
+        "description": "A lone fighter looks back over his shoulder in a galaxy far, far away."
+      }
+    ]
+  }
+}

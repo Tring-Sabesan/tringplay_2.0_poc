@@ -79,7 +79,7 @@ export function HeroImageStack({
 /** Text and button styling that goes with each hero `layout`. */
 const LOOK: Record<
   HeroConfig["layout"],
-  { cta: string; primary: string; secondary: string; title: string }
+  { cta: string; primary: string; secondary: string; title: string; eyebrow?: string }
 > = {
   cinematic: { cta: "", primary: "", secondary: "", title: "" },
   "fade-left": {
@@ -93,6 +93,20 @@ const LOOK: Record<
     primary: "px-7 py-3",
     secondary: "border-0 bg-foreground/15 hover:bg-foreground/25",
     title: "text-[clamp(24px,2.6vw,38px)] font-bold",
+  },
+  editorial: {
+    cta: "rounded-full text-[15px]",
+    primary: "px-7 py-3 ring-0",
+    secondary: "border border-border bg-transparent hover:bg-foreground/10",
+    title: "text-[clamp(44px,9.5vw,132px)] font-black tracking-tighter leading-[0.95]",
+  },
+  tilt: {
+    cta: "rounded-full text-[15px] font-extrabold",
+    primary: "px-7 py-3 ring-0 shadow-[0_4px_0_rgb(0_0_0/0.3)]",
+    secondary: "border-0 bg-foreground/15 hover:bg-foreground/25",
+    title: "text-[clamp(32px,4.6vw,60px)] font-black leading-[1.02]",
+    eyebrow:
+      "rounded-full bg-primary px-3 py-1 text-[11px] tracking-normal text-primary-foreground normal-case",
   },
   thumbnails: {
     cta: "rounded-full text-[15px]",
@@ -126,8 +140,8 @@ function SlideText({
   const primary = cn(
     cta,
     "bg-primary text-primary-foreground hover:bg-primary/85 hero-playful:shadow-primary/40",
-    look.primary,
     large && "ring-4 ring-primary/25",
+    look.primary,
   );
   const primaryContent = (
     <>
@@ -140,7 +154,12 @@ function SlideText({
       {elements.eyebrow.visible && (
         <div className={cn("mb-3 flex items-center gap-2.5", center && "justify-center")}>
           {slide.live && <Badge kind="live" />}
-          <span className="text-[11px] font-bold tracking-widest text-primary uppercase">
+          <span
+            className={cn(
+              "text-[11px] font-bold tracking-widest text-primary uppercase",
+              look.eyebrow,
+            )}
+          >
             {slide.channel}
           </span>
         </div>

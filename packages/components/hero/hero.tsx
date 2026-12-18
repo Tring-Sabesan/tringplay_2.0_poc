@@ -7,9 +7,11 @@ import { useRef } from "react";
 import type { HeroConfig } from "@tringplay/schemas";
 
 import { HeroCinematic } from "./hero-cinematic";
+import { HeroEditorial } from "./hero-editorial";
 import { HeroFadeLeft } from "./hero-fade-left";
 import { HeroPeek } from "./hero-peek";
 import { HeroThumbnails } from "./hero-thumbnails";
+import { HeroTilt } from "./hero-tilt";
 
 import type { HeroVariantProps } from "./hero-parts";
 import type { ComponentType, KeyboardEvent, PointerEvent } from "react";
@@ -20,6 +22,8 @@ const VARIANTS: Record<HeroConfig["layout"], ComponentType<HeroVariantProps>> = 
   "fade-left": HeroFadeLeft,
   thumbnails: HeroThumbnails,
   peek: HeroPeek,
+  editorial: HeroEditorial,
+  tilt: HeroTilt,
 };
 
 /** `hero.height`. Fixed per preset, so the hero never resizes between slides. */
@@ -80,7 +84,7 @@ export function Hero({ hero, className }: Readonly<{ hero: HeroConfig; className
       aria-label="Featured stories"
       className={cn(
         "relative touch-pan-y overflow-hidden hero-playful:rounded-b-2xl",
-        hero.layout === "peek"
+        hero.layout === "peek" || hero.layout === "editorial" || hero.layout === "tilt"
           ? "" // height follows the content
           : (hero.layout === "cinematic" ? HEIGHT : WINDOW_HEIGHT)[hero.height],
         className,

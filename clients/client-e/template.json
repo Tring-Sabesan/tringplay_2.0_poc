@@ -1,0 +1,139 @@
+{
+  "components": {
+    "hero_section": {
+      "layout": "editorial",
+      "autoplayMs": 7000,
+      "indicators": "bars",
+      "arrows": true,
+      "height": "md",
+      "transition": "fade"
+    },
+    "buttons": {
+      "radius": "pill"
+    },
+    "header": {
+      "variant": "floating"
+    },
+    "footer": {
+      "variant": "giant"
+    },
+    "cards": {
+      "variant": "tile"
+    }
+  },
+  "sections": [
+    {
+      "id": "playlist-1",
+      "type": "playlist"
+    },
+    {
+      "id": "top10-1",
+      "type": "top10",
+      "display": "list"
+    },
+    {
+      "id": "ad-2",
+      "type": "ad",
+      "layout": "banner",
+      "tone": "solid"
+    },
+    {
+      "id": "podcast-square-1",
+      "type": "podcast-square",
+      "display": "wave"
+    }
+  ],
+  "details_page": {
+    "back": {
+      "label": "Back to home",
+      "href": "/home"
+    },
+    "video": {
+      "layout": "editorial",
+      "blocks": [
+        {
+          "type": "info"
+        },
+        {
+          "type": "watch"
+        },
+        {
+          "type": "actions"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "facts"
+        },
+        {
+          "type": "related"
+        }
+      ]
+    },
+    "live": {
+      "layout": "editorial",
+      "blocks": [
+        {
+          "type": "info"
+        },
+        {
+          "type": "watch"
+        },
+        {
+          "type": "actions"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "facts"
+        },
+        {
+          "type": "epg"
+        }
+      ]
+    },
+    "podcast": {
+      "layout": "editorial",
+      "blocks": [
+        {
+          "type": "info"
+        },
+        {
+          "type": "watch"
+        },
+        {
+          "type": "actions"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "facts"
+        },
+        {
+          "type": "related"
+        }
+      ]
+    }
+  },
+  "player_page": {
+    "autoplay": false,
+    "backLabel": "Back to details",
+    "blocks": []
+  },
+  "auth": {
+    "methods": ["password", "google"]
+  },
+  "settings": {
+    "sections": ["playback", "display", "account"]
+  },
+  "variants": {
+    "editors_picks": {
+      "component": "rail",
+      "display": "mosaic"
+    }
+  },
+  "default_variant": "rail"
+}

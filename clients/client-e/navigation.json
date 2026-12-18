@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "/home",
+      "order": 1
+    },
+    {
+      "id": "top-stories",
+      "label": "New Releases",
+      "href": "/top-stories",
+      "order": 2,
+      "content": {
+        "kind": "video"
+      }
+    },
+    {
+      "id": "fantasy",
+      "label": "Fantasy",
+      "href": "/fantasy",
+      "order": 3,
+      "content": {
+        "category": "Fantasy"
+      }
+    },
+    {
+      "id": "adventure",
+      "label": "Adventure",
+      "href": "/adventure",
+      "order": 4,
+      "content": {
+        "category": "Adventure"
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@
       "variant": "pills"
     },
     "cards": {
-      "variant": "soft"
+      "variant": "chunky"
     },
     "rail": {
       "variant": "roomy"
@@ -23,7 +23,7 @@
     },
     "hero_section": {
       "variant": "playful",
-      "layout": "peek",
+      "layout": "tilt",
       "autoplayMs": 7000,
       "height": "md",
       "transition": "fade",
@@ -36,14 +36,6 @@
   },
   "sections": [
     {
-      "id": "channels-1",
-      "type": "channels"
-    },
-    {
-      "id": "top10-1",
-      "type": "top10"
-    },
-    {
       "id": "ad-1",
       "type": "ad",
       "layout": "banner",
@@ -52,10 +44,6 @@
     {
       "id": "rail-1",
       "type": "rail"
-    },
-    {
-      "id": "top10-2",
-      "type": "top10"
     },
     {
       "id": "collection-1",

@@ -42,15 +42,18 @@
 @custom-variant header-tabs (&:where([data-ui-header="tabs"] *));
 @custom-variant header-pills (&:where([data-ui-header="pills"] *));
 @custom-variant header-bold (&:where([data-ui-header="bold"] *));
+@custom-variant header-floating (&:where([data-ui-header="floating"] *));
 @custom-variant card-play (&:where([data-ui-card="play"] *));
 @custom-variant card-glass (&:where([data-ui-card="glass"] *));
 @custom-variant card-soft (&:where([data-ui-card="soft"] *));
 @custom-variant card-panel (&:where([data-ui-card="panel"] *));
+@custom-variant card-chunky (&:where([data-ui-card="chunky"] *));
 @custom-variant rail-edge (&:where([data-ui-rail="edge"] *));
 @custom-variant rail-roomy (&:where([data-ui-rail="roomy"] *));
 @custom-variant heading-inline (&:where([data-ui-heading="inline"] *));
 @custom-variant top10-tag (&:where([data-ui-top10="tag"] *));
 @custom-variant footer-filled (&:where([data-ui-footer="filled"] *));
+@custom-variant footer-giant (&:where([data-ui-footer="giant"] *));
 @custom-variant hero-playful (&:where([data-ui-hero="playful"] *));
 
 /* Map design tokens (tokens.css) to Tailwind utilities, e.g. `bg-primary`, `rounded-lg`. */

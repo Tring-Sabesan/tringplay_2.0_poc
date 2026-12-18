@@ -5,3 +5,6 @@ export * from "./podcast-square-card";
 export * from "./content-row";
 export * from "./collection-section";
 export * from "./content-card";
+export * from "./mosaic-section";
+export * from "./ranking-section";
+export * from "./podcast-wave-section";

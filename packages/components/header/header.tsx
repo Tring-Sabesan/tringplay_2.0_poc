@@ -45,9 +45,9 @@ export function Header({
   return (
     <header
       style={{ viewTransitionName: "site-header" }}
-      className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur-md header-tabs:border-transparent header-tabs:bg-background/95 header-pills:border-transparent header-pills:bg-linear-to-b header-pills:from-background header-pills:to-background/70 header-bold:border-border header-bold:bg-background header-bold:backdrop-blur-none"
+      className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur-md header-tabs:border-transparent header-tabs:bg-background/95 header-pills:border-transparent header-pills:bg-linear-to-b header-pills:from-background header-pills:to-background/70 header-bold:border-border header-bold:bg-background header-bold:backdrop-blur-none header-floating:border-transparent header-floating:bg-transparent header-floating:px-[clamp(12px,3vw,44px)] header-floating:pt-3 header-floating:backdrop-blur-none"
     >
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-8 px-[clamp(16px,3vw,44px)] header-tabs:gap-5 xl:header-tabs:gap-8 header-bold:h-16 max-xl:header-bold:gap-4">
+      <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-8 px-[clamp(16px,3vw,44px)] header-tabs:gap-5 xl:header-tabs:gap-8 header-bold:h-16 max-xl:header-bold:gap-4 header-floating:max-w-[1180px] header-floating:gap-4 header-floating:rounded-full header-floating:border header-floating:border-border header-floating:bg-card/80 header-floating:px-5 header-floating:backdrop-blur-md max-sm:header-floating:gap-2 max-sm:header-floating:px-3">
         <Link
           href="/home"
           aria-label={logo ? brandName : undefined}
@@ -66,7 +66,7 @@ export function Header({
         </Link>
         <nav
           aria-label="Primary"
-          className="flex gap-[22px] max-lg:hidden header-tabs:gap-4 xl:header-tabs:gap-[22px] header-pills:gap-1 header-bold:ml-2 header-bold:gap-7 header-bold:border-l header-bold:border-border header-bold:pl-8 max-xl:header-bold:gap-4 max-xl:header-bold:pl-4"
+          className="flex gap-[22px] max-lg:hidden header-tabs:gap-4 xl:header-tabs:gap-[22px] header-pills:gap-1 header-bold:ml-2 header-bold:gap-7 header-bold:border-l header-bold:border-border header-bold:pl-8 max-xl:header-bold:gap-4 max-xl:header-bold:pl-4 header-floating:mx-auto header-floating:gap-1"
         >
           {nav.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -76,9 +76,9 @@ export function Header({
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "border-b-2 border-transparent py-[18px] text-[13px] font-medium text-muted-foreground hover:text-foreground header-tabs:border-b-[3px] header-tabs:text-[13px] header-tabs:font-bold header-tabs:whitespace-nowrap xl:header-tabs:text-sm header-pills:rounded-full header-pills:border-transparent header-pills:px-3.5 header-pills:py-1.5 header-pills:text-sm header-pills:font-semibold header-pills:whitespace-nowrap header-bold:py-[23px] header-bold:text-xs header-bold:font-extrabold header-bold:tracking-[0.12em] header-bold:whitespace-nowrap header-bold:uppercase max-xl:header-bold:text-[11px] max-xl:header-bold:tracking-wider",
+                  "border-b-2 border-transparent py-[18px] text-[13px] font-medium text-muted-foreground hover:text-foreground header-tabs:border-b-[3px] header-tabs:text-[13px] header-tabs:font-bold header-tabs:whitespace-nowrap xl:header-tabs:text-sm header-pills:rounded-full header-pills:border-transparent header-pills:px-3.5 header-pills:py-1.5 header-pills:text-sm header-pills:font-semibold header-pills:whitespace-nowrap header-bold:py-[23px] header-bold:text-xs header-bold:font-extrabold header-bold:tracking-[0.12em] header-bold:whitespace-nowrap header-bold:uppercase max-xl:header-bold:text-[11px] max-xl:header-bold:tracking-wider header-floating:rounded-full header-floating:border-transparent header-floating:px-3.5 header-floating:py-1.5 header-floating:text-sm header-floating:font-semibold header-floating:whitespace-nowrap",
                   active &&
-                    "border-foreground text-foreground header-tabs:border-primary header-pills:bg-foreground/15 header-bold:border-primary header-bold:text-primary",
+                    "border-foreground text-foreground header-tabs:border-primary header-pills:bg-foreground/15 header-bold:border-primary header-bold:text-primary header-floating:bg-foreground/15 header-floating:text-foreground",
                 )}
               >
                 {item.label}
@@ -86,7 +86,7 @@ export function Header({
             );
           })}
         </nav>
-        <div className="ml-auto flex shrink-0 items-center gap-3">
+        <div className="ml-auto flex shrink-0 items-center gap-3 max-sm:header-floating:gap-1.5 max-sm:header-floating:[&>*:not(:last-child):not([aria-label=Search])]:hidden">
           {searchSlot ?? (
             <label className="flex w-[230px] items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-muted-foreground max-sm:hidden header-tabs:rounded-md header-tabs:border-transparent header-tabs:bg-secondary lg:max-xl:header-tabs:w-36 header-pills:border-transparent header-pills:bg-secondary header-bold:w-48 header-bold:border-transparent header-bold:bg-secondary max-xl:header-bold:w-28">
               <Search className="size-3.5" />

@@ -49,6 +49,7 @@ export function resolveCollection(
         href: seriesHref(s.title),
         image: s.image,
         subtitle: `${count} ${count === 1 ? "season" : "seasons"}`,
+        trend: "trend" in ref ? ref.trend : undefined,
       });
       continue;
     }
@@ -64,6 +65,7 @@ export function resolveCollection(
       image: c.image,
       subtitle: c.category,
       preview: c.preview,
+      trend: "trend" in ref ? ref.trend : undefined,
     });
   }
   return entries;
