@@ -1,10 +1,10 @@
 # TringPlay 2.0 — Templates and looks
 
-The app has **one template**. Every client renders the same components, and each client picks the look of each component by **keyword** in `clients/<id>/client.json`. Keywords mix freely. A key that is left out uses the first keyword of its list (the classic look).
+The app has **one template**. Every client renders the same components, and each client picks the look of each component by **keyword** in `clients/<id>/template.json`. Keywords mix freely. A key that is left out uses the first keyword of its list (the classic look).
 
 Source of truth: `UI_STYLES` and `DETAIL_LAYOUTS` in `packages/constants/index.ts`, `HERO_LAYOUTS` in `packages/schemas/client-config.ts`, and the `@custom-variant` lines in `apps/web/src/app/globals.css`.
 
-## 1. Component looks (`client.json` → `ui`)
+## 1. Component looks (`template.json` → `components.<name>.variant`)
 
 | Key          | Keyword   | What it looks like                                                                                                                                                                               |
 | ------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -30,6 +30,8 @@ Source of truth: `UI_STYLES` and `DETAIL_LAYOUTS` in `packages/constants/index.t
 |              | `playful` | Sky and coral colour glows, rounded bottom corners, bouncy rounded buttons, title shadow. Styling only; the layout stays `hero.layout`.                                                          |
 | `background` | `classic` | Flat theme background.                                                                                                                                                                           |
 |              | `aurora`  | Soft glows from the theme colours behind the page.                                                                                                                                               |
+
+**Button radius** (`components.buttons.radius`, default `soft`): `square` (0), `soft` (6px), `rounded` (12px) or `pill` (fully round). One value sets the corner radius of every button in the app (hero, details, forms, settings, plans, filters, carousel arrows); toggles, avatars and slide dots are not buttons for this purpose. Buttons opt in with the `tp-btn` class.
 
 How it is wired: the root layout writes each value as `data-ui-<component>` on `<html>`. `globals.css` defines a `<component>-<keyword>:` Tailwind variant for each (for example `card-glass:`), used next to the default classes. To add a look: add the keyword to `UI_STYLES`, add the `@custom-variant`, add the classes, and document it in `CLAUDE.md`.
 
@@ -86,7 +88,7 @@ client-a has no `ui` block, so it uses every default.
 
 ## 6. Switching a client
 
-1. Edit `clients/<id>/client.json` (`ui`, `hero.layout`, `details`) and `theme.json`.
+1. Edit `clients/<id>/template.json` (`components`, `details_page`) and `theme.json`.
 2. `pnpm validate:config <id>` checks the keywords against the schemas.
 3. `NEXT_PUBLIC_CLIENT_ID=<id>` in `.env.local` plus a `pnpm dev` restart shows it. `pnpm build:client <id>` builds it and checks that other clients' brands are absent from the bundle.
 

@@ -1,0 +1,182 @@
+{
+  "components": {
+    "header": {
+      "variant": "tabs"
+    },
+    "cards": {
+      "variant": "play"
+    },
+    "rail": {
+      "variant": "edge"
+    },
+    "heading": {
+      "variant": "inline"
+    },
+    "top10": {
+      "variant": "tag"
+    },
+    "footer": {
+      "variant": "filled"
+    },
+    "hero_section": {
+      "layout": "thumbnails",
+      "autoplayMs": 7000,
+      "height": "lg",
+      "indicators": "dots",
+      "transition": "fade",
+      "arrows": true
+    },
+    "buttons": {
+     
+    }
+  },
+  "sections": [
+    {
+      "id": "top10-1",
+      "type": "top10"
+    },
+    {
+      "id": "rail-1",
+      "type": "rail"
+    },
+    {
+      "id": "channels-1",
+      "type": "channels"
+    },
+    {
+      "id": "ad-1",
+      "type": "ad",
+      "layout": "banner",
+      "size": "md"
+    },
+    {
+      "id": "top10-2",
+      "type": "top10"
+    },
+    {
+      "id": "collection-1",
+      "type": "collection"
+    },
+    {
+      "id": "rail-2",
+      "type": "rail"
+    },
+    {
+      "id": "rail-3",
+      "type": "rail"
+    },
+    {
+      "id": "ad-2",
+      "type": "ad",
+      "layout": "card",
+      "size": "md",
+      "imageSide": "left"
+    },
+    {
+      "id": "schedule-1",
+      "type": "schedule"
+    },
+    {
+      "id": "rail-4",
+      "type": "rail"
+    },
+    {
+      "id": "rail-5",
+      "type": "rail"
+    },
+    {
+      "id": "podcast-square-1",
+      "type": "podcast-square"
+    },
+    {
+      "id": "topics-1",
+      "type": "topics"
+    }
+  ],
+  "details_page": {
+    "back": {
+      "label": "Back to home",
+      "href": "/home"
+    },
+    "video": {
+      "layout": "cinematic",
+      "blocks": [
+        {
+          "type": "info"
+        },
+        {
+          "type": "watch"
+        },
+        {
+          "type": "actions"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "facts"
+        },
+        {
+          "type": "related"
+        }
+      ]
+    },
+    "live": {
+      "layout": "cinematic",
+      "blocks": [
+        {
+          "type": "info"
+        },
+        {
+          "type": "watch"
+        },
+        {
+          "type": "actions"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "facts"
+        },
+        {
+          "type": "epg"
+        }
+      ]
+    },
+    "podcast": {
+      "layout": "cinematic",
+      "blocks": [
+        {
+          "type": "info"
+        },
+        {
+          "type": "watch"
+        },
+        {
+          "type": "actions"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "facts"
+        },
+        {
+          "type": "related"
+        }
+      ]
+    }
+  },
+  "player_page": {
+    "autoplay": false,
+    "backLabel": "Back to details",
+    "blocks": []
+  },
+  "auth": {
+    "methods": ["password", "google"]
+  },
+  "settings": {
+    "sections": ["playback", "display", "account"]
+  }
+}

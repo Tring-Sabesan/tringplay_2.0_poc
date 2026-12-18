@@ -8,86 +8,725 @@
   "user": {
     "initials": "AP"
   },
-  "details": {
-    "back": {
-      "label": "Back to home",
+  "hero": {
+    "image": "/clients/client-d/sport-lamine-yamal.jpg",
+    "slides": [
+      {
+        "live": false,
+        "image": "/clients/client-d/sport-lamine-yamal.jpg",
+        "imagePosition": "50% 40%",
+        "channel": "Arena One",
+        "title": "Apex Cup Final: Rovers vs Atlas",
+        "category": "Football · Final",
+        "time": "Featured",
+        "summary": "Extra time, a penalty shootout and a final whistle nobody saw coming. The match of the season, in full.",
+        "primary": "Watch now",
+        "href": "/details/video/apex-cup-final-rovers-vs-atlas",
+        "secondary": "More details",
+        "locked": true,
+        "price": {
+          "amount": 2.99,
+          "currency": "USD"
+        }
+      },
+      {
+        "live": false,
+        "image": "/clients/client-d/sport-nfl.jpg",
+        "imagePosition": "50% 45%",
+        "channel": "Ringside",
+        "title": "Title Fight: Blue Corner vs Red Corner",
+        "category": "Boxing · Title fight",
+        "time": "2026 · 2h 30m",
+        "summary": "Two unbeaten champions, one belt and twelve rounds to settle it.",
+        "primary": "Watch now",
+        "href": "/details/video/title-fight-blue-corner-vs-red-corner",
+        "secondary": "More details",
+        "locked": true,
+        "price": {
+          "amount": 3.99,
+          "currency": "USD"
+        }
+      },
+      {
+        "live": false,
+        "image": "/clients/client-d/sport-world-cup-2023.jpg",
+        "imagePosition": "50% 35%",
+        "channel": "Pitch Live",
+        "title": "Night Final: Lions vs Titans",
+        "category": "Cricket · Final",
+        "time": "Featured",
+        "summary": "A floodlit final that goes to the last over: big hitting, a stunning catch and a nerve-shredding finish.",
+        "primary": "Watch now",
+        "href": "/details/video/night-final-lions-vs-titans",
+        "secondary": "More details"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "channels-1",
+      "type": "channels",
+      "title": "Live sports channels",
+      "live": true,
+      "items": [
+        {
+          "code": "AO",
+          "name": "Arena One",
+          "show": "Derby Night: Northside vs Southside",
+          "slot": "8:00 – 10:00 PM",
+          "watching": "84.6K",
+          "progress": 0.55,
+          "description": "The big match of the night live from the stadium, with pre-match build-up and full analysis afterwards.",
+          "image": "/clients/client-d/sport-rcb.jpg"
+        },
+        {
+          "code": "PL",
+          "name": "Pitch Live",
+          "show": "Night Final: Lions vs Titans",
+          "slot": "7:00 – 10:10 PM",
+          "watching": "31.2K",
+          "progress": 0.3,
+          "description": "Floodlit cricket from the first ball to the presentation.",
+          "image": "/clients/client-d/sport-world-cup-2023.jpg"
+        },
+        {
+          "code": "FL",
+          "name": "Fast Lane",
+          "show": "Grand Prix: Night Race",
+          "slot": "8:30 – 10:30 PM",
+          "watching": "22.7K",
+          "progress": 0.7,
+          "description": "Every lap of the night race with onboard cameras and team radio.",
+          "image": "/clients/client-d/sport-csk-logo.jpg"
+        },
+        {
+          "code": "RS",
+          "name": "Ringside",
+          "show": "Heavyweight Rematch",
+          "slot": "9:00 – 11:10 PM",
+          "watching": "18.9K",
+          "progress": 0.15,
+          "description": "The full fight card live, with the main event after the undercard.",
+          "image": "/clients/client-d/sport-nfl.jpg"
+        }
+      ]
+    },
+    {
+      "id": "top10-1",
+      "type": "top10",
+      "title": "Top 10 today",
+      "subtitle": "Most watched on ArenaPlay right now",
+      "items": [
+        {
+          "type": "series",
+          "title": "Strikers"
+        },
+        {
+          "type": "video",
+          "title": "Apex Cup Final: Rovers vs Atlas"
+        },
+        {
+          "type": "video",
+          "title": "Title Fight: Blue Corner vs Red Corner"
+        },
+        {
+          "type": "video",
+          "title": "Night Final: Lions vs Titans"
+        },
+        {
+          "type": "series",
+          "title": "Road to the Final"
+        },
+        {
+          "type": "video",
+          "title": "Derby Night: Northside vs Southside"
+        },
+        {
+          "type": "video",
+          "title": "Grand Prix: Night Race"
+        },
+        {
+          "type": "video",
+          "title": "Goal of the Season 2026"
+        },
+        {
+          "type": "video",
+          "title": "Hoops Night: Eagles vs Wolves"
+        },
+        {
+          "type": "series",
+          "title": "Full Throttle"
+        }
+      ]
+    },
+    {
+      "id": "ad-1",
+      "type": "ad",
+      "title": "Cup month banner",
+      "image": "/clients/client-d/sport-lamine-yamal.jpg",
+      "imagePosition": "50% 40%",
+      "sponsor": "Promoted",
+      "heading": "Cup Month on ArenaPlay",
+      "body": "Every round, every goal and every shootout, live and on demand.",
+      "cta": "Explore the cup",
       "href": "/home"
     },
-    "video": {
-      "layout": "split",
-      "blocks": [
+    {
+      "id": "rail-1",
+      "type": "rail",
+      "title": "Football",
+      "items": [
         {
-          "type": "info"
+          "locked": true,
+          "price": {
+            "amount": 2.99,
+            "currency": "USD"
+          },
+          "category": "Football",
+          "time": "2026",
+          "title": "Apex Cup Final: Rovers vs Atlas",
+          "duration": "2h 05m",
+          "image": "/clients/client-d/sport-lamine-yamal.jpg",
+          "description": "The two best sides of the season meet at a packed national stadium. Extra time, a penalty shootout and a final whistle nobody saw coming."
         },
         {
-          "type": "watch"
+          "category": "Football",
+          "time": "2026",
+          "title": "Derby Night: Northside vs Southside",
+          "duration": "1h 58m",
+          "image": "/clients/client-d/sport-rcb.jpg",
+          "description": "The city's oldest rivalry under the floodlights, with every tackle, chant and last-gasp chance."
         },
         {
-          "type": "actions"
+          "category": "Football",
+          "time": "2026",
+          "title": "Goal of the Season 2026",
+          "duration": "48m",
+          "image": "/clients/client-d/sport-nfl.jpg",
+          "description": "Fans voted for the strikes that shook the net this year. Volleys, long-range rockets and one overhead kick you have to see twice."
         },
         {
-          "type": "description"
+          "category": "Football",
+          "time": "2026",
+          "title": "Matchday Extra: Week 30",
+          "duration": "1h 12m",
+          "image": "/clients/client-d/sport-cummins-australia.jpg",
+          "description": "Every goal, save and talking point from the weekend's fixtures, with the studio panel breaking down the key moments."
         },
         {
-          "type": "facts"
-        },
-        {
-          "type": "related"
+          "category": "Football",
+          "time": "2025",
+          "title": "Last-Minute Winners",
+          "duration": "54m",
+          "image": "/clients/client-d/sport-mumbai-indians.jpg",
+          "description": "Ten matches decided in the dying seconds, and the players who delivered when it mattered most."
         }
       ]
     },
-    "live": {
-      "layout": "split",
-      "blocks": [
+    {
+      "id": "top10-2",
+      "type": "top10",
+      "title": "Top 10 matches",
+      "subtitle": "The most-watched matches this week",
+      "items": [
         {
-          "type": "info"
+          "type": "video",
+          "title": "Apex Cup Final: Rovers vs Atlas"
         },
         {
-          "type": "watch"
+          "type": "video",
+          "title": "Night Final: Lions vs Titans"
         },
         {
-          "type": "actions"
+          "type": "video",
+          "title": "Title Fight: Blue Corner vs Red Corner"
         },
         {
-          "type": "description"
+          "type": "video",
+          "title": "Derby Night: Northside vs Southside"
         },
         {
-          "type": "facts"
+          "type": "video",
+          "title": "Centre Court: Championship Final"
         },
         {
-          "type": "epg"
+          "type": "video",
+          "title": "Grand Prix: Night Race"
+        },
+        {
+          "type": "video",
+          "title": "Desert Rally: Final Stage"
+        },
+        {
+          "type": "video",
+          "title": "Heavyweight Rematch"
+        },
+        {
+          "type": "video",
+          "title": "Hoops Night: Eagles vs Wolves"
+        },
+        {
+          "type": "video",
+          "title": "Test Match Day Five Highlights"
         }
       ]
     },
-    "podcast": {
-      "layout": "split",
-      "blocks": [
+    {
+      "id": "collection-1",
+      "type": "collection",
+      "title": "Season 2026",
+      "description": "The stories of the year: finals, rivalries and the people who made them happen, all in one place.",
+      "image": "/clients/client-d/sport-world-cup-2023.jpg",
+      "imagePosition": "50% 30%",
+      "items": [
         {
-          "type": "info"
+          "type": "series",
+          "title": "Strikers"
         },
         {
-          "type": "watch"
+          "type": "series",
+          "title": "Road to the Final"
         },
         {
-          "type": "actions"
+          "type": "video",
+          "title": "Apex Cup Final: Rovers vs Atlas"
         },
         {
-          "type": "description"
+          "type": "video",
+          "title": "Night Final: Lions vs Titans"
         },
         {
-          "type": "facts"
+          "type": "video",
+          "title": "Title Fight: Blue Corner vs Red Corner"
+        }
+      ]
+    },
+    {
+      "id": "rail-2",
+      "type": "rail",
+      "title": "Cricket",
+      "items": [
+        {
+          "locked": true,
+          "price": {
+            "amount": 2.99,
+            "currency": "USD"
+          },
+          "category": "Cricket",
+          "time": "2026",
+          "title": "Night Final: Lions vs Titans",
+          "duration": "3h 10m",
+          "image": "/clients/client-d/sport-world-cup-2023.jpg",
+          "description": "A floodlit final that goes down to the last over. Big hitting, a stunning catch on the boundary and a nerve-shredding finish."
         },
         {
-          "type": "related"
+          "category": "Cricket",
+          "time": "2026",
+          "title": "Test Match Day Five Highlights",
+          "duration": "1h 30m",
+          "image": "/clients/client-d/sport-csk-logo.jpg",
+          "description": "The final day of a five-day battle: a stubborn defence, a collapse and a chase that went to the wire."
+        },
+        {
+          "category": "Cricket",
+          "time": "2025",
+          "title": "Super Over Specials",
+          "duration": "52m",
+          "image": "/clients/client-d/sport-csk-logo.jpg",
+          "description": "When one over decides the match. The tensest tie-breakers of the past three seasons."
+        },
+        {
+          "category": "Cricket",
+          "time": "2025",
+          "title": "Bowlers Who Changed Games",
+          "duration": "1h 05m",
+          "image": "/clients/client-d/sport-cummins-australia.jpg",
+          "description": "Spells of pace and spin that turned matches on their head, with the bowlers themselves looking back."
+        }
+      ]
+    },
+    {
+      "id": "rail-3",
+      "type": "rail",
+      "title": "Motorsport",
+      "subtitle": "Speed, strategy and the stories behind the wheel",
+      "items": [
+        {
+          "category": "Motorsport",
+          "time": "2026",
+          "title": "Desert Rally: Final Stage",
+          "duration": "1h 45m",
+          "image": "/clients/client-d/sport-cummins-australia.jpg",
+          "description": "Dust, dunes and a one-second gap at the start of the last stage. Cars and bikes race to the finish line."
+        },
+        {
+          "locked": true,
+          "price": {
+            "amount": 3.99,
+            "currency": "USD"
+          },
+          "category": "Motorsport",
+          "time": "2026",
+          "title": "Grand Prix: Night Race",
+          "duration": "2h 00m",
+          "image": "/clients/client-d/sport-csk-logo.jpg",
+          "description": "Lights, speed and a tyre strategy gamble under the city skyline in the season's most dramatic race."
+        },
+        {
+          "category": "Motorsport",
+          "time": "2026",
+          "title": "Qualifying Shootout",
+          "duration": "1h 10m",
+          "image": "/clients/client-d/sport-cummins-australia.jpg",
+          "description": "The fastest laps of the weekend, corner by corner, with onboard cameras from the front row."
+        },
+        {
+          "category": "Motorsport",
+          "time": "2025",
+          "title": "Pit Lane Stories",
+          "duration": "52m",
+          "image": "/clients/client-d/sport-mumbai-indians.jpg",
+          "description": "Mechanics, strategists and drivers explain what really happens in two seconds at a pit stop."
+        }
+      ]
+    },
+    {
+      "id": "ad-2",
+      "type": "ad",
+      "title": "Strikers promo card",
+      "image": "/clients/client-d/sport-lamine-yamal.jpg",
+      "imagePosition": "50% 30%",
+      "sponsor": "Ad",
+      "heading": "Strikers is now streaming",
+      "body": "Three hundred players, one place on the team. Start from episode one, free with your account.",
+      "cta": "Watch now",
+      "href": "/details/video/strikers"
+    },
+    {
+      "id": "schedule-1",
+      "type": "schedule",
+      "title": "Coming up on ArenaPlay",
+      "items": [
+        {
+          "month": "Dec",
+          "day": "20",
+          "title": "Cup Semi-Final: Live",
+          "when": "Sun · 7:30 PM",
+          "description": "Both semi-finals back to back, with the draw for the final afterwards.",
+          "image": "/clients/client-d/sport-lamine-yamal.jpg"
+        },
+        {
+          "month": "Jan",
+          "day": "09",
+          "title": "Night Race Season Opener",
+          "when": "Fri · 8:00 PM",
+          "description": "The new season starts under the lights with qualifying and the full race.",
+          "image": "/clients/client-d/sport-csk-logo.jpg"
+        },
+        {
+          "month": "Jan",
+          "day": "24",
+          "title": "Heavyweight Title Night",
+          "when": "Sat · 9:00 PM",
+          "description": "The full card live from the arena, with the walk-outs and the main event.",
+          "image": "/clients/client-d/sport-nfl.jpg"
+        }
+      ]
+    },
+    {
+      "id": "rail-4",
+      "type": "rail",
+      "title": "Combat sports",
+      "items": [
+        {
+          "locked": true,
+          "price": {
+            "amount": 3.99,
+            "currency": "USD"
+          },
+          "category": "Boxing",
+          "time": "2026",
+          "title": "Title Fight: Blue Corner vs Red Corner",
+          "duration": "2h 30m",
+          "image": "/clients/client-d/sport-nfl.jpg",
+          "description": "Two unbeaten champions, one belt. Twelve rounds, one decision and a rematch clause nobody expected."
+        },
+        {
+          "category": "Boxing",
+          "time": "2025",
+          "title": "Knockout of the Year",
+          "duration": "40m",
+          "image": "/clients/client-d/sport-lamine-yamal.jpg",
+          "description": "The punches that ended the night early, replayed from every angle with the fighters' own commentary."
+        },
+        {
+          "category": "Boxing",
+          "time": "2026",
+          "title": "Heavyweight Rematch",
+          "duration": "2h 10m",
+          "image": "/clients/client-d/sport-csk-logo.jpg",
+          "description": "A grudge settled in the ring after two years. Full card, walk-outs and the main event."
+        },
+        {
+          "category": "Boxing",
+          "time": "2025",
+          "title": "Fight Camp Diaries",
+          "duration": "55m",
+          "image": "/clients/client-d/sport-kobe-bryant.jpg",
+          "description": "Twelve weeks of training, cuts and doubts in the lead-up to the biggest fight of a career."
+        }
+      ]
+    },
+    {
+      "id": "rail-5",
+      "type": "rail",
+      "title": "Basketball, tennis & more",
+      "items": [
+        {
+          "category": "Tennis",
+          "time": "2026",
+          "title": "Centre Court: Championship Final",
+          "duration": "3h 05m",
+          "image": "/clients/client-d/sport-csk-logo.jpg",
+          "description": "Five sets, two champions and a tiebreak for the title on the sport's most famous lawn."
+        },
+        {
+          "category": "Basketball",
+          "time": "2026",
+          "title": "Hoops Night: Eagles vs Wolves",
+          "duration": "2h 20m",
+          "image": "/clients/client-d/sport-world-cup-2023.jpg",
+          "description": "A back-and-forth game decided by a buzzer-beater from half court."
+        },
+        {
+          "category": "Basketball",
+          "time": "2025",
+          "title": "Slam Dunk Contest",
+          "duration": "1h 15m",
+          "image": "/clients/client-d/sport-world-cup-2023.jpg",
+          "description": "The league's high flyers go head to head for the trophy, with a few jaw-dropping dunks."
+        },
+        {
+          "category": "Athletics",
+          "time": "2026",
+          "title": "Sprint Kings: 100m Final",
+          "duration": "1h 00m",
+          "image": "/clients/client-d/sport-rcb.jpg",
+          "description": "Nine seconds, eight lanes and a photo finish. Heats, semis and the final from the world championships."
+        },
+        {
+          "category": "Rugby",
+          "time": "2026",
+          "title": "Rugby: The Big Decider",
+          "duration": "1h 50m",
+          "image": "/clients/client-d/sport-mumbai-indians.jpg",
+          "description": "Two packs, one trophy and a try in the corner that sent the stadium wild."
+        }
+      ]
+    },
+    {
+      "id": "rail-6",
+      "type": "rail",
+      "title": "Series & docuseries",
+      "items": [
+        {
+          "category": "Football · Series",
+          "time": "Series",
+          "title": "Strikers",
+          "image": "/clients/client-d/sport-lamine-yamal.jpg"
+        },
+        {
+          "category": "Football · Series",
+          "time": "Series",
+          "title": "Road to the Final",
+          "image": "/clients/client-d/sport-kobe-bryant.jpg"
+        },
+        {
+          "category": "Motorsport · Series",
+          "time": "Series",
+          "title": "Full Throttle",
+          "image": "/clients/client-d/sport-csk-logo.jpg"
+        }
+      ]
+    },
+    {
+      "id": "rail-7",
+      "type": "rail",
+      "title": "Latest additions",
+      "items": [
+        {
+          "category": "Football",
+          "time": "New",
+          "title": "Pre-Season Preview Show",
+          "duration": "42m",
+          "image": "/clients/client-d/sport-cummins-australia.jpg",
+          "description": "New signings, new kits and new hopes: our experts preview the campaign ahead."
+        },
+        {
+          "category": "Football",
+          "time": "New",
+          "title": "Women's Cup Semi-Final",
+          "duration": "1h 55m",
+          "image": "/clients/client-d/sport-lamine-yamal.jpg",
+          "description": "A packed semi-final with a late equaliser and a shootout to decide who goes through."
+        },
+        {
+          "category": "Athletics",
+          "time": "New",
+          "title": "City Marathon Live Recap",
+          "duration": "1h 20m",
+          "image": "/clients/client-d/sport-csk-logo.jpg",
+          "description": "Forty-two kilometres through the streets, from the elite start to the last finisher across the line."
+        },
+        {
+          "category": "Cycling",
+          "time": "New",
+          "title": "Mountain Stage: Tour Highlights",
+          "duration": "1h 05m",
+          "image": "/clients/client-d/sport-cummins-australia.jpg",
+          "description": "The queen stage of the tour: five climbs, a breakaway and a descent that decided the race."
+        },
+        {
+          "category": "Golf",
+          "time": "New",
+          "title": "Open Championship Round Three",
+          "duration": "2h 00m",
+          "image": "/clients/client-d/sport-csk-logo.jpg",
+          "description": "Moving day on the links as the leaderboard reshuffles in wind and rain."
+        },
+        {
+          "category": "Swimming",
+          "time": "New",
+          "title": "Swim Meet Finals Night",
+          "duration": "1h 40m",
+          "image": "/clients/client-d/sport-kobe-bryant.jpg",
+          "description": "Records fall in the pool as the world's fastest swimmers go for gold."
+        },
+        {
+          "category": "Esports",
+          "time": "New",
+          "title": "Esports Arena Grand Final",
+          "duration": "2h 15m",
+          "image": "/clients/client-d/sport-nfl.jpg",
+          "description": "Five games, ten players and a stadium full of fans for the biggest esports final of the year."
+        },
+        {
+          "category": "Motorsport",
+          "time": "New",
+          "title": "Rally Raid Daily Digest",
+          "duration": "30m",
+          "image": "/clients/client-d/sport-mumbai-indians.jpg",
+          "description": "A half-hour recap of every stage, every crash and every comeback from the rally."
+        }
+      ]
+    },
+    {
+      "id": "podcast-square-1",
+      "type": "podcast-square",
+      "title": "Podcasts",
+      "subtitle": "Listen to the stories behind the scoreboard",
+      "items": [
+        {
+          "locked": true,
+          "price": {
+            "amount": 1.99,
+            "currency": "USD"
+          },
+          "title": "The Full Time Show",
+          "show": "ArenaPlay Audio",
+          "category": "Football",
+          "episode": "Ep 212 · Today",
+          "duration": "42 min",
+          "description": "A weekly conversation about the weekend's matches, the managers under pressure and the transfer rumours.",
+          "image": "/clients/client-d/sport-cummins-australia.jpg"
+        },
+        {
+          "title": "Wicket Talk",
+          "show": "Cricket Club",
+          "category": "Cricket",
+          "episode": "Ep 64 · Yesterday",
+          "duration": "38 min",
+          "description": "Pitch reports, selection debates and the over that changed the match.",
+          "image": "/clients/client-d/sport-world-cup-2023.jpg"
+        },
+        {
+          "title": "Box to Box",
+          "show": "Tactics Weekly",
+          "category": "Football",
+          "episode": "Ep 91 · 2 days ago",
+          "duration": "47 min",
+          "description": "One match, broken down move by move: shape, pressing and why it worked.",
+          "image": "/clients/client-d/sport-lamine-yamal.jpg"
+        },
+        {
+          "title": "Pit Wall",
+          "show": "Motorsport Radio",
+          "category": "Motorsport",
+          "episode": "Ep 48 · 3 days ago",
+          "duration": "33 min",
+          "description": "Strategists and drivers on the calls that win and lose races.",
+          "image": "/clients/client-d/sport-csk-logo.jpg"
+        },
+        {
+          "title": "Ringside Radio",
+          "show": "Fight Night Audio",
+          "category": "Boxing",
+          "episode": "Ep 120 · 4 days ago",
+          "duration": "36 min",
+          "description": "Fight previews, camp news and the judges' scorecards.",
+          "image": "/clients/client-d/sport-nfl.jpg"
+        },
+        {
+          "title": "The Warm-Up",
+          "show": "Training Room",
+          "category": "Fitness",
+          "episode": "Ep 33 · 5 days ago",
+          "duration": "29 min",
+          "description": "Athletes on training, recovery and what it takes to stay at the top.",
+          "image": "/clients/client-d/sport-csk-logo.jpg"
+        }
+      ]
+    },
+    {
+      "id": "topics-1",
+      "type": "topics",
+      "title": "Sports",
+      "items": [
+        {
+          "name": "Football",
+          "sub": "Goals"
+        },
+        {
+          "name": "Cricket",
+          "sub": "Wickets"
+        },
+        {
+          "name": "Basketball",
+          "sub": "Hoops"
+        },
+        {
+          "name": "Motorsport",
+          "sub": "Speed"
+        },
+        {
+          "name": "Boxing",
+          "sub": "Rings"
+        },
+        {
+          "name": "Tennis",
+          "sub": "Courts"
+        },
+        {
+          "name": "Athletics",
+          "sub": "Track"
+        },
+        {
+          "name": "Rugby",
+          "sub": "Scrums"
         }
       ]
     }
-  },
-  "player": {
-    "autoplay": false,
-    "backLabel": "Back to details",
-    "blocks": []
-  },
+  ],
   "series": {
     "title": "Series",
     "subtitle": "Docuseries and dramas from the world of sport.",
@@ -185,842 +824,6 @@
         ]
       }
     ]
-  },
-  "hero": {
-    "layout": "fade-left",
-    "autoplayMs": 7000,
-    "image": "/clients/client-d/sport-lamine-yamal.jpg",
-    "slides": [
-      {
-        "live": false,
-        "image": "/clients/client-d/sport-lamine-yamal.jpg",
-        "imagePosition": "50% 40%",
-        "channel": "Arena One",
-        "title": "Apex Cup Final: Rovers vs Atlas",
-        "category": "Football · Final",
-        "time": "Featured",
-        "summary": "Extra time, a penalty shootout and a final whistle nobody saw coming. The match of the season, in full.",
-        "primary": "Watch now",
-        "href": "/details/video/apex-cup-final-rovers-vs-atlas",
-        "secondary": "More details",
-        "locked": true,
-        "price": {
-          "amount": 2.99,
-          "currency": "USD"
-        }
-      },
-      {
-        "live": false,
-        "image": "/clients/client-d/sport-nfl.jpg",
-        "imagePosition": "50% 45%",
-        "channel": "Ringside",
-        "title": "Title Fight: Blue Corner vs Red Corner",
-        "category": "Boxing · Title fight",
-        "time": "2026 · 2h 30m",
-        "summary": "Two unbeaten champions, one belt and twelve rounds to settle it.",
-        "primary": "Watch now",
-        "href": "/details/video/title-fight-blue-corner-vs-red-corner",
-        "secondary": "More details",
-        "locked": true,
-        "price": {
-          "amount": 3.99,
-          "currency": "USD"
-        }
-      },
-      {
-        "live": false,
-        "image": "/clients/client-d/sport-world-cup-2023.jpg",
-        "imagePosition": "50% 35%",
-        "channel": "Pitch Live",
-        "title": "Night Final: Lions vs Titans",
-        "category": "Cricket · Final",
-        "time": "Featured",
-        "summary": "A floodlit final that goes to the last over: big hitting, a stunning catch and a nerve-shredding finish.",
-        "primary": "Watch now",
-        "href": "/details/video/night-final-lions-vs-titans",
-        "secondary": "More details"
-      }
-    ],
-    "height": "lg",
-    "transition": "fade",
-    "arrows": true,
-    "indicators": "bars"
-  },
-  "sections": [
-    {
-      "type": "channels",
-      "title": "Live sports channels",
-      "live": true,
-      "items": [
-        {
-          "code": "AO",
-          "name": "Arena One",
-          "show": "Derby Night: Northside vs Southside",
-          "slot": "8:00 – 10:00 PM",
-          "watching": "84.6K",
-          "progress": 0.55,
-          "description": "The big match of the night live from the stadium, with pre-match build-up and full analysis afterwards.",
-          "image": "/clients/client-d/sport-rcb.jpg"
-        },
-        {
-          "code": "PL",
-          "name": "Pitch Live",
-          "show": "Night Final: Lions vs Titans",
-          "slot": "7:00 – 10:10 PM",
-          "watching": "31.2K",
-          "progress": 0.3,
-          "description": "Floodlit cricket from the first ball to the presentation.",
-          "image": "/clients/client-d/sport-world-cup-2023.jpg"
-        },
-        {
-          "code": "FL",
-          "name": "Fast Lane",
-          "show": "Grand Prix: Night Race",
-          "slot": "8:30 – 10:30 PM",
-          "watching": "22.7K",
-          "progress": 0.7,
-          "description": "Every lap of the night race with onboard cameras and team radio.",
-          "image": "/clients/client-d/sport-csk-logo.jpg"
-        },
-        {
-          "code": "RS",
-          "name": "Ringside",
-          "show": "Heavyweight Rematch",
-          "slot": "9:00 – 11:10 PM",
-          "watching": "18.9K",
-          "progress": 0.15,
-          "description": "The full fight card live, with the main event after the undercard.",
-          "image": "/clients/client-d/sport-nfl.jpg"
-        }
-      ]
-    },
-    {
-      "type": "top10",
-      "title": "Top 10 today",
-      "subtitle": "Most watched on ArenaPlay right now",
-      "items": [
-        {
-          "type": "series",
-          "title": "Strikers"
-        },
-        {
-          "type": "video",
-          "title": "Apex Cup Final: Rovers vs Atlas"
-        },
-        {
-          "type": "video",
-          "title": "Title Fight: Blue Corner vs Red Corner"
-        },
-        {
-          "type": "video",
-          "title": "Night Final: Lions vs Titans"
-        },
-        {
-          "type": "series",
-          "title": "Road to the Final"
-        },
-        {
-          "type": "video",
-          "title": "Derby Night: Northside vs Southside"
-        },
-        {
-          "type": "video",
-          "title": "Grand Prix: Night Race"
-        },
-        {
-          "type": "video",
-          "title": "Goal of the Season 2026"
-        },
-        {
-          "type": "video",
-          "title": "Hoops Night: Eagles vs Wolves"
-        },
-        {
-          "type": "series",
-          "title": "Full Throttle"
-        }
-      ]
-    },
-    {
-      "type": "ad",
-      "title": "Cup month banner",
-      "layout": "banner",
-      "size": "md",
-      "image": "/clients/client-d/sport-lamine-yamal.jpg",
-      "imagePosition": "50% 40%",
-      "sponsor": "Promoted",
-      "heading": "Cup Month on ArenaPlay",
-      "body": "Every round, every goal and every shootout, live and on demand.",
-      "cta": "Explore the cup",
-      "href": "/home"
-    },
-    {
-      "type": "rail",
-      "title": "Football",
-      "items": [
-        {
-          "locked": true,
-          "price": {
-            "amount": 2.99,
-            "currency": "USD"
-          },
-          "category": "Football",
-          "time": "2026",
-          "title": "Apex Cup Final: Rovers vs Atlas",
-          "duration": "2h 05m",
-          "image": "/clients/client-d/sport-lamine-yamal.jpg",
-          "description": "The two best sides of the season meet at a packed national stadium. Extra time, a penalty shootout and a final whistle nobody saw coming."
-        },
-        {
-          "category": "Football",
-          "time": "2026",
-          "title": "Derby Night: Northside vs Southside",
-          "duration": "1h 58m",
-          "image": "/clients/client-d/sport-rcb.jpg",
-          "description": "The city's oldest rivalry under the floodlights, with every tackle, chant and last-gasp chance."
-        },
-        {
-          "category": "Football",
-          "time": "2026",
-          "title": "Goal of the Season 2026",
-          "duration": "48m",
-          "image": "/clients/client-d/sport-nfl.jpg",
-          "description": "Fans voted for the strikes that shook the net this year. Volleys, long-range rockets and one overhead kick you have to see twice."
-        },
-        {
-          "category": "Football",
-          "time": "2026",
-          "title": "Matchday Extra: Week 30",
-          "duration": "1h 12m",
-          "image": "/clients/client-d/sport-cummins-australia.jpg",
-          "description": "Every goal, save and talking point from the weekend's fixtures, with the studio panel breaking down the key moments."
-        },
-        {
-          "category": "Football",
-          "time": "2025",
-          "title": "Last-Minute Winners",
-          "duration": "54m",
-          "image": "/clients/client-d/sport-mumbai-indians.jpg",
-          "description": "Ten matches decided in the dying seconds, and the players who delivered when it mattered most."
-        }
-      ]
-    },
-    {
-      "type": "top10",
-      "title": "Top 10 matches",
-      "subtitle": "The most-watched matches this week",
-      "items": [
-        {
-          "type": "video",
-          "title": "Apex Cup Final: Rovers vs Atlas"
-        },
-        {
-          "type": "video",
-          "title": "Night Final: Lions vs Titans"
-        },
-        {
-          "type": "video",
-          "title": "Title Fight: Blue Corner vs Red Corner"
-        },
-        {
-          "type": "video",
-          "title": "Derby Night: Northside vs Southside"
-        },
-        {
-          "type": "video",
-          "title": "Centre Court: Championship Final"
-        },
-        {
-          "type": "video",
-          "title": "Grand Prix: Night Race"
-        },
-        {
-          "type": "video",
-          "title": "Desert Rally: Final Stage"
-        },
-        {
-          "type": "video",
-          "title": "Heavyweight Rematch"
-        },
-        {
-          "type": "video",
-          "title": "Hoops Night: Eagles vs Wolves"
-        },
-        {
-          "type": "video",
-          "title": "Test Match Day Five Highlights"
-        }
-      ]
-    },
-    {
-      "type": "collection",
-      "title": "Season 2026",
-      "description": "The stories of the year: finals, rivalries and the people who made them happen, all in one place.",
-      "image": "/clients/client-d/sport-world-cup-2023.jpg",
-      "imagePosition": "50% 30%",
-      "items": [
-        {
-          "type": "series",
-          "title": "Strikers"
-        },
-        {
-          "type": "series",
-          "title": "Road to the Final"
-        },
-        {
-          "type": "video",
-          "title": "Apex Cup Final: Rovers vs Atlas"
-        },
-        {
-          "type": "video",
-          "title": "Night Final: Lions vs Titans"
-        },
-        {
-          "type": "video",
-          "title": "Title Fight: Blue Corner vs Red Corner"
-        }
-      ]
-    },
-    {
-      "type": "rail",
-      "title": "Cricket",
-      "items": [
-        {
-          "locked": true,
-          "price": {
-            "amount": 2.99,
-            "currency": "USD"
-          },
-          "category": "Cricket",
-          "time": "2026",
-          "title": "Night Final: Lions vs Titans",
-          "duration": "3h 10m",
-          "image": "/clients/client-d/sport-world-cup-2023.jpg",
-          "description": "A floodlit final that goes down to the last over. Big hitting, a stunning catch on the boundary and a nerve-shredding finish."
-        },
-        {
-          "category": "Cricket",
-          "time": "2026",
-          "title": "Test Match Day Five Highlights",
-          "duration": "1h 30m",
-          "image": "/clients/client-d/sport-csk-logo.jpg",
-          "description": "The final day of a five-day battle: a stubborn defence, a collapse and a chase that went to the wire."
-        },
-        {
-          "category": "Cricket",
-          "time": "2025",
-          "title": "Super Over Specials",
-          "duration": "52m",
-          "image": "/clients/client-d/sport-csk-logo.jpg",
-          "description": "When one over decides the match. The tensest tie-breakers of the past three seasons."
-        },
-        {
-          "category": "Cricket",
-          "time": "2025",
-          "title": "Bowlers Who Changed Games",
-          "duration": "1h 05m",
-          "image": "/clients/client-d/sport-cummins-australia.jpg",
-          "description": "Spells of pace and spin that turned matches on their head, with the bowlers themselves looking back."
-        }
-      ]
-    },
-    {
-      "type": "rail",
-      "title": "Motorsport",
-      "subtitle": "Speed, strategy and the stories behind the wheel",
-      "items": [
-        {
-          "category": "Motorsport",
-          "time": "2026",
-          "title": "Desert Rally: Final Stage",
-          "duration": "1h 45m",
-          "image": "/clients/client-d/sport-cummins-australia.jpg",
-          "description": "Dust, dunes and a one-second gap at the start of the last stage. Cars and bikes race to the finish line."
-        },
-        {
-          "locked": true,
-          "price": {
-            "amount": 3.99,
-            "currency": "USD"
-          },
-          "category": "Motorsport",
-          "time": "2026",
-          "title": "Grand Prix: Night Race",
-          "duration": "2h 00m",
-          "image": "/clients/client-d/sport-csk-logo.jpg",
-          "description": "Lights, speed and a tyre strategy gamble under the city skyline in the season's most dramatic race."
-        },
-        {
-          "category": "Motorsport",
-          "time": "2026",
-          "title": "Qualifying Shootout",
-          "duration": "1h 10m",
-          "image": "/clients/client-d/sport-cummins-australia.jpg",
-          "description": "The fastest laps of the weekend, corner by corner, with onboard cameras from the front row."
-        },
-        {
-          "category": "Motorsport",
-          "time": "2025",
-          "title": "Pit Lane Stories",
-          "duration": "52m",
-          "image": "/clients/client-d/sport-mumbai-indians.jpg",
-          "description": "Mechanics, strategists and drivers explain what really happens in two seconds at a pit stop."
-        }
-      ]
-    },
-    {
-      "type": "ad",
-      "title": "Strikers promo card",
-      "layout": "card",
-      "size": "md",
-      "image": "/clients/client-d/sport-lamine-yamal.jpg",
-      "imagePosition": "50% 30%",
-      "imageSide": "left",
-      "sponsor": "Ad",
-      "heading": "Strikers is now streaming",
-      "body": "Three hundred players, one place on the team. Start from episode one, free with your account.",
-      "cta": "Watch now",
-      "href": "/details/video/strikers"
-    },
-    {
-      "type": "schedule",
-      "title": "Coming up on ArenaPlay",
-      "items": [
-        {
-          "month": "Dec",
-          "day": "20",
-          "title": "Cup Semi-Final: Live",
-          "when": "Sun · 7:30 PM",
-          "description": "Both semi-finals back to back, with the draw for the final afterwards.",
-          "image": "/clients/client-d/sport-lamine-yamal.jpg"
-        },
-        {
-          "month": "Jan",
-          "day": "09",
-          "title": "Night Race Season Opener",
-          "when": "Fri · 8:00 PM",
-          "description": "The new season starts under the lights with qualifying and the full race.",
-          "image": "/clients/client-d/sport-csk-logo.jpg"
-        },
-        {
-          "month": "Jan",
-          "day": "24",
-          "title": "Heavyweight Title Night",
-          "when": "Sat · 9:00 PM",
-          "description": "The full card live from the arena, with the walk-outs and the main event.",
-          "image": "/clients/client-d/sport-nfl.jpg"
-        }
-      ]
-    },
-    {
-      "type": "rail",
-      "title": "Combat sports",
-      "items": [
-        {
-          "locked": true,
-          "price": {
-            "amount": 3.99,
-            "currency": "USD"
-          },
-          "category": "Boxing",
-          "time": "2026",
-          "title": "Title Fight: Blue Corner vs Red Corner",
-          "duration": "2h 30m",
-          "image": "/clients/client-d/sport-nfl.jpg",
-          "description": "Two unbeaten champions, one belt. Twelve rounds, one decision and a rematch clause nobody expected."
-        },
-        {
-          "category": "Boxing",
-          "time": "2025",
-          "title": "Knockout of the Year",
-          "duration": "40m",
-          "image": "/clients/client-d/sport-lamine-yamal.jpg",
-          "description": "The punches that ended the night early, replayed from every angle with the fighters' own commentary."
-        },
-        {
-          "category": "Boxing",
-          "time": "2026",
-          "title": "Heavyweight Rematch",
-          "duration": "2h 10m",
-          "image": "/clients/client-d/sport-csk-logo.jpg",
-          "description": "A grudge settled in the ring after two years. Full card, walk-outs and the main event."
-        },
-        {
-          "category": "Boxing",
-          "time": "2025",
-          "title": "Fight Camp Diaries",
-          "duration": "55m",
-          "image": "/clients/client-d/sport-kobe-bryant.jpg",
-          "description": "Twelve weeks of training, cuts and doubts in the lead-up to the biggest fight of a career."
-        }
-      ]
-    },
-    {
-      "type": "rail",
-      "title": "Basketball, tennis & more",
-      "items": [
-        {
-          "category": "Tennis",
-          "time": "2026",
-          "title": "Centre Court: Championship Final",
-          "duration": "3h 05m",
-          "image": "/clients/client-d/sport-csk-logo.jpg",
-          "description": "Five sets, two champions and a tiebreak for the title on the sport's most famous lawn."
-        },
-        {
-          "category": "Basketball",
-          "time": "2026",
-          "title": "Hoops Night: Eagles vs Wolves",
-          "duration": "2h 20m",
-          "image": "/clients/client-d/sport-world-cup-2023.jpg",
-          "description": "A back-and-forth game decided by a buzzer-beater from half court."
-        },
-        {
-          "category": "Basketball",
-          "time": "2025",
-          "title": "Slam Dunk Contest",
-          "duration": "1h 15m",
-          "image": "/clients/client-d/sport-world-cup-2023.jpg",
-          "description": "The league's high flyers go head to head for the trophy, with a few jaw-dropping dunks."
-        },
-        {
-          "category": "Athletics",
-          "time": "2026",
-          "title": "Sprint Kings: 100m Final",
-          "duration": "1h 00m",
-          "image": "/clients/client-d/sport-rcb.jpg",
-          "description": "Nine seconds, eight lanes and a photo finish. Heats, semis and the final from the world championships."
-        },
-        {
-          "category": "Rugby",
-          "time": "2026",
-          "title": "Rugby: The Big Decider",
-          "duration": "1h 50m",
-          "image": "/clients/client-d/sport-mumbai-indians.jpg",
-          "description": "Two packs, one trophy and a try in the corner that sent the stadium wild."
-        }
-      ]
-    },
-    {
-      "type": "rail",
-      "title": "Series & docuseries",
-      "items": [
-        {
-          "category": "Football · Series",
-          "time": "Series",
-          "title": "Strikers",
-          "image": "/clients/client-d/sport-lamine-yamal.jpg"
-        },
-        {
-          "category": "Football · Series",
-          "time": "Series",
-          "title": "Road to the Final",
-          "image": "/clients/client-d/sport-kobe-bryant.jpg"
-        },
-        {
-          "category": "Motorsport · Series",
-          "time": "Series",
-          "title": "Full Throttle",
-          "image": "/clients/client-d/sport-csk-logo.jpg"
-        }
-      ]
-    },
-    {
-      "type": "rail",
-      "title": "Latest additions",
-      "items": [
-        {
-          "category": "Football",
-          "time": "New",
-          "title": "Pre-Season Preview Show",
-          "duration": "42m",
-          "image": "/clients/client-d/sport-cummins-australia.jpg",
-          "description": "New signings, new kits and new hopes: our experts preview the campaign ahead."
-        },
-        {
-          "category": "Football",
-          "time": "New",
-          "title": "Women's Cup Semi-Final",
-          "duration": "1h 55m",
-          "image": "/clients/client-d/sport-lamine-yamal.jpg",
-          "description": "A packed semi-final with a late equaliser and a shootout to decide who goes through."
-        },
-        {
-          "category": "Athletics",
-          "time": "New",
-          "title": "City Marathon Live Recap",
-          "duration": "1h 20m",
-          "image": "/clients/client-d/sport-csk-logo.jpg",
-          "description": "Forty-two kilometres through the streets, from the elite start to the last finisher across the line."
-        },
-        {
-          "category": "Cycling",
-          "time": "New",
-          "title": "Mountain Stage: Tour Highlights",
-          "duration": "1h 05m",
-          "image": "/clients/client-d/sport-cummins-australia.jpg",
-          "description": "The queen stage of the tour: five climbs, a breakaway and a descent that decided the race."
-        },
-        {
-          "category": "Golf",
-          "time": "New",
-          "title": "Open Championship Round Three",
-          "duration": "2h 00m",
-          "image": "/clients/client-d/sport-csk-logo.jpg",
-          "description": "Moving day on the links as the leaderboard reshuffles in wind and rain."
-        },
-        {
-          "category": "Swimming",
-          "time": "New",
-          "title": "Swim Meet Finals Night",
-          "duration": "1h 40m",
-          "image": "/clients/client-d/sport-kobe-bryant.jpg",
-          "description": "Records fall in the pool as the world's fastest swimmers go for gold."
-        },
-        {
-          "category": "Esports",
-          "time": "New",
-          "title": "Esports Arena Grand Final",
-          "duration": "2h 15m",
-          "image": "/clients/client-d/sport-nfl.jpg",
-          "description": "Five games, ten players and a stadium full of fans for the biggest esports final of the year."
-        },
-        {
-          "category": "Motorsport",
-          "time": "New",
-          "title": "Rally Raid Daily Digest",
-          "duration": "30m",
-          "image": "/clients/client-d/sport-mumbai-indians.jpg",
-          "description": "A half-hour recap of every stage, every crash and every comeback from the rally."
-        }
-      ]
-    },
-    {
-      "type": "podcast-square",
-      "title": "Podcasts",
-      "subtitle": "Listen to the stories behind the scoreboard",
-      "items": [
-        {
-          "locked": true,
-          "price": {
-            "amount": 1.99,
-            "currency": "USD"
-          },
-          "title": "The Full Time Show",
-          "show": "ArenaPlay Audio",
-          "category": "Football",
-          "episode": "Ep 212 · Today",
-          "duration": "42 min",
-          "description": "A weekly conversation about the weekend's matches, the managers under pressure and the transfer rumours.",
-          "image": "/clients/client-d/sport-cummins-australia.jpg"
-        },
-        {
-          "title": "Wicket Talk",
-          "show": "Cricket Club",
-          "category": "Cricket",
-          "episode": "Ep 64 · Yesterday",
-          "duration": "38 min",
-          "description": "Pitch reports, selection debates and the over that changed the match.",
-          "image": "/clients/client-d/sport-world-cup-2023.jpg"
-        },
-        {
-          "title": "Box to Box",
-          "show": "Tactics Weekly",
-          "category": "Football",
-          "episode": "Ep 91 · 2 days ago",
-          "duration": "47 min",
-          "description": "One match, broken down move by move: shape, pressing and why it worked.",
-          "image": "/clients/client-d/sport-lamine-yamal.jpg"
-        },
-        {
-          "title": "Pit Wall",
-          "show": "Motorsport Radio",
-          "category": "Motorsport",
-          "episode": "Ep 48 · 3 days ago",
-          "duration": "33 min",
-          "description": "Strategists and drivers on the calls that win and lose races.",
-          "image": "/clients/client-d/sport-csk-logo.jpg"
-        },
-        {
-          "title": "Ringside Radio",
-          "show": "Fight Night Audio",
-          "category": "Boxing",
-          "episode": "Ep 120 · 4 days ago",
-          "duration": "36 min",
-          "description": "Fight previews, camp news and the judges' scorecards.",
-          "image": "/clients/client-d/sport-nfl.jpg"
-        },
-        {
-          "title": "The Warm-Up",
-          "show": "Training Room",
-          "category": "Fitness",
-          "episode": "Ep 33 · 5 days ago",
-          "duration": "29 min",
-          "description": "Athletes on training, recovery and what it takes to stay at the top.",
-          "image": "/clients/client-d/sport-csk-logo.jpg"
-        }
-      ]
-    },
-    {
-      "type": "topics",
-      "title": "Sports",
-      "items": [
-        {
-          "name": "Football",
-          "sub": "Goals"
-        },
-        {
-          "name": "Cricket",
-          "sub": "Wickets"
-        },
-        {
-          "name": "Basketball",
-          "sub": "Hoops"
-        },
-        {
-          "name": "Motorsport",
-          "sub": "Speed"
-        },
-        {
-          "name": "Boxing",
-          "sub": "Rings"
-        },
-        {
-          "name": "Tennis",
-          "sub": "Courts"
-        },
-        {
-          "name": "Athletics",
-          "sub": "Track"
-        },
-        {
-          "name": "Rugby",
-          "sub": "Scrums"
-        }
-      ]
-    }
-  ],
-  "footer": {
-    "columns": [
-      {
-        "title": "Browse",
-        "links": ["Football", "Cricket", "Motorsport", "Live"]
-      },
-      {
-        "title": "Help",
-        "links": ["Help centre", "Supported devices", "Account"]
-      },
-      {
-        "title": "Legal",
-        "links": [
-          {
-            "label": "Terms of use",
-            "href": "/terms"
-          },
-          {
-            "label": "Privacy",
-            "href": "/privacy"
-          },
-          "Cookie settings"
-        ]
-      }
-    ]
-  },
-  "auth": {
-    "methods": ["password", "google"]
-  },
-  "legal": {
-    "privacy": {
-      "title": "Privacy policy",
-      "updated": "1 December 2026",
-      "intro": "This policy explains what ArenaPlay collects when you watch, listen or create an account, and the choices you have.",
-      "sections": [
-        {
-          "heading": "Information we collect",
-          "paragraphs": [
-            "Account details you give us, such as your name and email address when you sign up, or the basic profile your Google account shares if you choose to sign in with Google.",
-            "Information about how you use the service, such as the matches, live channels and podcasts you open, and technical details about your device and browser."
-          ]
-        },
-        {
-          "heading": "How we use it",
-          "paragraphs": [
-            "To run the service: sign you in, keep you signed in, play the content you choose and remember your preferences.",
-            "To keep the service secure, fix problems and understand which content is useful so we can improve it."
-          ]
-        },
-        {
-          "heading": "Who we share it with",
-          "paragraphs": [
-            "We use trusted providers to sign you in and deliver video and audio. They process your information on our behalf and only as needed to provide those services. We do not sell your personal information."
-          ]
-        },
-        {
-          "heading": "Settings stored on your device",
-          "paragraphs": [
-            "Your viewing settings, such as captions and video quality, are saved in your browser on this device. They are not sent to us. You can clear them at any time from the Settings page or by clearing your browser data."
-          ]
-        },
-        {
-          "heading": "Your choices",
-          "paragraphs": [
-            "You can ask to see, correct or delete the personal information we hold about you. Signing out stops the service from recognising you on that device."
-          ]
-        },
-        {
-          "heading": "Changes to this policy",
-          "paragraphs": [
-            "If we make material changes we will update the date above and, where appropriate, let you know in the service."
-          ]
-        }
-      ]
-    },
-    "terms": {
-      "title": "Terms of use",
-      "updated": "1 December 2026",
-      "intro": "These terms apply to your use of ArenaPlay. By using the service you agree to them.",
-      "sections": [
-        {
-          "heading": "Using the service",
-          "paragraphs": [
-            "You may use the service for your personal, non-commercial use. You are responsible for the device and connection you use to access it."
-          ]
-        },
-        {
-          "heading": "Your account",
-          "paragraphs": [
-            "Keep your sign-in details secure. You are responsible for activity on your account, and you should tell us promptly if you think it has been used without your permission."
-          ]
-        },
-        {
-          "heading": "Content",
-          "paragraphs": [
-            "Films, video, audio and other content on ArenaPlay belongs to us or our content partners and is protected by copyright. You may watch and listen through the service, but you may not copy, download, redistribute or sell it unless we say so in writing."
-          ]
-        },
-        {
-          "heading": "Acceptable use",
-          "paragraphs": [
-            "Do not misuse the service: no attempts to break or bypass security or access controls, no automated scraping, and no interference with other people's use of the service."
-          ]
-        },
-        {
-          "heading": "Availability",
-          "paragraphs": [
-            "We aim to keep the service running, but we do not promise it will always be available or error free. Live schedules and content may change without notice."
-          ]
-        },
-        {
-          "heading": "Changes and ending access",
-          "paragraphs": [
-            "We may update these terms and will change the date above when we do. We may suspend or end access if these terms are broken."
-          ]
-        }
-      ]
-    }
-  },
-  "settings": {
-    "sections": ["playback", "display", "account"]
   },
   "epg": {
     "title": "TV Guide",
@@ -1436,14 +1239,120 @@
       }
     ]
   },
-  "ui": {
-    "header": "bold",
-    "card": "panel",
-    "rail": "edge",
-    "heading": "classic",
-    "top10": "overlay",
-    "footer": "filled",
-    "hero": "classic",
-    "background": "classic"
+  "footer": {
+    "columns": [
+      {
+        "title": "Browse",
+        "links": ["Football", "Cricket", "Motorsport", "Live"]
+      },
+      {
+        "title": "Help",
+        "links": ["Help centre", "Supported devices", "Account"]
+      },
+      {
+        "title": "Legal",
+        "links": [
+          {
+            "label": "Terms of use",
+            "href": "/terms"
+          },
+          {
+            "label": "Privacy",
+            "href": "/privacy"
+          },
+          "Cookie settings"
+        ]
+      }
+    ]
+  },
+  "legal": {
+    "privacy": {
+      "title": "Privacy policy",
+      "updated": "1 December 2026",
+      "intro": "This policy explains what ArenaPlay collects when you watch, listen or create an account, and the choices you have.",
+      "sections": [
+        {
+          "heading": "Information we collect",
+          "paragraphs": [
+            "Account details you give us, such as your name and email address when you sign up, or the basic profile your Google account shares if you choose to sign in with Google.",
+            "Information about how you use the service, such as the matches, live channels and podcasts you open, and technical details about your device and browser."
+          ]
+        },
+        {
+          "heading": "How we use it",
+          "paragraphs": [
+            "To run the service: sign you in, keep you signed in, play the content you choose and remember your preferences.",
+            "To keep the service secure, fix problems and understand which content is useful so we can improve it."
+          ]
+        },
+        {
+          "heading": "Who we share it with",
+          "paragraphs": [
+            "We use trusted providers to sign you in and deliver video and audio. They process your information on our behalf and only as needed to provide those services. We do not sell your personal information."
+          ]
+        },
+        {
+          "heading": "Settings stored on your device",
+          "paragraphs": [
+            "Your viewing settings, such as captions and video quality, are saved in your browser on this device. They are not sent to us. You can clear them at any time from the Settings page or by clearing your browser data."
+          ]
+        },
+        {
+          "heading": "Your choices",
+          "paragraphs": [
+            "You can ask to see, correct or delete the personal information we hold about you. Signing out stops the service from recognising you on that device."
+          ]
+        },
+        {
+          "heading": "Changes to this policy",
+          "paragraphs": [
+            "If we make material changes we will update the date above and, where appropriate, let you know in the service."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "updated": "1 December 2026",
+      "intro": "These terms apply to your use of ArenaPlay. By using the service you agree to them.",
+      "sections": [
+        {
+          "heading": "Using the service",
+          "paragraphs": [
+            "You may use the service for your personal, non-commercial use. You are responsible for the device and connection you use to access it."
+          ]
+        },
+        {
+          "heading": "Your account",
+          "paragraphs": [
+            "Keep your sign-in details secure. You are responsible for activity on your account, and you should tell us promptly if you think it has been used without your permission."
+          ]
+        },
+        {
+          "heading": "Content",
+          "paragraphs": [
+            "Films, video, audio and other content on ArenaPlay belongs to us or our content partners and is protected by copyright. You may watch and listen through the service, but you may not copy, download, redistribute or sell it unless we say so in writing."
+          ]
+        },
+        {
+          "heading": "Acceptable use",
+          "paragraphs": [
+            "Do not misuse the service: no attempts to break or bypass security or access controls, no automated scraping, and no interference with other people's use of the service."
+          ]
+        },
+        {
+          "heading": "Availability",
+          "paragraphs": [
+            "We aim to keep the service running, but we do not promise it will always be available or error free. Live schedules and content may change without notice."
+          ]
+        },
+        {
+          "heading": "Changes and ending access",
+          "paragraphs": [
+            "We may update these terms and will change the date above when we do. We may suspend or end access if these terms are broken."
+          ]
+        }
+      ]
+    }
   }
 }

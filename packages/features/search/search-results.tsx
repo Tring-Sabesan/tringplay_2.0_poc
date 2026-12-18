@@ -75,7 +75,7 @@ function Results({ items }: Readonly<{ items: ContentSummary[] }>) {
             aria-pressed={kind === f.value}
             onClick={() => setKind(f.value)}
             className={cn(
-              "cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors",
+              "tp-btn cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors",
               kind === f.value
                 ? "bg-foreground text-background"
                 : "bg-foreground/10 hover:bg-foreground/20",

@@ -8,9 +8,13 @@ import {
   DETAIL_LAYOUTS,
   FEATURE_KEYS,
   PLAYER_BLOCKS,
+  PLAYLIST_COMPONENTS,
+  SECTION_COMPONENTS,
+  SECTION_TYPES,
   PROVIDER_TYPES,
   SETTINGS_SECTIONS,
   THEME_FONTS,
+  BUTTON_RADII,
   UI_STYLES,
 } from "@tringplay/constants";
 import { z } from "zod";
@@ -45,7 +49,11 @@ const heroSlideSchema = z.object({
   secondary: z.string(),
 });
 
-export const heroSchema = z.object({
+/** One part of the hero text that can be hidden (template `hero_section.elements`). Shown by default. */
+const heroElementSchema = z.object({ visible: z.boolean().default(true) });
+
+/** How the hero looks and behaves: everything except the slides themselves. */
+export const heroOptionsSchema = z.object({
   /** cinematic: full-bleed image, text over a gradient. fade-left: image fades in from the right, text bottom-left, tall edge arrows, dot indicators. thumbnails: full-bleed image, text bottom-left, poster thumbnails of the slides bottom-right. peek: the current artwork shown whole in a rounded card with no overlay, neighbours peeking at the sides, text centred below; height follows the content. */
   layout: z.enum(HERO_LAYOUTS).default("cinematic"),
   /** fade: cross-fade with a slow zoom. slide: slides move in horizontally. */
@@ -66,10 +74,29 @@ export const heroSchema = z.object({
   arrows: z.boolean().default(true),
   /** bars: progress bars that fill. dots: small dots. none: no indicator. */
   indicators: z.enum(HERO_INDICATORS).default("bars"),
+  /** Which parts of the slide text show. All visible by default. */
+  elements: z
+    .object({
+      /** The channel line above the title (with the live badge). */
+      eyebrow: heroElementSchema.prefault({}),
+      title: heroElementSchema.prefault({}),
+      /** The "category · time" line. */
+      category: heroElementSchema.prefault({}),
+      description: heroElementSchema.prefault({}),
+      primaryButton: heroElementSchema.prefault({}),
+      secondaryButton: heroElementSchema.prefault({}),
+    })
+    .prefault({}),
+});
+
+/** What the hero shows: the optional background image and the slides. */
+export const heroContentSchema = z.object({
   /** Optional background image: a path under apps/web/public (e.g. /clients/<id>/hero.jpg) or an https URL whose host is allowed in next.config.ts. */
   image: z.union([z.string().regex(/^\/(?!\/)/), z.url({ protocol: /^https$/ })]).optional(),
   slides: z.array(heroSlideSchema).min(1),
 });
+
+export const heroSchema = heroOptionsSchema.extend(heroContentSchema.shape);
 
 /** Marks a title as locked (paywall) and, optionally, what it costs to buy on its own. UX only: the provider decides who may play. */
 const lockFields = {
@@ -88,7 +115,7 @@ const storySchema = z.object({
   duration: z.string().optional(),
 });
 
-const legalDocSchema = z.object({
+export const legalDocSchema = z.object({
   title: z.string(),
   /** Shown as "Last updated <value>". */
   updated: z.string(),
@@ -98,18 +125,49 @@ const legalDocSchema = z.object({
     .min(1),
 });
 
+/** What a section says: its identity and text. How it is shown lives in the template (`sections`). */
 const baseSection = {
+  /** Links this content to its entry in template.json `sections`. Unique per client. */
+  id: z.string().min(1),
   title: z.string(),
   subtitle: z.string().optional(),
+  /** Chooses how the section is rendered: a name in template.json `variants`. Unknown or missing = the template's `default_variant` (playlists) or the section's own type. */
+  custom: z.object({ variant: z.string().optional() }).optional(),
+};
+
+/** How a section is shown, for every type. */
+const sectionPresentation = {
   /** Defaults to true. A disabled section is not rendered. */
   enabled: z.boolean().default(true),
-  /** Ascending sort order. Sections without one keep their file order, after ordered ones. */
+  /** Ascending sort order. Sections without one keep their template order, after ordered ones. */
   order: z.number().optional(),
   /** Only rendered when this feature is enabled in features.json. */
   feature: z.enum(FEATURE_KEYS).optional(),
 };
 
-export const sectionSchema = z.discriminatedUnion("type", [
+const adPresentation = {
+  layout: z.enum(AD_LAYOUTS).default("banner"),
+  /** Height preset. */
+  size: z.enum(AD_SIZES).default("md"),
+  /** Optional fixed shape from the `sm` breakpoint up, e.g. "21/9". Overrides the size's height there. */
+  aspectRatio: z
+    .string()
+    .regex(/^\d{1,2}(\.\d+)?\/\d{1,2}(\.\d+)?$/)
+    .optional(),
+  /** Which side the image sits on in the `card` layout (from the `sm` breakpoint up). */
+  imageSide: z.enum(["left", "right"]).default("left"),
+};
+
+/** The slider as a home section: slides here, its options come from the template variant. */
+const heroSectionContent = z.object({
+  ...baseSection,
+  type: z.literal("hero"),
+  ...heroContentSchema.shape,
+});
+
+/** A section a renderer can draw: one per component. */
+export const sectionBodySchema = z.discriminatedUnion("type", [
+  heroSectionContent,
   z.object({
     ...baseSection,
     type: z.literal("channels"),
@@ -186,21 +244,11 @@ export const sectionSchema = z.discriminatedUnion("type", [
     // `title` is the promo's internal name and its accessible label. It is not shown on the page.
     ...baseSection,
     type: z.literal("ad"),
-    layout: z.enum(AD_LAYOUTS).default("banner"),
-    /** Height preset. */
-    size: z.enum(AD_SIZES).default("md"),
-    /** Optional fixed shape from the `sm` breakpoint up, e.g. "21/9". Overrides the size's height there. */
-    aspectRatio: z
-      .string()
-      .regex(/^\d{1,2}(\.\d+)?\/\d{1,2}(\.\d+)?$/)
-      .optional(),
     image: imageSchema.optional(),
     imagePosition: z
       .string()
       .regex(/^\d{1,3}% \d{1,3}%$/)
       .optional(),
-    /** Which side the image sits on in the `card` layout (from the `sm` breakpoint up). */
-    imageSide: z.enum(["left", "right"]).default("left"),
     /** Small disclosure tag on the promo. Defaults to "Ad". */
     sponsor: z.string().optional(),
     heading: z.string().optional(),
@@ -217,6 +265,80 @@ export const sectionSchema = z.discriminatedUnion("type", [
   }),
 ]);
 
+/**
+ * A section as an API (or content.json) lists it: a title, a `contentId` naming the playlist that
+ * holds its items, and `custom.variant` naming the template variant that decides what draws it.
+ * The renderer never needs to know the section's name, count or order.
+ */
+export const playlistSectionSchema = z.object({
+  ...baseSection,
+  type: z.literal("playlist"),
+  contentId: z.string().min(1),
+});
+
+export const sectionContentSchema = z.discriminatedUnion("type", [
+  ...sectionBodySchema.options,
+  playlistSectionSchema,
+]);
+
+/** The composed section: a concrete component's content merged with its template options (see `composeClient`). */
+export const sectionSchema = z.intersection(
+  sectionBodySchema,
+  z.object({
+    ...sectionPresentation,
+    ...adPresentation,
+    /** Slider options when the section is a hero (from the template variant). */
+    heroOptions: heroOptionsSchema.optional(),
+  }),
+);
+
+/** A section's entry in template.json: which content it shows (`id`) and how. Ad-only options apply to `type: "ad"`. */
+export const sectionTemplateSchema = z.object({
+  id: z.string().min(1),
+  type: z.enum(SECTION_TYPES),
+  ...sectionPresentation,
+  layout: adPresentation.layout.optional(),
+  size: adPresentation.size.optional(),
+  aspectRatio: adPresentation.aspectRatio,
+  imageSide: adPresentation.imageSide.optional(),
+});
+
+const variantBase = {
+  /** Hide every section that uses this variant. */
+  enabled: z.boolean().optional(),
+  /** Only render sections of this variant when this feature is on. */
+  feature: z.enum(FEATURE_KEYS).optional(),
+};
+
+/**
+ * A named way to draw a section (template.json `variants`). `component` picks the code that draws
+ * it; the other fields are that component's options. Sections choose one by `custom.variant`, so a
+ * new variant is JSON only.
+ */
+export const variantSchema = z.discriminatedUnion("component", [
+  heroOptionsSchema.extend({ ...variantBase, component: z.literal("hero") }),
+  z.object({
+    ...variantBase,
+    component: z.literal("ad"),
+    layout: adPresentation.layout.optional(),
+    size: adPresentation.size.optional(),
+    aspectRatio: adPresentation.aspectRatio,
+    imageSide: adPresentation.imageSide.optional(),
+  }),
+  z.object({
+    ...variantBase,
+    component: z.enum(
+      SECTION_COMPONENTS.filter((c) => c !== "hero" && c !== "ad") as [
+        Exclude<(typeof SECTION_COMPONENTS)[number], "hero" | "ad">,
+        ...Exclude<(typeof SECTION_COMPONENTS)[number], "hero" | "ad">[],
+      ],
+    ),
+  }),
+]);
+
+export type VariantConfig = z.infer<typeof variantSchema>;
+export const PLAYLIST_COMPONENT_SET: ReadonlySet<string> = new Set(PLAYLIST_COMPONENTS);
+
 const blockFields = {
   /** Defaults to true. A disabled block is not rendered. */
   enabled: z.boolean().default(true),
@@ -230,7 +352,7 @@ const detailBlockSchema = z.object({ type: z.enum(DETAIL_BLOCKS), ...blockFields
 const playerBlockSchema = z.object({ type: z.enum(PLAYER_BLOCKS), ...blockFields });
 
 /** Watch page (/watch/<kind>/<slug>): a full-screen player; blocks (none by default) can be added under it. */
-const playerSchema = z.object({
+export const playerSchema = z.object({
   /** Start playing when the page opens. Browsers may still block sound until the viewer interacts. */
   autoplay: z.boolean().default(false),
   backLabel: z.string().default("Back to details"),
@@ -262,7 +384,7 @@ const detailsKindSchema = z.object({
 const DEFAULT_DETAILS_KIND = { layout: "sidebar" as const, blocks: DEFAULT_DETAIL_BLOCKS };
 
 /** Details pages (/details/<kind>/<slug>): layout and blocks per content kind. Everything has a default. */
-const detailsSchema = z.object({
+export const detailsSchema = z.object({
   back: z
     .object({ label: z.string(), href: z.string().startsWith("/") })
     .default({ label: "Back to home", href: "/home" }),
@@ -298,7 +420,7 @@ const seriesItemSchema = z.object({
 });
 
 /** Series catalog: /series lists these, /series/<slug> is the hub for one (seasons + episodes). Empty = no series pages. */
-const seriesSchema = z.object({
+export const seriesSchema = z.object({
   title: z.string().default("Series"),
   subtitle: z.string().optional(),
   items: z.array(seriesItemSchema).default([]),
@@ -322,7 +444,7 @@ const epgProgramSchema = z
   .refine((p) => epgMinutes(p.end) > epgMinutes(p.start), { message: "end must be after start" });
 
 /** TV guide (/epg): one row per channel, programs placed on a 24h timeline in the viewer's local time. Empty = no guide page. */
-const epgSchema = z.object({
+export const epgSchema = z.object({
   title: z.string().default("TV Guide"),
   subtitle: z.string().optional(),
   channels: z
@@ -336,49 +458,78 @@ const epgSchema = z.object({
     .default([]),
 });
 
+export const brandSchema = z.object({
+  name: z.string(),
+  tagline: z.string(),
+  /** Header logo under apps/web/public (e.g. /clients/<id>/logo.svg). Without one, the header shows the default mark + name. */
+  logo: z.string().startsWith("/").optional(),
+});
+
+export const userSchema = z.object({ initials: z.string() });
+
+export const footerSchema = z.object({
+  columns: z.array(
+    z.object({
+      title: z.string(),
+      links: z.array(
+        z.union([z.string(), z.object({ label: z.string(), href: z.string().startsWith("/") })]),
+      ),
+    }),
+  ),
+});
+
+export const legalSchema = z
+  .object({ privacy: legalDocSchema.optional(), terms: legalDocSchema.optional() })
+  .default({});
+
+/** Look of each shared component, picked by keyword (see UI_STYLES). Omit for the classic look. */
+export const uiSchema = z
+  .object({
+    header: z.enum(UI_STYLES.header).default("classic"),
+    card: z.enum(UI_STYLES.card).default("classic"),
+    rail: z.enum(UI_STYLES.rail).default("classic"),
+    heading: z.enum(UI_STYLES.heading).default("classic"),
+    top10: z.enum(UI_STYLES.top10).default("overlay"),
+    footer: z.enum(UI_STYLES.footer).default("classic"),
+    hero: z.enum(UI_STYLES.hero).default("classic"),
+    background: z.enum(UI_STYLES.background).default("classic"),
+    /** One corner radius for every button, set in template.json `components.buttons.radius`. */
+    buttonRadius: z.enum(BUTTON_RADII).default("soft"),
+  })
+  .prefault({});
+
+/** Only used when the `authentication` feature is enabled. Defaults to email + password. */
+export const authSchema = z
+  .object({ methods: z.array(z.enum(AUTH_METHODS)).min(1) })
+  .default({ methods: ["password"] });
+
+/** Which sections the settings page shows, in order. Defaults to all of them. */
+export const settingsSchema = z
+  .object({ sections: z.array(z.enum(SETTINGS_SECTIONS)).min(1) })
+  .default({ sections: [...SETTINGS_SECTIONS] });
+
+/** Page parts the template can switch off as a whole. */
+export const visibilitySchema = z
+  .object({
+    header: z.boolean().default(true),
+    hero: z.boolean().default(true),
+    footer: z.boolean().default(true),
+  })
+  .prefault({});
+
+/**
+ * The composed client: content.json merged with template.json by `composeClient`. Everything the
+ * app reads at runtime (`config.client`) has this shape; it is not a file on disk.
+ */
 export const clientSchema = z.object({
   id: z.string(),
-  brand: z.object({
-    name: z.string(),
-    tagline: z.string(),
-    /** Header logo under apps/web/public (e.g. /clients/<id>/logo.svg). Without one, the header shows the default mark + name. */
-    logo: z.string().startsWith("/").optional(),
-  }),
-  user: z.object({ initials: z.string() }),
-  /** Look of each shared component, picked by keyword (see UI_STYLES). Omit for the classic look. */
-  ui: z
-    .object({
-      header: z.enum(UI_STYLES.header).default("classic"),
-      card: z.enum(UI_STYLES.card).default("classic"),
-      rail: z.enum(UI_STYLES.rail).default("classic"),
-      heading: z.enum(UI_STYLES.heading).default("classic"),
-      top10: z.enum(UI_STYLES.top10).default("overlay"),
-      footer: z.enum(UI_STYLES.footer).default("classic"),
-      hero: z.enum(UI_STYLES.hero).default("classic"),
-      background: z.enum(UI_STYLES.background).default("classic"),
-    })
-    .default({
-      header: "classic",
-      card: "classic",
-      rail: "classic",
-      heading: "classic",
-      top10: "overlay",
-      footer: "classic",
-      hero: "classic",
-      background: "classic",
-    }),
-  /** Only used when the `authentication` feature is enabled. Defaults to email + password. */
-  auth: z
-    .object({ methods: z.array(z.enum(AUTH_METHODS)).min(1) })
-    .default({ methods: ["password"] }),
-  /** Legal pages. A document missing here means its page does not exist for this client. */
-  legal: z
-    .object({ privacy: legalDocSchema.optional(), terms: legalDocSchema.optional() })
-    .default({}),
-  /** Which sections the settings page shows, in order. Defaults to all of them. */
-  settings: z
-    .object({ sections: z.array(z.enum(SETTINGS_SECTIONS)).min(1) })
-    .default({ sections: [...SETTINGS_SECTIONS] }),
+  brand: brandSchema,
+  user: userSchema,
+  ui: uiSchema,
+  visibility: visibilitySchema,
+  auth: authSchema,
+  legal: legalSchema,
+  settings: settingsSchema,
   /** Details page layout and blocks per content kind. Omit to use the defaults. */
   details: detailsSchema.default({
     back: { label: "Back to home", href: "/home" },
@@ -392,7 +543,6 @@ export const clientSchema = z.object({
     backLabel: "Back to details",
     blocks: [],
   }),
-  /** TV guide page. Omit for a client without one. */
   /**
    * Short looping clips (under apps/web/public, .mp4 or .webm) that play muted on a video card
    * while the pointer is over it. Each video gets one of them, always the same one. Empty = still
@@ -404,16 +554,7 @@ export const clientSchema = z.object({
   series: seriesSchema.default({ title: "Series", items: [] }),
   hero: heroSchema,
   sections: z.array(sectionSchema),
-  footer: z.object({
-    columns: z.array(
-      z.object({
-        title: z.string(),
-        links: z.array(
-          z.union([z.string(), z.object({ label: z.string(), href: z.string().startsWith("/") })]),
-        ),
-      }),
-    ),
-  }),
+  footer: footerSchema,
 });
 
 export const navItemSchema = z.object({
@@ -482,14 +623,6 @@ export const themeSchema = z.object({
   radius: z.string().regex(/^\d+(\.\d+)?(px|rem)$/),
 });
 
-export const clientConfigSchema = z.object({
-  client: clientSchema,
-  features: featuresSchema,
-  providers: providersSchema,
-  theme: themeSchema,
-  navigation: navigationSchema,
-});
-
 export type LegalDoc = z.infer<typeof legalDocSchema>;
 export type PlayerConfig = z.infer<typeof playerSchema>;
 export type PlaybackSourceConfig = z.infer<typeof playbackSourceSchema>;
@@ -503,5 +636,4 @@ export type SectionConfig = z.infer<typeof sectionSchema>;
 export type ProvidersConfig = z.infer<typeof providersSchema>;
 export type ThemeConfig = z.infer<typeof themeSchema>;
 export type NavItem = z.infer<typeof navItemSchema>;
-export type ClientConfig = z.infer<typeof clientConfigSchema>;
 export type SectionOf<T extends SectionConfig["type"]> = Extract<SectionConfig, { type: T }>;

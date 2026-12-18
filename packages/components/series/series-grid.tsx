@@ -68,7 +68,7 @@ export function SeriesGrid({
                       <Link
                         href={watchHref("video", first(s) as string)}
                         transitionTypes={["nav-forward"]}
-                        className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-foreground py-2.5 text-[13px] font-bold text-background transition-opacity hover:opacity-85"
+                        className="tp-btn inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-foreground py-2.5 text-[13px] font-bold text-background transition-opacity hover:opacity-85"
                       >
                         <Play className="size-4 fill-current" />
                         Watch Now
@@ -78,7 +78,7 @@ export function SeriesGrid({
                       href={seriesHref(s.title)}
                       transitionTypes={["nav-forward"]}
                       aria-label={`Open ${s.title}`}
-                      className="grid size-10 shrink-0 place-items-center rounded-full bg-foreground/15 transition-colors hover:bg-foreground/25"
+                      className="tp-btn grid size-10 shrink-0 place-items-center rounded-full bg-foreground/15 transition-colors hover:bg-foreground/25"
                     >
                       <ChevronRight className="size-5" />
                     </Link>

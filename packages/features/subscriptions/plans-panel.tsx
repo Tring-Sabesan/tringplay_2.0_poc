@@ -91,7 +91,7 @@ function Panel() {
                 disabled={change.isPending}
                 onClick={() => change.mutate(isCurrent ? null : plan.id)}
                 className={cn(
-                  "mt-4 inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-md text-[13px] font-semibold disabled:opacity-50",
+                  "tp-btn mt-4 inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-md text-[13px] font-semibold disabled:opacity-50",
                   isCurrent
                     ? "border border-foreground/15 hover:bg-foreground/10"
                     : "bg-primary text-primary-foreground hover:opacity-90",

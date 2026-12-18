@@ -36,7 +36,7 @@ function Button({
         type="button"
         disabled={buy.isPending}
         onClick={() => buy.mutate()}
-        className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-foreground/15 bg-foreground/5 text-[13px] font-semibold hover:bg-foreground/10 disabled:opacity-50"
+        className="tp-btn inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-foreground/15 bg-foreground/5 text-[13px] font-semibold hover:bg-foreground/10 disabled:opacity-50"
       >
         <ShoppingBag className="size-4" />
         Buy this title · {money(price)}

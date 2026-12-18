@@ -249,3 +249,21 @@
     animation-delay: 0s !important;
   }
 }
+
+/*
+ * Shared button radius (template.json `components.buttons.radius`). Buttons carry `.tp-btn`; when a
+ * client sets a radius the root gets `data-ui-button-radius` and every `.tp-btn` follows it.
+ * Without it each button keeps its own `rounded-*`. Unlayered, so it beats the utility classes.
+ */
+[data-ui-button-radius="square"] .tp-btn {
+  border-radius: 0;
+}
+[data-ui-button-radius="soft"] .tp-btn {
+  border-radius: 0.375rem;
+}
+[data-ui-button-radius="rounded"] .tp-btn {
+  border-radius: 0.75rem;
+}
+[data-ui-button-radius="pill"] .tp-btn {
+  border-radius: 9999px;
+}

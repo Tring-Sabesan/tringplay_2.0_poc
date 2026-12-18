@@ -59,6 +59,13 @@ export const UI_STYLES = {
 } as const;
 export type UiComponent = keyof typeof UI_STYLES;
 
+/**
+ * Corner radius shared by every button (template.json `components.buttons.radius`, default `soft`).
+ * `globals.css` maps each keyword to a value for `.tp-btn` elements.
+ */
+export const BUTTON_RADII = ["square", "soft", "rounded", "pill"] as const;
+export type ButtonRadius = (typeof BUTTON_RADII)[number];
+
 /** Font families a theme can pick (client theme.json `fonts`). Loaded in the root layout. */
 export const THEME_FONTS = ["jakarta", "nunito", "fredoka"] as const;
 export type ThemeFont = (typeof THEME_FONTS)[number];
@@ -74,6 +81,34 @@ export type ThemeFont = (typeof THEME_FONTS)[number];
  */
 export const DETAIL_LAYOUTS = ["sidebar", "stacked", "backdrop", "cinematic", "split"] as const;
 export type DetailLayout = (typeof DETAIL_LAYOUTS)[number];
+
+/** Components a home section can render (`hero` is the slider; the rest are rails and blocks). */
+export const SECTION_COMPONENTS = [
+  "hero",
+  "channels",
+  "rail",
+  "top10",
+  "collection",
+  "schedule",
+  "podcast-square",
+  "ad",
+  "topics",
+] as const;
+
+/** Components whose items can come from a playlist (an `items`/`slides` list), so a `playlist` section may pick them by variant. */
+export const PLAYLIST_COMPONENTS = [
+  "hero",
+  "channels",
+  "rail",
+  "top10",
+  "collection",
+  "schedule",
+  "podcast-square",
+  "topics",
+] as const;
+
+/** Section kinds in content.json: every component, plus `playlist` (a section whose component is chosen by its `custom.variant`). */
+export const SECTION_TYPES = [...SECTION_COMPONENTS, "playlist"] as const;
 
 /** Blocks shown under the player on the watch page (client.json `player.blocks`). */
 export const PLAYER_BLOCKS = ["info", "description", "related"] as const;

@@ -26,7 +26,7 @@ export function SeasonEpisodes({ seasons }: Readonly<{ seasons: SeriesSeason[] }
               aria-selected={i === index}
               onClick={() => setIndex(i)}
               className={cn(
-                "cursor-pointer rounded-full border px-4 py-1.5 text-[13px] font-semibold transition-colors",
+                "tp-btn cursor-pointer rounded-full border px-4 py-1.5 text-[13px] font-semibold transition-colors",
                 i === index
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border bg-card text-muted-foreground hover:text-foreground",

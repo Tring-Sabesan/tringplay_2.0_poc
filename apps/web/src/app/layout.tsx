@@ -34,6 +34,7 @@ export default function RootLayout({ children }: Readonly<LayoutProps<"/">>) {
       data-ui-footer={ui.footer}
       data-ui-hero={ui.hero}
       data-ui-background={ui.background}
+      data-ui-button-radius={ui.buttonRadius}
     >
       <head>
         <style

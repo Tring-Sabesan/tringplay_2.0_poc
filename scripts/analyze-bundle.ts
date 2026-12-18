@@ -69,7 +69,7 @@ export function analyzeBundle(clientId: string) {
   for (const other of listClientIds()) {
     const raw = readRawClient(other);
     if (isPlaceholder(raw)) continue;
-    const brand = (raw.client as { brand: { name: string } }).brand.name;
+    const brand = (raw.content as { brand: { name: string } }).brand.name;
     const expected = other === clientId ? "present" : "absent";
     const actual = has(brand) ? "present" : "absent";
     checks.push({ name: `brand:${other} (${brand})`, expected, actual, ok: expected === actual });

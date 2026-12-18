@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { clientConfigSchema, type ClientConfig } from "@tringplay/schemas";
 
-const FILES = ["client", "features", "providers", "theme", "navigation"] as const;
+const FILES = ["content", "template", "features", "providers", "theme", "navigation"] as const;
 
 /** Walks up from the working directory to the repo root (the folder with `clients/`). */
 function repoRoot(): string {

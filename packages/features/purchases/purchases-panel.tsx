@@ -70,7 +70,7 @@ function Panel() {
                   type="button"
                   disabled={buy.isPending}
                   onClick={() => buy.mutate(p.id)}
-                  className="h-9 shrink-0 cursor-pointer rounded-md bg-primary px-4 text-[13px] font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50"
+                  className="tp-btn h-9 shrink-0 cursor-pointer rounded-md bg-primary px-4 text-[13px] font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50"
                 >
                   Buy {money(p.price)}
                 </button>

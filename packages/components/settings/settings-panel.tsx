@@ -96,7 +96,7 @@ function AccountSection() {
         {() => (
           <Link
             href="/profile"
-            className="shrink-0 rounded-lg border border-border px-3.5 py-2 text-xs font-semibold hover:bg-secondary"
+            className="tp-btn shrink-0 rounded-lg border border-border px-3.5 py-2 text-xs font-semibold hover:bg-secondary"
           >
             View profile
           </Link>
@@ -130,7 +130,7 @@ export function SettingsPanel({ sections }: Readonly<{ sections: readonly Settin
         <button
           type="button"
           onClick={reset}
-          className="cursor-pointer rounded-lg border border-border px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-secondary"
+          className="tp-btn cursor-pointer rounded-lg border border-border px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-secondary"
         >
           Reset to defaults
         </button>

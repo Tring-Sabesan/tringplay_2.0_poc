@@ -24,22 +24,29 @@ export default async function MainLayout({ children }: Readonly<LayoutProps<"/">
   const onAir = notifications
     ? toContentSummaries(getContentCatalog(config)).filter((c) => c.live)
     : [];
+  // Titles the header heart can list; it shows only the ones this viewer saved.
+  const favourites = toContentSummaries(getContentCatalog(config)).map(
+    ({ kind, slug, title, subtitle }) => ({ kind, slug, title, subtitle }),
+  );
   return (
     <>
-      <Header
-        brandName={client.brand.name}
-        logo={client.brand.logo}
-        nav={getNavItems(config)}
-        userInitials={client.user.initials}
-        accountSlot={auth ? <auth.HeaderAccount /> : undefined}
-        searchSlot={search ? <search.SearchBox /> : undefined}
-        notificationsSlot={
-          notifications ? <notifications.NotificationBell items={onAir} /> : undefined
-        }
-        purchasesSlot={purchases ? <purchases.PurchasesLink /> : undefined}
-      />
+      {client.visibility.header && (
+        <Header
+          favourites={favourites}
+          brandName={client.brand.name}
+          logo={client.brand.logo}
+          nav={getNavItems(config)}
+          userInitials={client.user.initials}
+          accountSlot={auth ? <auth.HeaderAccount /> : undefined}
+          searchSlot={search ? <search.SearchBox /> : undefined}
+          notificationsSlot={
+            notifications ? <notifications.NotificationBell items={onAir} /> : undefined
+          }
+          purchasesSlot={purchases ? <purchases.PurchasesLink /> : undefined}
+        />
+      )}
       <main data-modules={modules.join(",")}>{children}</main>
-      <Footer client={client} />
+      {client.visibility.footer && <Footer client={client} />}
     </>
   );
 }

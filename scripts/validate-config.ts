@@ -12,7 +12,7 @@ for (const id of ids) {
     // reported by validateClient below
   }
   if (placeholder) {
-    console.warn(`- ${id}: placeholder (empty client.json), skipped`);
+    console.warn(`- ${id}: placeholder (empty content.json), skipped`);
     continue;
   }
   const { errors } = validateClient(id);

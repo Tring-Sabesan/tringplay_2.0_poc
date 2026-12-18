@@ -116,7 +116,7 @@ function Gate({ kind, slug, title, buySlot }: Readonly<GateProps>) {
                       type="button"
                       disabled={subscribe.isPending}
                       onClick={() => subscribe.mutate(plan.id)}
-                      className="h-9 cursor-pointer rounded-md bg-primary px-4 text-[13px] font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50"
+                      className="tp-btn h-9 cursor-pointer rounded-md bg-primary px-4 text-[13px] font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50"
                     >
                       Subscribe
                     </button>

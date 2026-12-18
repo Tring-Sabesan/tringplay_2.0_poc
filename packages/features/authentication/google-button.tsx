@@ -51,7 +51,7 @@ export function GoogleButton({ label }: Readonly<{ label: string }>) {
         type="button"
         onClick={onClick}
         disabled={pending}
-        className="flex h-11 w-full cursor-pointer items-center justify-center gap-2.5 rounded-lg border border-border bg-secondary text-sm font-semibold text-secondary-foreground transition-colors hover:bg-secondary/70 disabled:cursor-not-allowed disabled:opacity-60"
+        className="tp-btn flex h-11 w-full cursor-pointer items-center justify-center gap-2.5 rounded-lg border border-border bg-secondary text-sm font-semibold text-secondary-foreground transition-colors hover:bg-secondary/70 disabled:cursor-not-allowed disabled:opacity-60"
       >
         <GoogleMark />
         {pending ? "Connecting…" : label}

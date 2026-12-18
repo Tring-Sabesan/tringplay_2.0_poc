@@ -50,7 +50,7 @@ export function EventCard({ href, image, month, day, title, when }: Readonly<Eve
           aria-pressed={reminded}
           onClick={() => toggleReminder(key)}
           className={cn(
-            "mt-2 inline-flex cursor-pointer items-center gap-[5px] rounded-md border border-border px-[9px] py-1.5 text-[11px] font-semibold hover:bg-foreground/5",
+            "tp-btn mt-2 inline-flex cursor-pointer items-center gap-[5px] rounded-md border border-border px-[9px] py-1.5 text-[11px] font-semibold hover:bg-foreground/5",
             reminded && "border-primary text-primary",
           )}
         >

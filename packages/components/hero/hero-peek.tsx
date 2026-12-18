@@ -17,7 +17,7 @@ function SideArrow({ side, onClick }: Readonly<{ side: "left" | "right"; onClick
       onClick={onClick}
       aria-label={side === "left" ? "Previous slide" : "Next slide"}
       className={cn(
-        "absolute top-1/2 z-20 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-foreground/15 bg-background/70 text-foreground backdrop-blur-md transition-transform hover:scale-110 sm:size-12",
+        "tp-btn absolute top-1/2 z-20 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-foreground/15 bg-background/70 text-foreground backdrop-blur-md transition-transform hover:scale-110 sm:size-12",
         side === "left" ? "left-[clamp(8px,2vw,28px)]" : "right-[clamp(8px,2vw,28px)]",
       )}
     >

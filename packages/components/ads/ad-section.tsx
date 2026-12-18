@@ -97,7 +97,7 @@ function AdText({ ad, className }: Readonly<{ ad: Ad; className?: string }>) {
         <p className="line-clamp-2 max-w-[52ch] text-sm text-foreground/80">{ad.body}</p>
       )}
       {ad.cta && (
-        <span className="mt-1 inline-flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-[13px] font-semibold text-primary-foreground transition-opacity group-hover:opacity-90">
+        <span className="tp-btn mt-1 inline-flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-[13px] font-semibold text-primary-foreground transition-opacity group-hover:opacity-90">
           {ad.cta}
           <ArrowRight className="size-3.5" />
         </span>

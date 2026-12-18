@@ -18,7 +18,7 @@ type CollectionSectionProps = {
 };
 
 const ARROW =
-  "grid size-9 cursor-pointer place-items-center rounded-full bg-foreground/10 backdrop-blur-sm transition-colors hover:bg-foreground/20";
+  "tp-btn grid size-9 cursor-pointer place-items-center rounded-full bg-foreground/10 backdrop-blur-sm transition-colors hover:bg-foreground/20";
 
 /**
  * A collection on the home page: a cinematic banner (image, title, description) and the carousel

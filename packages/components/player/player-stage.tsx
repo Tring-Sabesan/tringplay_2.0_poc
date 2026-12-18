@@ -66,7 +66,7 @@ function Stage({
               <button
                 type="button"
                 onClick={() => void playback.refetch()}
-                className="mt-4 inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-white/25 px-4 text-[13px] font-semibold hover:bg-white/10"
+                className="tp-btn mt-4 inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-white/25 px-4 text-[13px] font-semibold hover:bg-white/10"
               >
                 <RotateCw className="size-3.5" />
                 Try again

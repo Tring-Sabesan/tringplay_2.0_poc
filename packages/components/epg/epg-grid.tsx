@@ -142,7 +142,7 @@ export function EpgGrid({
           type="button"
           onClick={() => jumpToNow("smooth")}
           disabled={!hasNow}
-          className="cursor-pointer rounded-full bg-foreground/10 px-4 py-1.5 text-[13px] font-semibold transition-colors hover:bg-foreground/20 disabled:opacity-50"
+          className="tp-btn cursor-pointer rounded-full bg-foreground/10 px-4 py-1.5 text-[13px] font-semibold transition-colors hover:bg-foreground/20 disabled:opacity-50"
         >
           Now
         </button>

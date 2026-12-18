@@ -21,7 +21,7 @@ export default async function HomePage() {
     continueWatching || recommendations ? toContentSummaries(getContentCatalog(config)) : [];
   return (
     <>
-      <Hero hero={client.hero} />
+      {client.visibility.hero && <Hero hero={client.hero} />}
       {continueWatching && <continueWatching.ContinueWatchingRail items={summaries} />}
       {getVisibleSections(config).map((section, i) => (
         <SectionRenderer

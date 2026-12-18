@@ -10,10 +10,16 @@ import {
   PodcastSquareCard,
   StoryCard,
 } from "@tringplay/components/content-card";
+import { TopicsSection } from "@tringplay/components/content-card/topics-section";
+import { Hero } from "@tringplay/components/hero";
 import type { SectionConfig } from "@tringplay/schemas";
 import type { CollectionEntry } from "@tringplay/types";
 
-/** Maps a config section (by `type`) to its component. Add new section types here. */
+/**
+ * Maps a section (by `type`) to its component. The type is already the component the section's
+ * variant picked (see `resolveSection`), so this never looks at section names, counts or order.
+ * Add a new component here and to SECTION_COMPONENTS.
+ */
 export function SectionRenderer({
   section,
   entries = [],
@@ -26,6 +32,11 @@ export function SectionRenderer({
   previews?: readonly string[];
 }>) {
   switch (section.type) {
+    case "hero":
+      if (!section.heroOptions) return null;
+      return (
+        <Hero hero={{ ...section.heroOptions, image: section.image, slides: section.slides }} />
+      );
     case "channels":
       return (
         <ScrollRail
@@ -136,6 +147,6 @@ export function SectionRenderer({
     case "ad":
       return <AdSection section={section} />;
     case "topics":
-      return null; // No renderer yet; declared in the schema only.
+      return <TopicsSection section={section} />;
   }
 }

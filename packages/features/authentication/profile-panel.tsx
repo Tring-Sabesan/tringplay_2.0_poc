@@ -14,7 +14,7 @@ function Frame({ children }: Readonly<{ children: React.ReactNode }>) {
 }
 
 const buttonClass =
-  "inline-flex h-10 cursor-pointer items-center rounded-lg px-5 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-60";
+  "tp-btn inline-flex h-10 cursor-pointer items-center rounded-lg px-5 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-60";
 
 function ProfileContent({ loginHref }: Readonly<{ loginHref: string }>) {
   const router = useRouter();

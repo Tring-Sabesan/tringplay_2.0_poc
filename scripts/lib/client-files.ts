@@ -5,7 +5,7 @@ import { clientConfigSchema, type ClientConfig } from "@tringplay/schemas";
 
 export const ROOT = path.resolve(import.meta.dirname, "../..");
 export const CLIENTS_DIR = path.join(ROOT, "clients");
-const FILES = ["client", "features", "providers", "theme", "navigation"] as const;
+const FILES = ["content", "template", "features", "providers", "theme", "navigation"] as const;
 
 export function listClientIds(): string[] {
   return fs
@@ -32,9 +32,9 @@ export function readRawClient(id: string): RawClient {
   return out as RawClient;
 }
 
-/** A client folder whose client.json is still `{}` is a scaffold, not a real client. */
+/** A client folder whose content.json is still `{}` is a scaffold, not a real client. */
 export function isPlaceholder(raw: RawClient): boolean {
-  const c = raw.client;
+  const c = raw.content;
   return typeof c === "object" && c !== null && Object.keys(c).length === 0;
 }
 

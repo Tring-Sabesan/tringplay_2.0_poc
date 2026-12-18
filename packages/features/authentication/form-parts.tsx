@@ -20,7 +20,7 @@ export function SubmitButton({
     <button
       type="submit"
       disabled={pending}
-      className="h-11 w-full cursor-pointer rounded-lg bg-primary text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+      className="tp-btn h-11 w-full cursor-pointer rounded-lg bg-primary text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
     >
       {children}
     </button>

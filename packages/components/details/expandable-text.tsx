@@ -88,7 +88,7 @@ export function ExpandableText({
               type="button"
               onClick={close}
               aria-label="Close"
-              className="-mt-1 -mr-2 grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground"
+              className="tp-btn -mt-1 -mr-2 grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground"
             >
               <X className="size-5" />
             </button>

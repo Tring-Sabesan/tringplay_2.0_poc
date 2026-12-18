@@ -8,6 +8,8 @@ import { usePathname } from "next/navigation";
 
 import type { NavItem } from "@tringplay/schemas";
 
+import { FavouritesMenu, type FavouriteItem } from "./favourites-menu";
+
 import type { ReactNode } from "react";
 
 type HeaderProps = {
@@ -24,6 +26,8 @@ type HeaderProps = {
   notificationsSlot?: ReactNode;
   /** Purchases icon, shown before Settings when the client has the purchases feature. */
   purchasesSlot?: ReactNode;
+  /** Titles the favourites heart can list (it shows only the ones the viewer saved). Without it there is no heart. */
+  favourites?: FavouriteItem[];
 };
 
 export function Header({
@@ -35,6 +39,7 @@ export function Header({
   searchSlot,
   notificationsSlot,
   purchasesSlot,
+  favourites,
 }: Readonly<HeaderProps>) {
   const pathname = usePathname();
   return (
@@ -93,6 +98,7 @@ export function Header({
               />
             </label>
           )}
+          {favourites && <FavouritesMenu items={favourites} />}
           {notificationsSlot ?? (
             <button
               type="button"

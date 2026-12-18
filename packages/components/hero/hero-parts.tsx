@@ -107,11 +107,19 @@ function SlideText({
   align,
   large,
   layout,
-}: Readonly<{ slide: Slide; align: Align; large: boolean; layout: HeroConfig["layout"] }>) {
+  elements,
+}: Readonly<{
+  slide: Slide;
+  align: Align;
+  large: boolean;
+  layout: HeroConfig["layout"];
+  /** Which parts of the text show (template `hero_section.elements`). */
+  elements: HeroConfig["elements"];
+}>) {
   const center = align === "center";
   const look = LOOK[layout];
   const cta = cn(
-    "inline-flex cursor-pointer items-center gap-2 rounded-md font-semibold transition-colors hero-playful:rounded-lg hero-playful:font-bold hero-playful:shadow-lg hero-playful:shadow-black/25 hero-playful:transition-[transform,background-color,box-shadow] hero-playful:duration-200 hero-playful:hover:-translate-y-0.5 hero-playful:hover:scale-[1.03] hero-playful:active:translate-y-0 hero-playful:active:scale-100",
+    "tp-btn inline-flex cursor-pointer items-center gap-2 rounded-md font-semibold transition-colors hero-playful:rounded-lg hero-playful:font-bold hero-playful:shadow-lg hero-playful:shadow-black/25 hero-playful:transition-[transform,background-color,box-shadow] hero-playful:duration-200 hero-playful:hover:-translate-y-0.5 hero-playful:hover:scale-[1.03] hero-playful:active:translate-y-0 hero-playful:active:scale-100",
     large ? "px-8 py-3.5 text-sm" : "px-[18px] py-2.5 text-[13px]",
     look.cta,
   );
@@ -129,62 +137,75 @@ function SlideText({
   );
   return (
     <>
-      <div className={cn("mb-3 flex items-center gap-2.5", center && "justify-center")}>
-        {slide.live && <Badge kind="live" />}
-        <span className="text-[11px] font-bold tracking-widest text-primary uppercase">
-          {slide.channel}
-        </span>
-      </div>
-      <h1
-        className={cn(
-          "mb-3.5 line-clamp-3 leading-[1.08] font-extrabold tracking-tight hero-playful:[text-shadow:0_2px_18px_rgb(0_0_0/0.45)]",
-          large ? "text-[clamp(30px,4vw,52px)]" : "text-[clamp(28px,3.4vw,44px)]",
-          look.title,
-        )}
-      >
-        {slide.title}
-      </h1>
-      <div
-        className={cn(
-          "mb-[18px] flex items-center gap-2 text-xs text-muted-foreground",
-          center && "justify-center",
-        )}
-      >
-        <span className="font-semibold text-foreground">{slide.category}</span>
-        <span className="size-[3px] rounded-full bg-muted-foreground" />
-        <span>{slide.time}</span>
-      </div>
-      <p
-        className={cn(
-          "mb-6 line-clamp-3 max-w-[54ch] text-sm text-foreground/80",
-          center && "mx-auto",
-        )}
-      >
-        {slide.summary}
-      </p>
-      <div className={cn("flex flex-wrap items-center gap-2.5", center && "justify-center")}>
-        {slide.href ? (
-          <Link href={slide.href} className={primary}>
-            {primaryContent}
-          </Link>
-        ) : (
-          <button type="button" className={primary}>
-            {primaryContent}
-          </button>
-        )}
-        <button
-          type="button"
+      {elements.eyebrow.visible && (
+        <div className={cn("mb-3 flex items-center gap-2.5", center && "justify-center")}>
+          {slide.live && <Badge kind="live" />}
+          <span className="text-[11px] font-bold tracking-widest text-primary uppercase">
+            {slide.channel}
+          </span>
+        </div>
+      )}
+      {elements.title.visible && (
+        <h1
           className={cn(
-            cta,
-            "border border-foreground/15 bg-foreground/5 hover:bg-foreground/10",
-            large && "px-6",
-            look.secondary,
+            "mb-3.5 line-clamp-3 leading-[1.08] font-extrabold tracking-tight hero-playful:[text-shadow:0_2px_18px_rgb(0_0_0/0.45)]",
+            large ? "text-[clamp(30px,4vw,52px)]" : "text-[clamp(28px,3.4vw,44px)]",
+            look.title,
           )}
         >
-          <ArrowRight className="size-3.5" />
-          {slide.secondary}
-        </button>
-      </div>
+          {slide.title}
+        </h1>
+      )}
+      {elements.category.visible && (
+        <div
+          className={cn(
+            "mb-[18px] flex items-center gap-2 text-xs text-muted-foreground",
+            center && "justify-center",
+          )}
+        >
+          <span className="font-semibold text-foreground">{slide.category}</span>
+          <span className="size-[3px] rounded-full bg-muted-foreground" />
+          <span>{slide.time}</span>
+        </div>
+      )}
+      {elements.description.visible && (
+        <p
+          className={cn(
+            "mb-6 line-clamp-3 max-w-[54ch] text-sm text-foreground/80",
+            center && "mx-auto",
+          )}
+        >
+          {slide.summary}
+        </p>
+      )}
+      {(elements.primaryButton.visible || elements.secondaryButton.visible) && (
+        <div className={cn("flex flex-wrap items-center gap-2.5", center && "justify-center")}>
+          {elements.primaryButton.visible &&
+            (slide.href ? (
+              <Link href={slide.href} className={primary}>
+                {primaryContent}
+              </Link>
+            ) : (
+              <button type="button" className={primary}>
+                {primaryContent}
+              </button>
+            ))}
+          {elements.secondaryButton.visible && (
+            <button
+              type="button"
+              className={cn(
+                cta,
+                "border border-foreground/15 bg-foreground/5 hover:bg-foreground/10",
+                large && "px-6",
+                look.secondary,
+              )}
+            >
+              <ArrowRight className="size-3.5" />
+              {slide.secondary}
+            </button>
+          )}
+        </div>
+      )}
     </>
   );
 }
@@ -224,7 +245,13 @@ export function HeroTextStack({
                 : "pointer-events-none translate-y-2 opacity-0",
             )}
           >
-            <SlideText slide={slide} align={align} large={large} layout={hero.layout} />
+            <SlideText
+              slide={slide}
+              align={align}
+              large={large}
+              layout={hero.layout}
+              elements={hero.elements}
+            />
           </div>
         );
       })}

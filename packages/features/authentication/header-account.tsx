@@ -22,7 +22,7 @@ function Account({
     return (
       <Link
         href={signInHref}
-        className="rounded-full bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground hover:opacity-90"
+        className="tp-btn rounded-full bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground hover:opacity-90"
       >
         Sign in
       </Link>
