@@ -1273,5 +1273,9 @@
         "image": "/clients/client-a/hero-cosmic-duel.jpg"
       }
     ]
+  },
+  "seo": {
+    "videoType": "Movie",
+    "keywords": ["movies", "blockbusters", "anime", "streaming", "comic-book films"]
   }
 }

@@ -1,0 +1,19 @@
+{
+  "media": "jwplayer",
+  "appConfigId": "wjwcjdaz",
+  "navigation": [
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "/home",
+      "order": 1
+    },
+    {
+      "id": "shorts",
+      "label": "Shorts",
+      "href": "/shorts",
+      "feature": "shorts",
+      "order": 2
+    }
+  ]
+}

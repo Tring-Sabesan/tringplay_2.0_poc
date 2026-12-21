@@ -720,5 +720,9 @@
         "description": "A lone fighter looks back over his shoulder in a galaxy far, far away."
       }
     ]
+  },
+  "seo": {
+    "videoType": "Movie",
+    "keywords": ["movies", "blockbusters", "anime", "streaming"]
   }
 }

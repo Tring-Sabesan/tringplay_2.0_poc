@@ -9,6 +9,12 @@
   },
   "scripts": {
     "dev": "pnpm generate:registries && turbo run dev --filter=@tringplay/web",
+    "dev:client-a": "pnpm generate:registries client-a && turbo run dev --filter=@tringplay/web",
+    "dev:client-b": "pnpm generate:registries client-b && turbo run dev --filter=@tringplay/web",
+    "dev:client-c": "pnpm generate:registries client-c && turbo run dev --filter=@tringplay/web",
+    "dev:client-d": "pnpm generate:registries client-d && turbo run dev --filter=@tringplay/web",
+    "dev:client-e": "pnpm generate:registries client-e && turbo run dev --filter=@tringplay/web",
+    "dev:client-f": "pnpm generate:registries client-f && turbo run dev --filter=@tringplay/web",
     "build": "pnpm generate:registries && turbo run build --filter=@tringplay/web --force",
     "typecheck": "tsc --noEmit && turbo run typecheck",
     "lint": "eslint .",

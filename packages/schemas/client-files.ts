@@ -19,6 +19,9 @@ type Issue = { path: (string | number)[]; message: string };
 /** Section component kinds that can be named as a variant without listing them in template.json. */
 const BUILT_IN_VARIANTS: ReadonlySet<string> = new Set(SECTION_COMPONENTS);
 
+/** Rail displays usable as a variant name with no template entry: `custom.variant: "headlines"` draws a rail with that display. */
+const RAIL_DISPLAY_VARIANTS: ReadonlySet<string> = new Set(["mosaic", "portrait", "headlines"]);
+
 const warned = new Set<string>();
 /** Falls back are expected for API-driven pages, so they warn once instead of failing. */
 function warnOnce(message: string) {
@@ -35,7 +38,10 @@ function pickVariant(
 ): VariantConfig | undefined {
   const find = (name: string): VariantConfig | undefined =>
     template.variants[name] ??
-    (BUILT_IN_VARIANTS.has(name) ? ({ component: name } as VariantConfig) : undefined);
+    (BUILT_IN_VARIANTS.has(name) ? ({ component: name } as VariantConfig) : undefined) ??
+    (RAIL_DISPLAY_VARIANTS.has(name)
+      ? ({ component: "rail", display: name } as VariantConfig)
+      : undefined);
   if (requested) {
     const found = find(requested);
     if (found) return found;
@@ -82,6 +88,21 @@ export function resolveSection(
     return {
       error: `${label}: variant draws a "${variant.component}", which cannot show a playlist`,
     };
+  }
+  if (section.source === "provider") {
+    if (variant.component !== "rail") {
+      return {
+        error: `${label}: a provider playlist is drawn as a "rail", not a "${variant.component}"`,
+      };
+    }
+    const live = {
+      id: section.id,
+      title: section.title,
+      subtitle: section.subtitle,
+      type: "provider-playlist",
+      contentId: section.contentId,
+    };
+    return { section: applyVariant(live, variant) };
   }
   const items = playlists[section.contentId];
   if (!items) return { error: `${label}: no playlist "${section.contentId}" in content.json` };
@@ -201,6 +222,7 @@ export function composeClient(
     brand: content.brand,
     user: content.user,
     legal: content.legal,
+    seo: content.seo,
     series: content.series,
     epg: content.epg,
     footer: content.footer,
@@ -218,6 +240,8 @@ export function composeClient(
     },
     visibility: { header: c.header.visible, hero: heroVisible, footer: c.footer.visible },
     hero: { ...heroOptions, ...content.hero },
+    apiHome: content.apiHome,
+    heroPlaylist: content.heroPlaylist,
     sections,
     details: template.details_page,
     player: template.player_page,

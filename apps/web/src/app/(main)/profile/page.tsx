@@ -1,10 +1,13 @@
 import { notFound } from "next/navigation";
 
 import { loadFeature } from "@/lib/load-feature";
+import { pageMetadata } from "@/lib/seo";
 
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Profile" };
+export function generateMetadata(): Metadata {
+  return pageMetadata({ path: "/profile", title: "Profile" });
+}
 
 export default async function ProfilePage() {
   const auth = await loadFeature("authentication");

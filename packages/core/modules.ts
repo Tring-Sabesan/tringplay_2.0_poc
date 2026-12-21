@@ -1,4 +1,4 @@
-import { featureRegistry, providerRegistry } from "@generated/registry";
+import { featureRegistry, providerOptions, providerRegistry } from "@generated/registry";
 import { NotImplementedError } from "@tringplay/utilities";
 
 import type { FeatureKey } from "@tringplay/constants";
@@ -41,10 +41,14 @@ export async function createProvider<K extends keyof ProviderContracts>(
   const load = loaders[category];
   if (!load) return null;
   // The generated registry only contains adapters written against this category's contract.
-  const mod = (await load()) as Record<string, (() => ProviderContracts[K]) | undefined>;
+  const mod = (await load()) as Record<
+    string,
+    ((options?: unknown) => ProviderContracts[K]) | undefined
+  >;
   const factory = mod[FACTORY_NAMES[category]];
   if (!factory) throw new NotImplementedError(`${category} adapter`);
-  return factory();
+  const options: Record<string, unknown> = providerOptions;
+  return factory(options[category]);
 }
 
 /**

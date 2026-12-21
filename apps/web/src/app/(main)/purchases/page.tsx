@@ -1,10 +1,13 @@
 import { notFound } from "next/navigation";
 
 import { loadFeature } from "@/lib/load-feature";
+import { pageMetadata } from "@/lib/seo";
 
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Plans & purchases" };
+export function generateMetadata(): Metadata {
+  return pageMetadata({ path: "/purchases", title: "Plans & purchases" });
+}
 
 export default async function PurchasesPage() {
   const [subscriptions, purchases] = await Promise.all([

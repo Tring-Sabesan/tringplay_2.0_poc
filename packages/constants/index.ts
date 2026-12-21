@@ -16,6 +16,22 @@ export const COLLECTION_TYPE_LABEL: Record<CollectionItemType, string> = {
 };
 
 /** The three content flows that have a details page: /details/<kind>/<slug>. */
+/**
+ * Pages that are private, account-bound or transactional: never indexed, never in the sitemap
+ * (`seo` module). A path matches itself and everything below it (`/watch` covers `/watch/video/x`).
+ */
+export const PRIVATE_PATHS = [
+  "/login",
+  "/register",
+  "/forgot-password",
+  "/settings",
+  "/profile",
+  "/purchases",
+  "/subscriptions",
+  "/search",
+  "/watch",
+] as const;
+
 export const CONTENT_KINDS = ["video", "live", "podcast"] as const;
 export type ContentKind = (typeof CONTENT_KINDS)[number];
 
@@ -87,6 +103,10 @@ export const DETAIL_LAYOUTS = [
   "split",
   "editorial",
 ] as const;
+/** Height of the `cinematic` details header (`details_page.<kind>.height`). */
+export const DETAIL_HEIGHTS = ["default", "tall", "screen"] as const;
+export type DetailHeight = (typeof DETAIL_HEIGHTS)[number];
+
 export type DetailLayout = (typeof DETAIL_LAYOUTS)[number];
 
 /** Components a home section can render (`hero` is the slider; the rest are rails and blocks). */
@@ -132,6 +152,7 @@ export const FEATURE_MODULES = {
   continueWatching: "continue-watching",
   recommendations: "recommendations",
   notifications: "notifications",
+  shorts: "shorts",
 } as const;
 export type FeatureKey = keyof typeof FEATURE_MODULES;
 export const FEATURE_KEYS = Object.keys(FEATURE_MODULES) as [FeatureKey, ...FeatureKey[]];
@@ -161,6 +182,9 @@ export type VideoQuality = (typeof VIDEO_QUALITIES)[number];
 export const QUERY_KEYS = {
   currentUser: ["auth", "current-user"],
   playback: (kind: ContentKind, id: string) => ["playback", kind, id],
+  playlist: (id: string) => ["playlist", id],
+  appConfig: ["app-config"],
+  media: (id: string) => ["media", id],
 } as const;
 
 /** Promo placements on the home page (a section of `type: "ad"`). banner: full-width image; card: image beside text. */
@@ -174,11 +198,18 @@ export type AdTone = (typeof AD_TONES)[number];
 
 /**
  * How a section kind draws itself (template.json `sections[].display` or a variant's `display`).
- * `default` is the plain rail / card row. `mosaic` (rail): one big tile beside four small ones.
+ * `default` is the plain rail / card row. `mosaic` (rail): one big tile beside four small ones. `headlines` (rail): a lead story beside a list of four.
  * `list` (top10): a two-column ranked list with a trend. `wave` (podcast-square): audio cards
  * with a waveform. A value that does not belong to the section's kind draws the default.
  */
-export const SECTION_DISPLAYS = ["default", "mosaic", "list", "wave", "portrait"] as const;
+export const SECTION_DISPLAYS = [
+  "default",
+  "mosaic",
+  "list",
+  "wave",
+  "portrait",
+  "headlines",
+] as const;
 export type SectionDisplay = (typeof SECTION_DISPLAYS)[number];
 
 export const AD_SIZES = ["sm", "md", "lg"] as const;

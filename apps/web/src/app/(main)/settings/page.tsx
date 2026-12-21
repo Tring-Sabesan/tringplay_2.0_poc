@@ -1,9 +1,13 @@
 import { SettingsPanel } from "@tringplay/components/settings";
 import { loadClientConfig } from "@tringplay/core";
 
+import { pageMetadata } from "@/lib/seo";
+
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Settings" };
+export function generateMetadata(): Metadata {
+  return pageMetadata({ path: "/settings", title: "Settings" });
+}
 
 export default function SettingsPage() {
   const { settings } = loadClientConfig().client;

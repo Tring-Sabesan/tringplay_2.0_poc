@@ -41,5 +41,15 @@ export function createAdapter(): MediaProvider {
         live: kind === "live" ? true : undefined,
       });
     },
+    async getAppConfig(): Promise<never> {
+      throw new NotImplementedError("providers/media/custom getAppConfig");
+    },
+    async getMedia(): Promise<never> {
+      throw new NotImplementedError("providers/media/custom getMedia");
+    },
+    async getPlaylist(): Promise<never> {
+      // The demo adapter has no catalog: the demo clients keep their lists in content.json.
+      throw new NotImplementedError("providers/media/custom getPlaylist");
+    },
   };
 }

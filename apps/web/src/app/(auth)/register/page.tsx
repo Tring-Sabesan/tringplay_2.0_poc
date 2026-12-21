@@ -2,10 +2,13 @@ import { loadClientConfig } from "@tringplay/core";
 import { notFound, redirect } from "next/navigation";
 
 import { loadFeature } from "@/lib/load-feature";
+import { pageMetadata } from "@/lib/seo";
 
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Create account" };
+export function generateMetadata(): Metadata {
+  return pageMetadata({ path: "/register", title: "Create account" });
+}
 
 export default async function Page() {
   const auth = await loadFeature("authentication");

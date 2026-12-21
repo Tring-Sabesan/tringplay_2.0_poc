@@ -1029,5 +1029,9 @@
         }
       ]
     }
+  },
+  "seo": {
+    "videoType": "Movie",
+    "keywords": ["kids", "cartoons", "family", "children's shows", "streaming"]
   }
 }

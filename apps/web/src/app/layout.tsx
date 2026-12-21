@@ -1,5 +1,5 @@
 import { SettingsHydrator } from "@tringplay/components/settings";
-import { buildThemeCss, loadClientConfig } from "@tringplay/core";
+import { buildThemeCss, getSiteUrl, loadClientConfig } from "@tringplay/core";
 import { Fredoka, Nunito, Plus_Jakarta_Sans } from "next/font/google";
 
 import { GroupTransition } from "./group-transition";
@@ -16,14 +16,29 @@ const fredoka = Fredoka({ variable: "--font-fredoka", subsets: ["latin"], preloa
 const config = loadClientConfig();
 const { ui } = config.client;
 
+/**
+ * Site-wide defaults from the client's `seo` JSON. Pages refine them with `pageMetadata` (lib/seo).
+ * `metadataBase` is the client's own domain, so relative URLs (icons, images) resolve per client.
+ */
 export function generateMetadata(): Metadata {
-  return { title: config.client.brand.name, description: config.client.brand.tagline };
+  const { brand, seo } = config.client;
+  const template = seo.titleTemplate ?? `%s | ${brand.name}`;
+  return {
+    metadataBase: new URL(getSiteUrl(config)),
+    applicationName: brand.name,
+    title: { default: `${brand.name}: ${brand.tagline}`, template },
+    description: seo.description ?? brand.tagline,
+    verification: {
+      google: seo.verification.google,
+      other: seo.verification.bing ? { "msvalidate.01": seo.verification.bing } : undefined,
+    },
+  };
 }
 
 export default function RootLayout({ children }: Readonly<LayoutProps<"/">>) {
   return (
     <html
-      lang="en"
+      lang={config.client.seo.language}
       className={`${jakarta.variable} ${nunito.variable} ${fredoka.variable}`}
       data-client={config.client.id}
       data-ui-header={ui.header}

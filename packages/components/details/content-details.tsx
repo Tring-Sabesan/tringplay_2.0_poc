@@ -1,4 +1,4 @@
-import { PLACEHOLDER_IMAGE, type DetailBlockType } from "@tringplay/constants";
+import { PLACEHOLDER_IMAGE, type DetailBlockType, type DetailHeight } from "@tringplay/constants";
 import { COLLECTION_TYPE_LABEL } from "@tringplay/constants";
 import { contentHref, detailsHref, watchHref } from "@tringplay/helpers";
 import { cn } from "@tringplay/utilities";
@@ -23,10 +23,18 @@ import type { ReactNode } from "react";
 /** The client's resolved details layout for one content kind (see `getDetailsView` in core). */
 export type DetailsViewProps = {
   layout: "sidebar" | "stacked" | "backdrop" | "cinematic" | "split" | "editorial";
+  height?: DetailHeight;
   blocks: DetailBlockType[];
   relatedTitle?: string;
   back: { label: string; href: string };
 };
+
+/** `details_page.<kind>.height` for the `cinematic` header. */
+export const CINEMATIC_HEIGHT = {
+  default: "h-[560px] sm:h-[480px]",
+  tall: "h-[680px] sm:h-[640px]",
+  screen: "h-[calc(100svh-57px)] min-h-[560px]",
+} as const;
 
 const RELATED_TITLE = {
   video: "Up next",
@@ -559,7 +567,9 @@ export function ContentDetails({
           />
           <div className="absolute inset-0 -z-10 bg-linear-to-t from-background via-background/55 to-background/10" />
           <div className="absolute inset-0 -z-10 bg-linear-to-r from-background/90 via-background/40 to-transparent" />
-          <div className="mx-auto flex h-[560px] max-w-[1440px] flex-col gap-6 px-[clamp(16px,3vw,44px)] py-4 pb-6 sm:h-[480px]">
+          <div
+            className={`mx-auto flex max-w-[1440px] flex-col gap-6 px-[clamp(16px,3vw,44px)] py-4 pb-6 ${CINEMATIC_HEIGHT[view.height ?? "default"]}`}
+          >
             {backLink}
             <div className="flex flex-1 items-center justify-between gap-8">
               <div className="grid max-w-2xl min-w-0 gap-3.5">

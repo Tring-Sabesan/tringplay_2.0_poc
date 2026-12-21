@@ -1,5 +1,8 @@
 {
   "name": "@tringplay/providers",
   "version": "0.1.0",
-  "private": true
+  "private": true,
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
 }

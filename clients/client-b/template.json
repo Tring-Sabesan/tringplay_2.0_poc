@@ -26,9 +26,7 @@
       "transition": "fade",
       "arrows": true
     },
-    "buttons": {
-     
-    }
+    "buttons": {}
   },
   "sections": [
     {
@@ -119,7 +117,8 @@
         {
           "type": "related"
         }
-      ]
+      ],
+      "height": "tall"
     },
     "live": {
       "layout": "cinematic",
@@ -142,7 +141,8 @@
         {
           "type": "epg"
         }
-      ]
+      ],
+      "height": "tall"
     },
     "podcast": {
       "layout": "cinematic",
@@ -165,7 +165,8 @@
         {
           "type": "related"
         }
-      ]
+      ],
+      "height": "tall"
     }
   },
   "player_page": {
@@ -177,6 +178,6 @@
     "methods": ["password", "google"]
   },
   "settings": {
-    "sections": ["playback", "display", "account"]
+    "sections": ["playback", "display"]
   }
 }

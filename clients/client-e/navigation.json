@@ -32,6 +32,13 @@
       "content": {
         "category": "Adventure"
       }
+    },
+    {
+      "id": "shorts",
+      "label": "Shorts",
+      "href": "/shorts",
+      "feature": "shorts",
+      "order": 5
     }
   ]
 }

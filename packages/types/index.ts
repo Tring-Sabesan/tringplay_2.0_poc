@@ -17,6 +17,8 @@ type ContentBase = {
   preview?: string;
   /** What buying this title on its own costs. Shown in the paywall; the provider charges. */
   price?: Price;
+  /** Not in this client's JSON: a title the media provider listed (`slug` is the provider's own id). It has no details page. */
+  fromProvider?: boolean;
 };
 
 export type VideoContent = ContentBase & {
@@ -117,4 +119,47 @@ export type ContentSummary = {
   startsAt?: string;
   /** Lower-cased text that search matches against. Only set when requested. */
   text?: string;
+};
+
+/**
+ * One title as a media provider's catalog describes it, already normalized: no vendor field names,
+ * durations in seconds, dates as ISO strings. The section seam turns these into card items.
+ */
+export type MediaItem = {
+  id: string;
+  title: string;
+  description?: string;
+  image?: string;
+  /** First tag the provider carries, when any. */
+  category?: string;
+  tags: string[];
+  durationSeconds?: number;
+  /** ISO date the title was published. */
+  publishedAt?: string;
+  /** `false` for a container (series, hub) that has nothing to play itself. Unknown = assume playable. */
+  playable?: boolean;
+};
+
+/** One home list as the provider's app config describes it. */
+export type AppSection = {
+  /** The provider's playlist id. */
+  contentId: string;
+  /** May be empty: the playlist's own title is then used. */
+  title: string;
+  kind: "playlist" | "continue_watching" | "favorites";
+  featured: boolean;
+  /** The provider's custom parameters for this list, as strings (e.g. `variant`, `showTitle`). */
+  custom: Record<string, string>;
+};
+
+/** What the provider says the app's home page is made of. */
+export type AppConfig = { siteName: string; sections: AppSection[] };
+
+/** A provider-side list of titles (what `content.json` calls a playlist). */
+export type MediaPlaylist = {
+  id: string;
+  title: string;
+  items: MediaItem[];
+  /** The provider's custom parameters on this list, as strings (e.g. `variant`: which look to draw). */
+  custom: Record<string, string>;
 };

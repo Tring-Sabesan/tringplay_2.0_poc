@@ -7,5 +7,6 @@
   "search": true,
   "continueWatching": true,
   "recommendations": true,
-  "notifications": true
+  "notifications": true,
+  "shorts": true
 }

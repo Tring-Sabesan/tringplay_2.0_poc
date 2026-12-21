@@ -1,11 +1,16 @@
 import { CollectionGrid } from "@tringplay/components/collection";
+import { JsonLd } from "@tringplay/components/seo";
 import {
+  breadcrumbLd,
+  collectionLd,
   findNavPage,
   getContentCatalog,
   getNavCollection,
   loadClientConfig,
 } from "@tringplay/core";
 import { notFound } from "next/navigation";
+
+import { pageMetadata } from "@/lib/seo";
 
 import type { Metadata } from "next";
 
@@ -25,18 +30,34 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const item = findNavPage(loadClientConfig(), (await params).slug);
-  return item ? { title: item.label } : {};
+  return item ? pageMetadata({ path: item.href, title: item.label }) : {};
 }
 
 export default async function NavPage({ params }: Readonly<{ params: Params }>) {
   const config = loadClientConfig();
   const item = findNavPage(config, (await params).slug);
   if (!item) notFound();
+  const items = getNavCollection(getContentCatalog(config), item);
   return (
-    <CollectionGrid
-      title={item.label}
-      items={getNavCollection(getContentCatalog(config), item)}
-      tiles={config.client.ui.card === "tile"}
-    />
+    <>
+      <JsonLd
+        data={[
+          collectionLd(
+            config,
+            { name: item.label, path: item.href },
+            items.map((c) => ({
+              name: c.title,
+              path: `/details/${c.kind}/${c.slug}`,
+              image: c.image,
+            })),
+          ),
+          breadcrumbLd(config, [
+            { name: config.client.brand.name, path: "/home" },
+            { name: item.label, path: item.href },
+          ]),
+        ]}
+      />
+      <CollectionGrid title={item.label} items={items} tiles={config.client.ui.card === "tile"} />
+    </>
   );
 }

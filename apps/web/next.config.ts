@@ -14,7 +14,10 @@ const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: monorepoRoot,
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "assets-jpcust.jwpsrv.com" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "assets-jpcust.jwpsrv.com" },
+      { protocol: "https", hostname: "cdn.jwplayer.com" },
+    ],
   },
   transpilePackages: [
     "@tringplay/core",

@@ -1,6 +1,15 @@
+import { JsonLd } from "@tringplay/components/seo";
 import { SeriesHub } from "@tringplay/components/series";
-import { findSeries, getSeriesList, loadClientConfig } from "@tringplay/core";
+import {
+  breadcrumbLd,
+  findSeries,
+  getSeriesList,
+  loadClientConfig,
+  seriesLd,
+} from "@tringplay/core";
 import { notFound } from "next/navigation";
+
+import { pageMetadata } from "@/lib/seo";
 
 import type { Metadata } from "next";
 
@@ -22,11 +31,34 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const series = await resolveSeries(params);
-  return series ? { title: series.title, description: series.description } : {};
+  return series
+    ? pageMetadata({
+        path: `/series/${series.slug}`,
+        title: series.title,
+        description: series.description,
+        image: series.image,
+        ogType: "video.tv_show",
+      })
+    : {};
 }
 
 export default async function SeriesHubPage({ params }: Readonly<{ params: Params }>) {
   const series = await resolveSeries(params);
   if (!series) notFound();
-  return <SeriesHub series={series} />;
+  const config = loadClientConfig();
+  return (
+    <>
+      <JsonLd
+        data={[
+          seriesLd(config, series),
+          breadcrumbLd(config, [
+            { name: config.client.brand.name, path: "/home" },
+            { name: config.client.series.title, path: "/series" },
+            { name: series.title, path: `/series/${series.slug}` },
+          ]),
+        ]}
+      />
+      <SeriesHub series={series} />
+    </>
+  );
 }

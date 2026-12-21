@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { DEFAULT_CLIENT_ID, FEATURE_MODULES, PROVIDER_CATEGORIES } from "@tringplay/constants";
+import { apiContentSchema } from "@tringplay/schemas";
 
 import { ROOT, validateClient } from "./lib/client-files";
 
@@ -21,6 +22,15 @@ export function generateRegistries(clientId: string): RegistryReport {
   if (!config) throw new Error(`Invalid client "${clientId}":\n  ${errors.join("\n  ")}`);
   if (errors.length > 0) throw new Error(`Invalid client "${clientId}":\n  ${errors.join("\n  ")}`);
 
+  // API mode: every client shows the shared provider content (config/api/content.json) and uses its media provider.
+  const apiMode = process.env.NEXT_PUBLIC_IS_STATIC_CONTENT === "false";
+  const api = apiMode
+    ? apiContentSchema.parse(
+        JSON.parse(fs.readFileSync(path.join(ROOT, "config/api/content.json"), "utf8")),
+      )
+    : undefined;
+  const selected = api ? { ...config.providers, media: api.media } : config.providers;
+
   const features = Object.entries(FEATURE_MODULES)
     .filter(([key]) => config.features[key as keyof typeof FEATURE_MODULES] === true)
     .map(([key, folder]) => {
@@ -29,7 +39,7 @@ export function generateRegistries(clientId: string): RegistryReport {
     });
 
   const providers = PROVIDER_CATEGORIES.flatMap((category) => {
-    const type = config.providers[category];
+    const type = selected[category];
     if (!type) return [];
     // Adapters live in packages/providers/<media|authentication|payment>/<type>.
     const group = category === "subscription" ? "authentication" : category;
@@ -45,7 +55,25 @@ export function generateRegistries(clientId: string): RegistryReport {
     ),
     "",
     `export const CLIENT_ID = ${JSON.stringify(clientId)};`,
-    "export const clientRaw = { content, template, features, providers, theme, navigation };",
+    ...(api
+      ? [
+          'import api from "../api/content.json";',
+          "",
+          "// API mode: the client's look (template, theme, brand) with the provider's own home page.",
+          "export const clientRaw = {",
+          "  content: { ...content, sections: [], apiHome: true },",
+          "  template: { ...template, sections: [] },",
+          "  features,",
+          "  providers: { ...providers, media: api.media },",
+          "  theme,",
+          "  navigation: { items: api.navigation },",
+          "};",
+          "export const providerOptions = { media: { appConfigId: api.appConfigId } };",
+        ]
+      : [
+          "export const clientRaw = { content, template, features, providers, theme, navigation };",
+          "export const providerOptions = {};",
+        ]),
     "",
     "export const featureRegistry = {",
     ...features

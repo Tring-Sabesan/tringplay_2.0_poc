@@ -7,6 +7,7 @@ import type * as Notifications from "@tringplay/features/notifications";
 import type * as Purchases from "@tringplay/features/purchases";
 import type * as Recommendations from "@tringplay/features/recommendations";
 import type * as Search from "@tringplay/features/search";
+import type * as Shorts from "@tringplay/features/shorts";
 import type * as Subscriptions from "@tringplay/features/subscriptions";
 
 type FeatureModules = {
@@ -16,6 +17,7 @@ type FeatureModules = {
   purchases: typeof Purchases;
   recommendations: typeof Recommendations;
   search: typeof Search;
+  shorts: typeof Shorts;
   subscriptions: typeof Subscriptions;
 };
 

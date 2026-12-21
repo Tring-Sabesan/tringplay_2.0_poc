@@ -1,4 +1,4 @@
-import { contentHref, watchHref } from "@tringplay/helpers";
+import { contentHref, detailsHref, watchHref } from "@tringplay/helpers";
 import { CalendarClock, ChevronLeft } from "lucide-react";
 import Link from "next/link";
 
@@ -69,12 +69,18 @@ export function ContentPlayer({
         )}
         <div className="pointer-events-none absolute inset-x-0 top-0 bg-linear-to-b from-black/70 to-transparent px-[clamp(16px,3vw,44px)] pt-4 pb-10">
           <Link
-            href={contentHref(content.kind, content.title)}
+            href={
+              content.fromProvider
+                ? detailsHref(content.kind, content.slug)
+                : contentHref(content.kind, content.title)
+            }
             transitionTypes={["nav-back"]}
             className="pointer-events-auto inline-flex max-w-full items-center gap-2 text-sm font-semibold hover:opacity-80"
           >
             <ChevronLeft className="size-5 shrink-0" />
-            <span className="truncate">{content.title}</span>
+            <span className="truncate">
+              {content.fromProvider ? view.backLabel : content.title}
+            </span>
             <span className="sr-only">{view.backLabel}</span>
           </Link>
         </div>

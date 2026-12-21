@@ -1354,5 +1354,9 @@
         }
       ]
     }
+  },
+  "seo": {
+    "videoType": "VideoObject",
+    "keywords": ["live sport", "football", "cricket", "replays", "highlights"]
   }
 }

@@ -7,3 +7,4 @@ export * from "./popover";
 export * from "./query-boundary";
 export * from "./lock-badge";
 export * from "./motion-preview";
+export * from "./skeleton";

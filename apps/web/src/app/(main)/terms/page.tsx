@@ -2,9 +2,13 @@ import { LegalDocument } from "@tringplay/components/legal";
 import { loadClientConfig } from "@tringplay/core";
 import { notFound } from "next/navigation";
 
+import { pageMetadata } from "@/lib/seo";
+
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Terms of use" };
+export function generateMetadata(): Metadata {
+  return pageMetadata({ path: "/terms", title: "Terms of use" });
+}
 
 export default function Page() {
   const doc = loadClientConfig().client.legal.terms;

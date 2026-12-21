@@ -6,6 +6,7 @@ import {
   COLLECTION_ITEM_TYPES,
   CONTENT_KINDS,
   DETAIL_BLOCKS,
+  DETAIL_HEIGHTS,
   DETAIL_LAYOUTS,
   FEATURE_KEYS,
   PLAYER_BLOCKS,
@@ -178,9 +179,20 @@ const heroSectionContent = z.object({
   ...heroContentSchema.shape,
 });
 
+/**
+ * A rail whose items come from the client's media provider at runtime (`getPlaylist(contentId)`),
+ * made from a `playlist` section with `source: "provider"`. Drawn by the browser, so the list is fresh.
+ */
+const providerPlaylistContent = z.object({
+  ...baseSection,
+  type: z.literal("provider-playlist"),
+  contentId: z.string().min(1),
+});
+
 /** A section a renderer can draw: one per component. */
 export const sectionBodySchema = z.discriminatedUnion("type", [
   heroSectionContent,
+  providerPlaylistContent,
   z.object({
     ...baseSection,
     type: z.literal("channels"),
@@ -294,6 +306,8 @@ export const playlistSectionSchema = z.object({
   ...baseSection,
   type: z.literal("playlist"),
   contentId: z.string().min(1),
+  /** `content` (default): items are `content.json` `playlists[contentId]`. `provider`: the media provider's own playlist id, fetched in the browser (a rail). */
+  source: z.enum(["content", "provider"]).default("content"),
 });
 
 export const sectionContentSchema = z.discriminatedUnion("type", [
@@ -402,12 +416,18 @@ const DEFAULT_DETAIL_BLOCKS = (
 
 const detailsKindSchema = z.object({
   layout: z.enum(DETAIL_LAYOUTS).default("sidebar"),
+  /** Height of the `cinematic` header: default 480px, tall 640px, screen = the rest of the viewport. */
+  height: z.enum(DETAIL_HEIGHTS).default("default"),
   blocks: z.array(detailBlockSchema).min(1).default(DEFAULT_DETAIL_BLOCKS),
   /** Heading of the `related` block. Defaults per kind. */
   relatedTitle: z.string().optional(),
 });
 
-const DEFAULT_DETAILS_KIND = { layout: "sidebar" as const, blocks: DEFAULT_DETAIL_BLOCKS };
+const DEFAULT_DETAILS_KIND = {
+  layout: "sidebar" as const,
+  height: "default" as const,
+  blocks: DEFAULT_DETAIL_BLOCKS,
+};
 
 /** Details pages (/details/<kind>/<slug>): layout and blocks per content kind. Everything has a default. */
 export const detailsSchema = z.object({
@@ -491,6 +511,73 @@ export const brandSchema = z.object({
   logo: z.string().startsWith("/").optional(),
 });
 
+const absoluteOrRootPath = z.union([z.string().regex(/^\/(?!\/)/), z.url({ protocol: /^https$/ })]);
+
+/**
+ * content.json `seo`: everything search engines and link previews see, per client. All optional:
+ * without it a page uses the brand name and tagline. Nothing here is code, so a new client or
+ * domain is JSON only (see the `seo` module in core).
+ */
+export const seoSchema = z.object({
+  /** Canonical origin of this client's site, e.g. "https://watch.example.com" (no path). Falls back to NEXT_PUBLIC_SITE_URL. */
+  siteUrl: z.url({ protocol: /^https?$/ }).optional(),
+  /** `%s` is the page title. Default: "%s | <brand name>". */
+  titleTemplate: z
+    .string()
+    .refine((v) => v.includes("%s"), "must contain %s")
+    .optional(),
+  /** Title of the home page. Default: "<brand name>: <tagline>". */
+  homeTitle: z.string().optional(),
+  /** Fallback description. Default: the brand tagline. */
+  description: z.string().optional(),
+  keywords: z.array(z.string()).default([]),
+  /** schema.org type of a `video` title in structured data: `Movie` for a film catalog, `VideoObject` for clips and news. Episodes are always `TVEpisode`. */
+  videoType: z.enum(["VideoObject", "Movie"]).default("VideoObject"),
+  /** Fallback share image (a path under apps/web/public or an https URL). Titles use their own artwork first. */
+  image: absoluteOrRootPath.optional(),
+  /** BCP 47 language for `<html lang>` and OpenGraph (default en / en_US). */
+  language: z.string().default("en"),
+  locale: z.string().default("en_US"),
+  twitter: z
+    .object({
+      /** Handle of the brand, "@name". */
+      site: z.string().optional(),
+      creator: z.string().optional(),
+      card: z.enum(["summary", "summary_large_image"]).default("summary_large_image"),
+    })
+    .prefault({}),
+  /** schema.org Organization. `name` defaults to the brand name; `logo` to the brand logo. */
+  organization: z
+    .object({
+      name: z.string().optional(),
+      logo: absoluteOrRootPath.optional(),
+      sameAs: z.array(z.url({ protocol: /^https?$/ })).default([]),
+    })
+    .prefault({}),
+  /** Site-verification tokens (public by design). */
+  verification: z
+    .object({ google: z.string().optional(), bing: z.string().optional() })
+    .prefault({}),
+  /** Per-page overrides, keyed by path ("/home", "/series", "/top-stories"). */
+  pages: z
+    .record(
+      z.string().startsWith("/"),
+      z.object({
+        title: z.string().optional(),
+        description: z.string().optional(),
+        image: absoluteOrRootPath.optional(),
+        noindex: z.boolean().optional(),
+      }),
+    )
+    .default({}),
+  /** Extra paths to keep out of search results and the sitemap, on top of the built-in private pages. */
+  noindex: z.array(z.string().startsWith("/")).default([]),
+  /** Staging and development sites are never indexed. Set true to allow it (e.g. a pre-launch preview). */
+  indexNonProduction: z.boolean().default(false),
+});
+
+export type SeoConfig = z.infer<typeof seoSchema>;
+
 export const userSchema = z.object({ initials: z.string() });
 
 export const footerSchema = z.object({
@@ -555,6 +642,7 @@ export const clientSchema = z.object({
   visibility: visibilitySchema,
   auth: authSchema,
   legal: legalSchema,
+  seo: seoSchema.prefault({}),
   settings: settingsSchema,
   /** Details page layout and blocks per content kind. Omit to use the defaults. */
   details: detailsSchema.default({
@@ -579,6 +667,12 @@ export const clientSchema = z.object({
   /** Series listing and hubs. Omit for a client without series. */
   series: seriesSchema.default({ title: "Series", items: [] }),
   hero: heroSchema,
+  /** The home page comes from the media provider's app config (API mode). */
+  apiHome: z.boolean().optional(),
+  /** Hero slides from the media provider's playlist (API mode only). */
+  heroPlaylist: z
+    .object({ contentId: z.string().min(1), limit: z.number().int().min(1).max(10).default(5) })
+    .optional(),
   sections: z.array(sectionSchema),
   footer: footerSchema,
 });

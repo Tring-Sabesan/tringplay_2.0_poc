@@ -1,5 +1,7 @@
 /** Provider contracts. UI and features depend on these, never on an SDK or a provider's response shape. */
 
+import type { AppConfig, MediaItem, MediaPlaylist } from "./index";
+
 export type AuthUser = { id: string; email: string; name?: string };
 
 export type LoginCredentials = { email: string; password: string };
@@ -34,6 +36,12 @@ export type PlaybackSource = {
 
 export interface MediaProvider {
   getPlayback(request: PlaybackRequest): Promise<PlaybackSource>;
+  /** A catalog list by the provider's own id (the `contentId` of a playlist section). Throws `ProviderError`. */
+  getPlaylist(id: string): Promise<MediaPlaylist>;
+  /** One title by the provider's own id (a details page). Throws `ProviderError`. */
+  getMedia(id: string): Promise<MediaItem>;
+  /** The home page's lists, with the provider's custom parameters (e.g. which look to draw). Throws `ProviderError`. */
+  getAppConfig(): Promise<AppConfig>;
 }
 
 export type Price = { amount: number; currency: string };

@@ -12,3 +12,18 @@ export class NotImplementedError extends Error {
     this.name = "NotImplementedError";
   }
 }
+
+/** Thrown by provider adapters when a vendor call fails or returns something unusable. Never swallowed. */
+export class ProviderError extends Error {
+  constructor(
+    readonly provider: string,
+    message: string,
+    options?: { cause?: unknown; status?: number },
+  ) {
+    super(`${provider}: ${message}`, { cause: options?.cause });
+    this.name = "ProviderError";
+    this.status = options?.status;
+  }
+
+  readonly status?: number;
+}

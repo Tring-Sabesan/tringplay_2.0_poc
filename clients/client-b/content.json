@@ -1173,5 +1173,9 @@
         }
       ]
     }
+  },
+  "seo": {
+    "videoType": "Movie",
+    "keywords": ["movies", "anime", "streaming", "films online"]
   }
 }

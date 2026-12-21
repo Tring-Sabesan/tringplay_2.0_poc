@@ -7,9 +7,12 @@ import {
   getRelatedContent,
   loadClientConfig,
 } from "@tringplay/core";
+import { detailsHref } from "@tringplay/helpers";
 import { notFound } from "next/navigation";
 
 import { loadFeature } from "@/lib/load-feature";
+import { pageMetadata } from "@/lib/seo";
+import type { ContentDetail } from "@tringplay/types";
 
 import type { Metadata } from "next";
 
@@ -21,20 +24,40 @@ const isKind = (value: string): value is ContentKind =>
 async function resolveContent(params: Params) {
   const { kind, id } = await params;
   if (!isKind(kind)) return null;
-  const catalog = getContentCatalog(loadClientConfig());
+  const config = loadClientConfig();
+  const catalog = getContentCatalog(config);
   const content = findContent(catalog, kind, id);
-  return content ? { content, catalog } : null;
+  if (content) return { content, catalog };
+  // A title the media provider listed on the home page (`provider-playlist`): not in the JSON, so the
+  // id goes straight to the provider, which decides whether it can be played.
+  const media = config.providers.media;
+  if ((kind === "video" || kind === "live") && media && media !== "custom") {
+    const base = { slug: id, title: "Now playing", fromProvider: true };
+    const fromProvider: ContentDetail =
+      kind === "live" ? { ...base, kind, status: "live" } : { ...base, kind };
+    return { content: fromProvider, catalog };
+  }
+  return null;
 }
 
 /** Same set as the details pages: every card in the client's JSON has a watch page. */
 export function generateStaticParams() {
-  return getContentCatalog(loadClientConfig()).map((c) => ({ kind: c.kind, id: c.slug }));
+  const params = getContentCatalog(loadClientConfig()).map((c) => ({ kind: c.kind, id: c.slug }));
+  // Cache Components needs at least one result. With provider content (API mode) the catalog can be
+  // empty: the sample id never matches a title and the page renders on demand.
+  return params.length > 0 ? params : [{ kind: "video", id: "none" }];
 }
 
+/** The player page is never indexed (the details page is the one to find); its canonical is the details page. */
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { kind, id } = await params;
   const found = await resolveContent(params);
-  if (!found) return {};
-  return { title: `Watch ${found.content.title}`, description: found.content.description };
+  const metadata = pageMetadata({
+    path: `/watch/${kind}/${id}`,
+    title: found ? `Watch ${found.content.title}` : "Watch",
+    description: found?.content.description,
+  });
+  return { ...metadata, alternates: { canonical: detailsHref(kind as ContentKind, id) } };
 }
 
 /**

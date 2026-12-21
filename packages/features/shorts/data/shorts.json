@@ -1,0 +1,112 @@
+[
+  {
+    "id": "short-1",
+    "title": "Big buck, big morning",
+    "description": "A sleepy morning in the meadow turns into a showdown.",
+    "videoUrl": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_2MB.mp4",
+    "thumbnail": null,
+    "creatorName": "Maya Rao",
+    "creatorImage": null,
+    "isBookmarked": false,
+    "hashtags": ["#animation", "#shorts", "#morning"]
+  },
+  {
+    "id": "short-2",
+    "title": "Dragon in the snow",
+    "description": "A quick look at a snowy fantasy scene.",
+    "videoUrl": "https://test-videos.co.uk/vids/sintel/mp4/h264/360/Sintel_360_10s_1MB.mp4",
+    "thumbnail": null,
+    "creatorName": "Leo Park",
+    "creatorImage": null,
+    "isBookmarked": false,
+    "hashtags": ["#fantasy", "#snow", "#cinematic"]
+  },
+  {
+    "id": "short-3",
+    "title": "Jellyfish drift",
+    "description": "Slow, calm and hypnotic. Best watched twice.",
+    "videoUrl": "https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_2MB.mp4",
+    "thumbnail": null,
+    "creatorName": "Ava Stone",
+    "creatorImage": null,
+    "isBookmarked": false,
+    "hashtags": ["#ocean", "#calm", "#nature"]
+  },
+  {
+    "id": "short-4",
+    "title": "Spring in bloom",
+    "description": "Fifteen seconds of flowers opening up.",
+    "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "thumbnail": null,
+    "creatorName": "Noah Reed",
+    "creatorImage": null,
+    "isBookmarked": false,
+    "hashtags": ["#flowers", "#spring", "#macro"]
+  },
+  {
+    "id": "short-5",
+    "title": "Meadow chase",
+    "description": "Who gets the last carrot? You decide.",
+    "videoUrl": "https://test-videos.co.uk/vids/sintel/mp4/h264/720/Sintel_720_10s_2MB.mp4",
+    "thumbnail": null,
+    "creatorName": "Zoe Chen",
+    "creatorImage": null,
+    "isBookmarked": false,
+    "hashtags": ["#funny", "#animation", "#cartoon"]
+  },
+  {
+    "id": "short-6",
+    "title": "Cold open",
+    "description": "The first ten seconds of a story you will not forget.",
+    "videoUrl": "https://test-videos.co.uk/vids/jellyfish/mp4/h264/360/Jellyfish_360_10s_1MB.mp4",
+    "thumbnail": null,
+    "creatorName": "Kai Mendes",
+    "creatorImage": null,
+    "isBookmarked": true,
+    "hashtags": ["#story", "#trailer", "#fantasy"]
+  },
+  {
+    "id": "short-7",
+    "title": "Deep blue",
+    "description": "Where the light fades, the show begins.",
+    "videoUrl": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_2MB.mp4",
+    "thumbnail": null,
+    "creatorName": "Ivy Hart",
+    "creatorImage": null,
+    "isBookmarked": false,
+    "hashtags": ["#underwater", "#relax", "#blue"]
+  },
+  {
+    "id": "short-8",
+    "title": "Petal close-up",
+    "description": "A close-up that makes every colour pop.",
+    "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "thumbnail": null,
+    "creatorName": "Omar Diaz",
+    "creatorImage": null,
+    "isBookmarked": false,
+    "hashtags": ["#closeup", "#colour", "#nature"]
+  },
+  {
+    "id": "short-9",
+    "title": "Forest tale",
+    "description": "A tiny hero, a very big forest.",
+    "videoUrl": "https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_2MB.mp4",
+    "thumbnail": null,
+    "creatorName": "Lena Fox",
+    "creatorImage": null,
+    "isBookmarked": false,
+    "hashtags": ["#adventure", "#forest", "#animation"]
+  },
+  {
+    "id": "short-10",
+    "title": "Night swim",
+    "description": "Glowing shapes drifting through the dark.",
+    "videoUrl": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
+    "thumbnail": null,
+    "creatorName": "Ravi Nair",
+    "creatorImage": null,
+    "isBookmarked": false,
+    "hashtags": ["#night", "#glow", "#sea"]
+  }
+]

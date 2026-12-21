@@ -7,9 +7,11 @@ import {
   CollectionSection,
   ContentCard,
   EventCard,
+  HeadlinesSection,
   MosaicSection,
   PodcastSquareCard,
   PodcastWaveSection,
+  ProviderRail,
   RankingSection,
   StoryCard,
 } from "@tringplay/components/content-card";
@@ -40,6 +42,15 @@ export function SectionRenderer({
       return (
         <Hero hero={{ ...section.heroOptions, image: section.image, slides: section.slides }} />
       );
+    case "provider-playlist":
+      return (
+        <ProviderRail
+          contentId={section.contentId}
+          title={section.title}
+          subtitle={section.subtitle}
+          variant={section.display === "default" ? undefined : section.display}
+        />
+      );
     case "channels":
       return (
         <ScrollRail
@@ -53,6 +64,7 @@ export function SectionRenderer({
         </ScrollRail>
       );
     case "rail":
+      if (section.display === "headlines") return <HeadlinesSection section={section} />;
       if (section.display === "mosaic") return <MosaicSection section={section} />;
       const portrait = section.display === "portrait";
       return (

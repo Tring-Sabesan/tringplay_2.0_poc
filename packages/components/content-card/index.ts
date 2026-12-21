@@ -8,3 +8,5 @@ export * from "./content-card";
 export * from "./mosaic-section";
 export * from "./ranking-section";
 export * from "./podcast-wave-section";
+export * from "./provider-rail";
+export * from "./headlines-section";

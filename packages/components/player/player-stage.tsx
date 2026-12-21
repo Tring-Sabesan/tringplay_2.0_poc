@@ -9,6 +9,7 @@ import { RotateCw } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
+import { Spinner } from "@tringplay/components/common";
 import type { ContentDetail, PlaybackSource } from "@tringplay/types";
 
 import { getQueryClient } from "./query-client";
@@ -41,11 +42,7 @@ function Stage({
   if (playback.isPending) {
     return (
       <Frame>
-        <div
-          role="status"
-          aria-label="Loading player"
-          className="size-full animate-pulse bg-secondary"
-        />
+        <Spinner label="Loading player" />
       </Frame>
     );
   }
