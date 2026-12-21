@@ -68,7 +68,7 @@ export function generateRegistries(clientId: string): RegistryReport {
           "  theme,",
           "  navigation: { items: api.navigation },",
           "};",
-          "export const providerOptions = { media: { appConfigId: api.appConfigId } };",
+          "export const providerOptions = { media: api.options };",
         ]
       : [
           "export const clientRaw = { content, template, features, providers, theme, navigation };",

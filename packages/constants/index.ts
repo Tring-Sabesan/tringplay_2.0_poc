@@ -159,7 +159,7 @@ export const FEATURE_KEYS = Object.keys(FEATURE_MODULES) as [FeatureKey, ...Feat
 
 /** Provider category -> allowed provider types. Adapters live in packages/providers/<category>/<type>. */
 export const PROVIDER_TYPES = {
-  media: ["jwplayer", "streamamg", "custom"],
+  media: ["jwplayer", "mediacms", "peertube", "streamamg", "custom"],
   authentication: ["inplayer", "cleeng", "custom"],
   subscription: ["cleeng", "inplayer", "custom"],
   payment: ["cleeng", "inplayer", "custom"],

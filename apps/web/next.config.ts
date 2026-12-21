@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "assets-jpcust.jwpsrv.com" },
       { protocol: "https", hostname: "cdn.jwplayer.com" },
+      { protocol: "https", hostname: "demo.mediacms.io" },
+      { protocol: "https", hostname: "peertube.tv" },
     ],
   },
   transpilePackages: [

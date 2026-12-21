@@ -1,6 +1,6 @@
 {
-  "media": "jwplayer",
-  "appConfigId": "wjwcjdaz",
+  "media": "peertube",
+  "options": { "baseUrl": "https://peertube.tv" },
   "navigation": [
     {
       "id": "home",

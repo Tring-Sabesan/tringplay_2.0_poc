@@ -13,8 +13,12 @@ import { navItemSchema } from "./client-config";
 export const apiContentSchema = z.object({
   /** The media provider every client uses in API mode (replaces `providers.json` `media`). */
   media: z.enum(PROVIDER_TYPES.media),
-  /** JW Player: the id in `cdn.jwplayer.com/apps/configs/<id>.json`. */
-  appConfigId: z.string().min(1),
+  /**
+   * Settings for that provider's adapter, same key for every provider; the adapter reads what it
+   * needs. JW Player: `{ "appConfigId": "<id>" }` (`cdn.jwplayer.com/apps/configs/<id>.json`).
+   * MediaCMS / PeerTube: `{ "baseUrl": "https://<instance>" }` (default: the public demo).
+   */
+  options: z.record(z.string(), z.string()).default({}),
   /** Header menu. */
   navigation: z.array(navItemSchema).min(1),
 });
