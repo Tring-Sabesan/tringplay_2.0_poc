@@ -4,7 +4,7 @@ import { ArrowUpRight, CheckCircle2, Eye, History, LayoutGrid, MonitorSmartphone
 import { ClientAvatar, ClientStatusBadge, ConfigStateBadge, VersionStatusBadge } from '@/components/common/StatusBadge'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Skeleton } from '@/components/ui/skeleton'
+import { Spinner } from '@/components/ui/spinner'
 import { cn } from '@/lib/utils'
 import { useBuilderStore } from '@/features/visual-builder/store/builderStore'
 import { PLATFORM_DEFS } from '@/features/configuration/schemas/platformSchema'
@@ -47,7 +47,7 @@ export default function OverviewPage() {
   const { data: versions = [] } = useQuery({ queryKey: ['versions', clientId], queryFn: () => versionService.list(clientId) })
   const config = useBuilderStore((s) => s.config)
   const issues = useIssues()
-  if (!client || !config) return <div className="space-y-6 p-10"><Skeleton className="h-56 w-full max-w-5xl" /><Skeleton className="h-32 w-full max-w-5xl" /></div>
+  if (!client || !config) return <Spinner />
 
   const label = (id: unknown) => PROVIDERS.find((p) => p.id === id)?.label ?? String(id)
   const flags = FEATURE_FIELDS.filter((f) => f.group === 'flags'), on = flags.filter((f) => config.settings[f.key] === true).length

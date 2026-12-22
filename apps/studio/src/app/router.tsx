@@ -1,10 +1,11 @@
 import { lazy, Suspense, type ReactNode } from 'react'
 import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom'
 import { AppShell } from './layouts/AppShell'
+import { Spinner } from '@/components/ui/spinner'
 import { useAuthStore } from '@/stores/authStore'
 import { useSelectedClient } from '@/stores/selectedClientStore'
 
-const page = <T extends { default: React.ComponentType }>(load: () => Promise<T>) => { const C = lazy(load); return <Suspense fallback={<div className="p-8 text-sm text-muted">Loading…</div>}><C /></Suspense> }
+const page = <T extends { default: React.ComponentType }>(load: () => Promise<T>) => { const C = lazy(load); return <Suspense fallback={<Spinner />}><C /></Suspense> }
 
 function Protected() {
   const user = useAuthStore((s) => s.user)

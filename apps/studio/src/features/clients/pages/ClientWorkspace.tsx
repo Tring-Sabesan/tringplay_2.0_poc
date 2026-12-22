@@ -7,7 +7,7 @@ import { configService } from '@/features/visual-builder/services/configService'
 import { buildInitialConfig, normalizeConfig } from '@/features/visual-builder/data/defaultConfig'
 import { versionService } from '@/features/version-history/services/versionService'
 import { CLIENT_MODULES } from '@/constants/navigation'
-import { Skeleton } from '@/components/ui/skeleton'
+import { Spinner } from '@/components/ui/spinner'
 import { ErrorBoundary } from '@/components/common/ErrorBoundary'
 import { clientService } from '../services/clientService'
 
@@ -36,6 +36,6 @@ export default function ClientWorkspace() {
   }, [client, loadedId])
 
   if (!isLoading && !client) return <Navigate to="/clients" replace />
-  if (!client || loadedId !== clientId) return <div className="space-y-4 p-8"><Skeleton className="h-8 w-64" /><Skeleton className="h-40 w-full max-w-4xl" /><Skeleton className="h-40 w-full max-w-4xl" /></div>
+  if (!client || loadedId !== clientId) return <Spinner />
   return <ErrorBoundary><div key={moduleKey} className="h-full animate-fade-in"><Outlet /></div></ErrorBoundary>
 }

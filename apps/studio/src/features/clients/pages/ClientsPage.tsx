@@ -12,7 +12,7 @@ import { EmptyState } from '@/components/ui/empty-state'
 import { SearchInput } from '@/components/ui/input'
 import { Segmented } from '@/components/ui/segmented'
 import { Select } from '@/components/ui/select'
-import { Skeleton } from '@/components/ui/skeleton'
+import { Spinner } from '@/components/ui/spinner'
 import { Table, THead, Th, Tr, Td } from '@/components/ui/table'
 import { timeAgo } from '@/lib/utils'
 import { clientService } from '../services/clientService'
@@ -52,7 +52,7 @@ export default function ClientsPage() {
         <span className="ml-auto text-[13px] text-faint">{rows.length} results</span>
       </div>
       <div>
-        {isLoading ? <div className="space-y-2">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-10" />)}</div>
+        {isLoading ? <Spinner />
         : visible.length === 0 ? <EmptyState icon={Users} title="No clients found" description="Adjust filters or onboard a new client." />
         : <div className="overflow-x-auto"><Table>
           <THead><tr>{th('Client', 'name')}{th('Category')}{th('Providers')}{th('Status')}{th('Version')}{th('Updated', 'updatedAt')}<Th /></tr></THead>

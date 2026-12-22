@@ -118,7 +118,9 @@ export function PreviewFrame({
             style={{ width: virtualW, height: virtualH, transform: `scale(${scale})` }}
           />
         ) : (
-          <div className="size-full animate-pulse bg-zinc-900" />
+          <div role="status" aria-label="Loading preview" className="grid size-full place-items-center bg-zinc-900">
+            <div className="size-6 animate-spin rounded-full border-2 border-zinc-700 border-t-zinc-200" />
+          </div>
         )}
       </div>
     </div>

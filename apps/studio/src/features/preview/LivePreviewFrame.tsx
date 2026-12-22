@@ -1,3 +1,4 @@
+import { Spinner } from '@/components/ui/spinner'
 import { FitFrame } from './FitFrame'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Plug } from 'lucide-react'
@@ -37,7 +38,7 @@ export function LivePreviewFrame({ config, page, width, reloadKey }: { config: C
     <FitFrame width={width} className="relative overflow-hidden rounded-xl bg-surface shadow-pop">
       <iframe key={reloadKey} ref={ref} src={src} title="Live preview" onLoad={() => { setLoaded(true); send() }} className={cn('size-full border-0 bg-white transition-opacity duration-300', loaded ? 'opacity-100' : 'opacity-0')} />
       <div aria-hidden={loaded} className={cn('pointer-events-none absolute inset-0 grid place-items-center bg-surface transition-opacity duration-300', loaded ? 'opacity-0' : 'opacity-100')}>
-        <div className="w-2/3 max-w-sm space-y-3"><div className="skeleton h-3 w-24" /><div className="skeleton h-32 w-full" /><div className="skeleton h-3 w-2/3" /><div className="skeleton h-3 w-1/2" /><p className="pt-1 text-center text-xs text-muted">Loading live preview…</p></div>
+        <Spinner />
       </div>
     </FitFrame>
   )

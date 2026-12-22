@@ -4,7 +4,7 @@ import { useParams } from 'react-router-dom'
 import { PageBody } from '@/components/common/PageBody'
 import { Badge } from '@/components/ui/badge'
 import { EmptyState } from '@/components/ui/empty-state'
-import { Skeleton } from '@/components/ui/skeleton'
+import { Spinner } from '@/components/ui/spinner'
 import { cn, fmtDateTime, timeAgo } from '@/lib/utils'
 import { versionService } from '../services/versionService'
 
@@ -15,7 +15,7 @@ export default function PublishHistoryPage() {
   const desc = (n: string) => versions.find((v) => v.number === n)?.description
   return (
     <PageBody title="Publishing" description="Each publish makes a version available to live apps. Apps fetch the newest published configuration the next time they launch.">
-      {isLoading ? <div className="space-y-2">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-14" />)}</div> : data.length === 0 ? (
+      {isLoading ? <Spinner /> : data.length === 0 ? (
         <EmptyState icon={Rocket} title="Nothing published yet" description="Save a version, then press Publish." />
       ) : (
         <section>

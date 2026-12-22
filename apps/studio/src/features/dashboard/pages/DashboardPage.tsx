@@ -9,7 +9,7 @@ import { PageBody, Panel, SectionLabel } from '@/components/common/PageBody'
 import { ClientAvatar, ConfigStateBadge } from '@/components/common/StatusBadge'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
-import { Skeleton } from '@/components/ui/skeleton'
+import { Spinner } from '@/components/ui/spinner'
 import { timeAgo } from '@/lib/utils'
 
 export default function DashboardPage() {
@@ -22,12 +22,7 @@ export default function DashboardPage() {
   ]
   const actionBar = actions.map(({ to, label, icon: I, primary }) => <Button key={label} asChild variant={primary ? 'primary' : 'secondary'}><Link to={to}><I />{label}</Link></Button>)
 
-  if (isLoading || !clients) return (
-    <PageBody wide title="Dashboard" description="All clients at a glance.">
-      <Skeleton className="h-20" />
-      <div className="grid gap-6 lg:grid-cols-3"><Skeleton className="h-72 lg:col-span-2" /><Skeleton className="h-72" /></div>
-    </PageBody>
-  )
+  if (isLoading || !clients) return <Spinner />
   if (clients.length === 0) return (
     <PageBody wide title="Dashboard" description="All clients at a glance.">
       <Panel><EmptyState icon={Users} title="No clients yet" description="Onboard your first client to start configuring its app." action={<Button asChild variant="primary"><Link to="/clients/new"><Plus />Onboard client</Link></Button>} /></Panel>

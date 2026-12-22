@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { confirmDialog } from '@/components/ui/confirm'
 import { EmptyState } from '@/components/ui/empty-state'
-import { Skeleton } from '@/components/ui/skeleton'
+import { Spinner } from '@/components/ui/spinner'
 import { Tooltip } from '@/components/ui/tooltip'
 import { clientService } from '@/features/clients/services/clientService'
 import { useBuilderStore } from '@/features/visual-builder/store/builderStore'
@@ -88,7 +88,7 @@ export default function VersionsPage() {
         <Stat label="Total versions" value={String(versions.length)} sub="Rollbacks add, never delete" />
       </div>
 
-      {isLoading ? <div className="space-y-2">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-16" />)}</div> : versions.length === 0 ? (
+      {isLoading ? <Spinner /> : versions.length === 0 ? (
         <EmptyState icon={History} title="No versions yet" description="Save your configuration to create the first version." />
       ) : (
         <section>
