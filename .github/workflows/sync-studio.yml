@@ -6,7 +6,8 @@ name: Sync Studio
 
 on:
   push:
-    branches: [main]
+    # Every branch, for testing: any push that touches these paths syncs. Narrow to [main] once it is proven.
+    branches: ["**"]
     paths:
       - "packages/**"
       - "apps/web/src/showcase/**"
