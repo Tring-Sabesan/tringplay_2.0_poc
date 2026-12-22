@@ -44,10 +44,11 @@ export function Header({
   const pathname = usePathname();
   return (
     <header
-      style={{ viewTransitionName: "site-header" }}
-      className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur-md header-tabs:border-transparent header-tabs:bg-background/95 header-pills:border-transparent header-pills:bg-linear-to-b header-pills:from-background header-pills:to-background/70 header-bold:border-border header-bold:bg-background header-bold:backdrop-blur-none header-floating:border-transparent header-floating:bg-transparent header-floating:px-[clamp(12px,3vw,44px)] header-floating:pt-3 header-floating:backdrop-blur-none"
+      // A view-transition-name makes the header a "backdrop root": backdrop-filter inside it only
+      // sees the header's own contents, so the floating bar (which blurs the page behind it) drops it.
+      className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur-md [view-transition-name:site-header] header-tabs:border-transparent header-tabs:bg-background/95 header-pills:border-transparent header-pills:bg-linear-to-b header-pills:from-background header-pills:to-background/70 header-bold:border-border header-bold:bg-background header-bold:backdrop-blur-none header-floating:border-transparent header-floating:bg-transparent header-floating:px-[clamp(12px,3vw,44px)] header-floating:pt-3 header-floating:backdrop-blur-none header-floating:[view-transition-name:none]"
     >
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-8 px-[clamp(16px,3vw,44px)] header-tabs:gap-5 xl:header-tabs:gap-8 header-bold:h-16 max-xl:header-bold:gap-4 header-floating:max-w-[1180px] header-floating:gap-4 header-floating:rounded-full header-floating:border header-floating:border-border header-floating:bg-card/80 header-floating:px-5 header-floating:backdrop-blur-md max-sm:header-floating:gap-2 max-sm:header-floating:px-3">
+      <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-8 px-[clamp(16px,3vw,44px)] header-tabs:gap-5 xl:header-tabs:gap-8 header-bold:h-16 max-xl:header-bold:gap-4 header-floating:max-w-[1180px] header-floating:gap-4 header-floating:rounded-full header-floating:border header-floating:border-border header-floating:bg-card/40 header-floating:px-5 header-floating:backdrop-blur-xl header-floating:backdrop-saturate-150 max-sm:header-floating:gap-2 max-sm:header-floating:px-3">
         <Link
           href="/home"
           aria-label={logo ? brandName : undefined}

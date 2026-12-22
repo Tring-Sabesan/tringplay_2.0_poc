@@ -6,13 +6,14 @@ import { createProvider } from "@tringplay/core";
 import { useSettingsStore } from "@tringplay/hooks";
 import { NotImplementedError } from "@tringplay/utilities";
 import { RotateCw } from "lucide-react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 import { Spinner } from "@tringplay/components/common";
 import type { ContentDetail, PlaybackSource } from "@tringplay/types";
 
+import { AudioPlayer } from "./audio-player";
 import { getQueryClient } from "./query-client";
+import { VideoPlayer } from "./video-player";
 
 async function fetchPlayback(content: ContentDetail): Promise<PlaybackSource> {
   const provider = await createProvider("media");
@@ -83,43 +84,26 @@ function Stage({
 
   if (source.type === "audio") {
     return (
-      <div className="grid size-full place-items-center p-6">
-        <div className="grid w-full max-w-md justify-items-center gap-6">
-          <div className="relative aspect-square w-full max-w-72 overflow-hidden rounded-xl bg-white/5 shadow-2xl">
-            <Image
-              src={content.image ?? PLACEHOLDER_IMAGE}
-              alt=""
-              fill
-              sizes="288px"
-              className="object-cover"
-            />
-          </div>
-          <audio
-            controls
-            autoPlay={autoplay}
-            src={source.url}
-            onEnded={onEnded}
-            className="w-full"
-            aria-label={`Play ${content.title}`}
-          />
-        </div>
-      </div>
+      <AudioPlayer
+        src={source.url}
+        title={content.title}
+        subtitle={content.kind === "podcast" ? content.show : content.category}
+        image={content.image ?? PLACEHOLDER_IMAGE}
+        autoplay={autoplay}
+        onEnded={onEnded}
+      />
     );
   }
 
   return (
-    <Frame>
-      <video
-        controls
-        playsInline
-        autoPlay={autoplay}
-        poster={content.image ?? PLACEHOLDER_IMAGE}
-        src={source.url}
-        onEnded={onEnded}
-        className="size-full bg-black object-contain"
-        aria-label={`Play ${content.title}`}
-      />
-    </Frame>
+    <VideoPlayer
+      src={source.url}
+      title={content.title}
+      poster={content.image ?? PLACEHOLDER_IMAGE}
+      autoplay={autoplay}
+      live={source.live}
+      onEnded={onEnded}
+    />
   );
 }
 
