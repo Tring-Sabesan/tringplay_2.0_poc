@@ -26,7 +26,8 @@
     "validate:config": "tsx scripts/validate-config.ts",
     "generate:client": "tsx scripts/generate-client.ts",
     "generate:registries": "tsx scripts/generate-registries.ts",
-    "analyze:bundle": "tsx scripts/analyze-bundle.ts"
+    "analyze:bundle": "tsx scripts/analyze-bundle.ts",
+    "sync:studio": "tsx scripts/sync-studio.ts"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",

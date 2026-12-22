@@ -1,14 +1,14 @@
 import { THEME_FONTS } from "@tringplay/constants";
 
+import type { ClientConfig } from "@tringplay/schemas";
+
 import { buildGroups, themeName } from "./constants";
-import { loadShowcaseClients } from "./load-clients";
 import { ShowcaseApp } from "./showcase-app";
 
 import type { ClientSummary, ThemeOption } from "./types";
 
-/** Reads every sample client from disk and hands plain data to the interactive page. */
-export function ShowcasePage() {
-  const clients = loadShowcaseClients();
+/** Hands every sample client, as plain data, to the interactive page. */
+export function ShowcasePage({ clients }: Readonly<{ clients: ClientConfig[] }>) {
   const names = new Map(clients.map((c) => [c.client.id, c.client.brand.name]));
   const clientName = (id: string) => names.get(id) ?? id;
 

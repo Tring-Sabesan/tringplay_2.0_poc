@@ -26,7 +26,6 @@ import { notFound } from "next/navigation";
 import type { ClientConfig, SectionConfig, SectionOf } from "@tringplay/schemas";
 
 import { UI_KIND } from "./constants";
-import { loadShowcaseClients } from "./load-clients";
 import { PreviewBoot } from "./preview-boot";
 
 import type { PreviewKind } from "./types";
@@ -217,8 +216,16 @@ function Content({
 }
 
 /** One variant, rendered by the real components, inside the normal app shell. */
-export function PreviewPage({ kind, variant }: Readonly<{ kind: PreviewKind; variant: string }>) {
-  const clients = loadShowcaseClients();
+export function PreviewPage({
+  kind,
+  variant,
+  clients,
+}: Readonly<{
+  kind: PreviewKind;
+  variant: string;
+  /** Every sample client, parsed with the production schema (the host decides where they come from). */
+  clients: ClientConfig[];
+}>) {
   const base = clients.find((c) => c.client.id === "client-a") ?? clients[0];
   if (!base) notFound();
 

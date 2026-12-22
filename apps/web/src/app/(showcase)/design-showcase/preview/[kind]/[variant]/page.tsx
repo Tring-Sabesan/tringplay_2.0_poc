@@ -20,8 +20,13 @@ export default async function PreviewRoute({ params }: Readonly<{ params: Params
   // Read the params first in every environment, like the other dynamic routes, so the shell can build.
   const { kind, variant } = await params;
   if (process.env.NODE_ENV !== "production") {
-    const { PreviewPage } = await import("@/showcase/preview-page");
-    return <PreviewPage kind={kind as PreviewKind} variant={variant} />;
+    const [{ PreviewPage }, { loadShowcaseClients }] = await Promise.all([
+      import("@/showcase/preview-page"),
+      import("@/showcase/load-clients"),
+    ]);
+    return (
+      <PreviewPage kind={kind as PreviewKind} variant={variant} clients={loadShowcaseClients()} />
+    );
   }
   notFound();
 }

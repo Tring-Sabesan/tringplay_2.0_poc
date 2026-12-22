@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@tringplay/utilities";
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 
 import {
   MESSAGE_HEIGHT,
@@ -12,9 +12,15 @@ import {
   type WidthPreset,
 } from "./types";
 
-function previewSrc(spec: PreviewSpec, s: ShowcaseSettings): string {
-  const q = new URLSearchParams({ theme: s.theme, font: s.font, radius: s.radius });
-  return `/design-showcase/preview/${spec.kind}/${spec.variant}?${q.toString()}`;
+/** Where a preview lives. The web app serves it at /design-showcase/preview/<kind>/<variant>; a host that embeds the showcase (TringPlay Studio) provides its own. */
+export type PreviewUrl = (spec: PreviewSpec, query: string) => string;
+
+export const PreviewUrlContext = createContext<PreviewUrl>(
+  (spec, query) => `/design-showcase/preview/${spec.kind}/${spec.variant}?${query}`,
+);
+
+function queryOf(s: ShowcaseSettings): string {
+  return new URLSearchParams({ theme: s.theme, font: s.font, radius: s.radius }).toString();
 }
 
 /**
@@ -40,7 +46,8 @@ export function PreviewFrame({
   const [near, setNear] = useState(false);
   const [autoHeight, setAutoHeight] = useState(spec.height);
   // The address is fixed when the frame first loads; later changes arrive as messages, with no reload.
-  const [src] = useState(() => previewSrc(spec, settings));
+  const previewUrl = useContext(PreviewUrlContext);
+  const [src] = useState(() => previewUrl(spec, queryOf(settings)));
   const latest = useRef(settings);
   useEffect(() => {
     latest.current = settings;
