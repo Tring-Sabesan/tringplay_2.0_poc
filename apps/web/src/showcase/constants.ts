@@ -126,7 +126,7 @@ const DEFS: GroupDef[] = [
     title: "Header",
     label: "Header",
     blurb:
-      "The real Header component, four looks. The first nav item is marked active so the active style is visible.",
+      "The real Header component in every look. The first nav item is marked active so the active style is visible.",
     config: "template.json → components.header",
     cols: 2,
     stacked: true,
@@ -231,7 +231,7 @@ const DEFS: GroupDef[] = [
     title: "Hero layouts",
     label: "Hero layout",
     blurb:
-      "The Hero component with the same slides, four layouts. Arrows, dots and swipe all work.",
+      "The Hero component with the same slides in every layout. Arrows, dots and swipe all work.",
     config: "client.json → hero.layout",
     cols: 2,
     stacked: false,

@@ -50,3 +50,6 @@ config/generated/*
 
 # Local notes
 provider-endpoints.local.md
+
+# Studio build output
+apps/studio/dist

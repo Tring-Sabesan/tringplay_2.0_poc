@@ -88,3 +88,44 @@ export const PRESET_WIDTH: Record<Exclude<WidthPreset, "fluid">, number> = {
 
 export const MESSAGE_SETTINGS = "showcase-settings";
 export const MESSAGE_HEIGHT = "showcase-height";
+
+/** One component the Studio visual builder placed on the home page. */
+export type ComposeBlock = {
+  id: string;
+  /** A `SECTION_COMPONENTS` value. */
+  component: string;
+  /** Hero layout, section display, or ad style (`banner` | `card` | `solid`). */
+  variant: string;
+  title: string;
+  visible: boolean;
+  /** Keyword overrides for this block only (`data-ui-*` on its wrapper). */
+  card?: string;
+  rail?: string;
+  heading?: string;
+  top10?: string;
+  /** Id of the content section (in the sample client's content.json) this component shows; unset picks one by order. */
+  source?: string;
+};
+
+/**
+ * What the visual builder sends to the compose preview (`/preview.html?kind=compose`) with postMessage.
+ * The preview renders it with the real components and sample content from `content`.
+ */
+export type ComposeLayout = {
+  /** The sample client whose posters, titles and sections fill the components. */
+  content: string;
+  /** Colours as theme.json names them, plus the radius (a CSS length). */
+  colors: Record<string, string>;
+  radius: string;
+  page: "home" | "details";
+  header: { look: string; logoText: string; nav: string[] };
+  blocks: ComposeBlock[];
+  footer: { visible: boolean; look: string };
+  background: string;
+  detailsLayout: string;
+  selectedId?: string;
+};
+
+export const MESSAGE_COMPOSE = "tp-compose";
+export const MESSAGE_COMPOSE_READY = "tp-compose-ready";
+export const MESSAGE_COMPOSE_SELECT = "tp-compose-select";
