@@ -1,9 +1,0 @@
-/* The web app's stylesheet (Tailwind + the design tokens and per-component looks), plus the fonts the web app loads with next/font. */
-@import '../../web/src/app/globals.css';
-@source '../../web/src/showcase';
-
-:root {
-  --font-jakarta: 'Plus Jakarta Sans';
-  --font-nunito: 'Nunito';
-  --font-fredoka: 'Fredoka';
-}

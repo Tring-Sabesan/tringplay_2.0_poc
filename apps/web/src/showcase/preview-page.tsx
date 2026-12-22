@@ -184,38 +184,17 @@ function Content({
         </>
       );
     case "client": {
-      // `client-a` is the home page; `client-a:video` / `:live` / `:podcast` is that client's details page.
-      const [clientId, page = "home"] = variant.split(":");
-      const target = clients.find((c) => c.client.id === clientId);
+      const target = clients.find((c) => c.client.id === variant);
       if (!target) notFound();
       const { client } = target;
-      const header = (
-        <Header
-          brandName={client.brand.name}
-          logo={client.brand.logo}
-          nav={previewNav(target, path)}
-          userInitials={client.user.initials}
-        />
-      );
-      if (page !== "home") {
-        const catalog = getContentCatalog(target);
-        const content = catalog.find((c) => c.kind === page);
-        if (!content) notFound();
-        return (
-          <>
-            {header}
-            <ContentDetails
-              content={content}
-              related={getRelatedContent(catalog, content)}
-              view={getDetailsView(target, content.kind)}
-            />
-            <Footer client={client} />
-          </>
-        );
-      }
       return (
         <>
-          {header}
+          <Header
+            brandName={client.brand.name}
+            logo={client.brand.logo}
+            nav={previewNav(target, path)}
+            userInitials={client.user.initials}
+          />
           <Hero hero={client.hero} />
           {getVisibleSections(target).map((section, i) => (
             <SectionRenderer
@@ -251,12 +230,11 @@ export function PreviewPage({
   if (!base) notFound();
 
   const uiKey = UI_KIND[kind];
-  const clientId = kind === "client" ? variant.split(":")[0] : undefined;
-  const ownClient = clientId ? clients.find((c) => c.client.id === clientId) : undefined;
+  const ownClient = kind === "client" ? clients.find((c) => c.client.id === variant) : undefined;
   const attrs = ownClient
     ? uiAttrs(ownClient.client.ui)
     : uiAttrs(uiKey ? { [uiKey]: variant } : {});
-  const lockedTheme = kind === "client" ? clientId : kind === "theme" ? variant : undefined;
+  const lockedTheme = kind === "client" || kind === "theme" ? variant : undefined;
   const content = <Content kind={kind} variant={variant} base={base} clients={clients} />;
   const auto = AUTO_HEIGHT.includes(kind);
 

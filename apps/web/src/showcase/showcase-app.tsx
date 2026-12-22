@@ -3,20 +3,17 @@
 import { cn } from "@tringplay/utilities";
 import {
   Check,
-  ChevronLeft,
-  ChevronRight,
   Columns2,
-  Copy,
-  LayoutGrid,
   Maximize2,
   Monitor,
+  Moon,
   Rows3,
-  Search,
   Smartphone,
+  Sun,
   Tablet,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { ComparisonTable, ThemeExtras } from "./extras";
 import { PreviewFrame } from "./preview-frame";
@@ -33,16 +30,6 @@ import type {
 const RADIUS_CHOICES = ["theme", "0rem", "0.25rem", "0.5rem", "0.75rem", "1rem", "1.5rem"];
 const MAX_COMPARE = 3;
 
-/** How the sidebar groups the categories. A group not listed here falls under "More". */
-const NAV: { title: string; ids: string[] }[] = [
-  {
-    title: "Components",
-    ids: ["header", "cards", "rails", "headings", "top10", "footer", "hero-look", "background"],
-  },
-  { title: "Layouts", ids: ["hero-layouts", "details-layouts"] },
-  { title: "Brands", ids: ["themes", "clients"] },
-];
-
 const PRESETS: { id: WidthPreset; label: string; icon: typeof Monitor }[] = [
   { id: "fluid", label: "Desktop", icon: Monitor },
   { id: "tablet", label: "Tablet", icon: Tablet },
@@ -52,16 +39,8 @@ const PRESETS: { id: WidthPreset; label: string; icon: typeof Monitor }[] = [
 const GRID: Record<number, string> = {
   1: "grid-cols-1",
   2: "grid-cols-1 xl:grid-cols-2",
-  3: "grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3",
+  3: "grid-cols-1 md:grid-cols-2 2xl:grid-cols-3",
 };
-
-const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-amber-400";
-const ICON_BUTTON = cn(
-  "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-zinc-400 transition-colors hover:bg-white/10 hover:text-zinc-50 disabled:cursor-not-allowed disabled:opacity-30",
-  FOCUS,
-);
-
-const shortName = (title: string) => title.split(" – ")[1] ?? title;
 
 function Select({
   label,
@@ -75,15 +54,12 @@ function Select({
   children: React.ReactNode;
 }>) {
   return (
-    <label className="flex items-center gap-2 text-xs text-zinc-400">
+    <label className="flex items-center gap-2 text-[11px] text-zinc-500">
       {label}
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={cn(
-          "h-8 cursor-pointer rounded-lg bg-white/5 px-2 text-xs text-zinc-100 transition-colors hover:bg-white/10 [&>option]:bg-zinc-900",
-          FOCUS,
-        )}
+        className="cursor-pointer rounded-md bg-zinc-900 px-2 py-1.5 text-xs text-zinc-100 transition-colors outline-none hover:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-violet-400"
       >
         {children}
       </select>
@@ -91,64 +67,29 @@ function Select({
   );
 }
 
-function Segmented<T extends string>({
-  label,
+function PresetToggle({
   value,
-  options,
   onChange,
-}: Readonly<{
-  label: string;
-  value: T;
-  options: readonly { id: T; label: string; icon: typeof Monitor }[];
-  onChange: (v: T) => void;
-}>) {
+}: Readonly<{ value: WidthPreset; onChange: (p: WidthPreset) => void }>) {
   return (
-    <div className="flex rounded-lg bg-white/5 p-0.5" role="group" aria-label={label}>
-      {options.map(({ id, label: text, icon: Icon }) => (
+    <div className="flex rounded-md bg-zinc-900 p-0.5" role="group" aria-label="Preview width">
+      {PRESETS.map(({ id, label, icon: Icon }) => (
         <button
           key={id}
           type="button"
           onClick={() => onChange(id)}
           aria-pressed={value === id}
-          aria-label={text}
-          title={text}
+          title={label}
           className={cn(
-            "flex h-7 w-9 cursor-pointer items-center justify-center rounded-md transition-colors",
-            value === id ? "bg-white/15 text-zinc-50" : "text-zinc-500 hover:text-zinc-200",
-            FOCUS,
+            "flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1.5 text-xs transition-colors",
+            value === id ? "bg-zinc-700 text-zinc-50" : "text-zinc-500 hover:text-zinc-200",
           )}
         >
           <Icon className="size-3.5" />
+          <span className="max-lg:hidden">{label}</span>
         </button>
       ))}
     </div>
-  );
-}
-
-function CopyKeyword({ keyword }: Readonly<{ keyword: string }>) {
-  const [copied, setCopied] = useState(false);
-  useEffect(() => {
-    if (!copied) return;
-    const t = setTimeout(() => setCopied(false), 1500);
-    return () => clearTimeout(t);
-  }, [copied]);
-  return (
-    <button
-      type="button"
-      onClick={() => void navigator.clipboard.writeText(keyword).then(() => setCopied(true))}
-      title="Copy"
-      className={cn(
-        "flex max-w-full cursor-pointer items-center gap-1.5 rounded-md bg-white/5 px-2 py-1 font-mono text-[11px] text-zinc-400 transition-colors hover:bg-white/10 hover:text-zinc-100",
-        FOCUS,
-      )}
-    >
-      <span className="truncate">{keyword}</span>
-      {copied ? (
-        <Check className="size-3 shrink-0 text-emerald-400" />
-      ) : (
-        <Copy className="size-3 shrink-0" />
-      )}
-    </button>
   );
 }
 
@@ -170,30 +111,24 @@ function Tile({
   onCompare: () => void;
 }>) {
   return (
-    <article
-      className={cn(
-        "flex min-w-0 flex-col overflow-hidden rounded-2xl bg-white/[0.03] ring-1 transition-shadow",
-        compared ? "ring-amber-400/70" : "ring-white/10 hover:ring-white/25",
-      )}
-    >
-      <div className="bg-black">
-        <PreviewFrame spec={spec} settings={settings} preset={preset} />
-      </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <div className="flex items-center gap-2">
-          <h3 className="mr-auto truncate text-[15px] font-semibold text-zinc-50">
-            {shortName(spec.title)}
-          </h3>
+    <article className="group/tile min-w-0">
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h3 className="text-sm font-semibold tracking-tight text-zinc-50">{spec.title}</h3>
+          <code className="text-[11px] text-violet-300/80">{spec.keyword}</code>
+        </div>
+        <div className="flex shrink-0 gap-1 opacity-70 transition-opacity group-hover/tile:opacity-100">
           <button
             type="button"
             onClick={onCompare}
             disabled={!compared && compareFull}
             aria-pressed={compared}
-            aria-label={compared ? "Remove from compare" : "Add to compare"}
             title={compared ? "Remove from compare" : "Add to compare"}
             className={cn(
-              ICON_BUTTON,
-              compared && "bg-amber-400 text-zinc-950 hover:bg-amber-300 hover:text-zinc-950",
+              "flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors disabled:cursor-not-allowed disabled:opacity-30",
+              compared
+                ? "bg-violet-400 text-zinc-950"
+                : "bg-zinc-900 text-zinc-400 hover:text-zinc-100",
             )}
           >
             {compared ? <Check className="size-4" /> : <Columns2 className="size-4" />}
@@ -201,17 +136,16 @@ function Tile({
           <button
             type="button"
             onClick={onExpand}
-            aria-label="Open full screen"
-            title="Open full screen"
-            className={ICON_BUTTON}
+            title="Expand"
+            className="flex size-8 cursor-pointer items-center justify-center rounded-md bg-zinc-900 text-zinc-400 transition-colors hover:text-zinc-100"
           >
             <Maximize2 className="size-4" />
           </button>
         </div>
-        <p className="text-[13px] leading-relaxed text-zinc-400">{spec.description}</p>
-        <div className="mt-auto flex pt-1">
-          <CopyKeyword keyword={spec.keyword} />
-        </div>
+      </div>
+      <p className="mb-3 min-h-8 text-xs leading-relaxed text-zinc-500">{spec.description}</p>
+      <div className="overflow-hidden rounded-xl bg-black shadow-2xl ring-1 shadow-black/50 ring-white/5 transition-shadow group-hover/tile:ring-white/10">
+        <PreviewFrame spec={spec} settings={settings} preset={preset} />
       </div>
     </article>
   );
@@ -223,22 +157,15 @@ function Overlay({
   preset,
   onPreset,
   onClose,
-  onStep,
 }: Readonly<{
   specs: PreviewSpec[];
   settings: ShowcaseSettings;
   preset: WidthPreset;
   onPreset: (p: WidthPreset) => void;
   onClose: () => void;
-  /** Move to the previous or next preview of the category; only for a single preview. */
-  onStep?: (by: 1 | -1) => void;
 }>) {
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft") onStep?.(-1);
-      if (e.key === "ArrowRight") onStep?.(1);
-    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -246,7 +173,7 @@ function Overlay({
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
     };
-  }, [onClose, onStep]);
+  }, [onClose]);
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-zinc-950" role="dialog" aria-modal="true">
@@ -255,35 +182,12 @@ function Overlay({
           {specs.length > 1 ? `Comparing ${specs.length} previews` : specs[0]?.title}
         </h2>
         <div className="ml-auto flex items-center gap-3">
-          {onStep && (
-            <div className="flex">
-              <button
-                type="button"
-                onClick={() => onStep(-1)}
-                aria-label="Previous"
-                title="Previous (←)"
-                className={ICON_BUTTON}
-              >
-                <ChevronLeft className="size-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onStep(1)}
-                aria-label="Next"
-                title="Next (→)"
-                className={ICON_BUTTON}
-              >
-                <ChevronRight className="size-4" />
-              </button>
-            </div>
-          )}
-          <Segmented label="Preview width" value={preset} options={PRESETS} onChange={onPreset} />
+          <PresetToggle value={preset} onChange={onPreset} />
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
             title="Close (Esc)"
-            className={ICON_BUTTON}
+            className="flex size-8 cursor-pointer items-center justify-center rounded-md bg-zinc-900 text-zinc-400 transition-colors hover:text-zinc-100"
           >
             <X className="size-4" />
           </button>
@@ -297,10 +201,9 @@ function Overlay({
           <div key={spec.id} className="flex min-h-0 min-w-0 flex-col">
             <div className="mb-2 flex items-baseline gap-2">
               <span className="text-xs font-semibold text-zinc-200">{spec.title}</span>
-              <code className="text-[11px] text-amber-300/80">{spec.keyword}</code>
+              <code className="text-[11px] text-violet-300/80">{spec.keyword}</code>
             </div>
             <div
-              key={spec.id}
               className={cn(
                 "min-h-0 flex-1 overflow-hidden rounded-xl bg-black ring-1 ring-white/5",
                 spec.auto && "flex items-start",
@@ -338,28 +241,25 @@ export function ShowcaseApp({
   const [expanded, setExpanded] = useState<PreviewSpec[] | null>(null);
   const [compare, setCompare] = useState<PreviewSpec[]>([]);
   const [active, setActive] = useState(groups[0]?.id ?? "");
-  const [query, setQuery] = useState("");
-  const scroller = useRef<HTMLElement>(null);
 
   const total = useMemo(() => groups.reduce((n, g) => n + g.specs.length, 0), [groups]);
-  const group = groups.find((g) => g.id === active) ?? groups[0];
 
-  // The open category is kept in the address, so a reload or a shared link lands on it.
   useEffect(() => {
-    const read = () => {
-      const id = window.location.hash.slice(1);
-      if (groups.some((g) => g.id === id)) setActive(id);
-    };
-    read();
-    window.addEventListener("hashchange", read);
-    return () => window.removeEventListener("hashchange", read);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+      },
+      { rootMargin: "-35% 0px -60% 0px" },
+    );
+    for (const g of groups) {
+      const el = document.getElementById(g.id);
+      if (el) io.observe(el);
+    }
+    return () => io.disconnect();
   }, [groups]);
 
-  const open = (id: string) => {
-    setActive(id);
-    window.history.replaceState(window.history.state, "", `#${id}`);
-    scroller.current?.scrollTo({ top: 0 });
-  };
+  const goTo = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   const toggleCompare = (spec: PreviewSpec) =>
     setCompare((list) =>
@@ -370,197 +270,190 @@ export function ShowcaseApp({
           : list,
     );
 
-  if (!group) return null;
-
-  const matches = (g: PreviewGroup) => {
-    const q = query.trim().toLowerCase();
-    return !q || [g.title, ...g.specs.map((s) => s.title)].some((t) => t.toLowerCase().includes(q));
-  };
-  const listed = new Set(NAV.flatMap((n) => n.ids));
-  const nav = [
-    ...NAV.map((n) => ({
-      title: n.title,
-      items: n.ids.flatMap((id) => groups.filter((g) => g.id === id && matches(g))),
-    })),
-    { title: "More", items: groups.filter((g) => !listed.has(g.id) && matches(g)) },
-  ].filter((n) => n.items.length > 0);
-
-  const isStacked = stacked[group.id] ?? false;
-  const locked = group.specs.length > 0 && group.specs.every((s) => s.lockTheme);
-  const step =
-    expanded?.length === 1
-      ? (by: 1 | -1) =>
-          setExpanded((current) => {
-            const i = group.specs.findIndex((s) => s.id === current?.[0]?.id);
-            const next = group.specs[(i + by + group.specs.length) % group.specs.length];
-            return next ? [next] : current;
-          })
-      : undefined;
+  const themeLocked = (spec: PreviewSpec) => spec.lockTheme;
 
   return (
-    <div className="flex h-dvh flex-col bg-zinc-950 text-zinc-100 antialiased selection:bg-amber-400/30 md:flex-row">
-      <aside className="flex shrink-0 flex-col gap-3 border-white/10 max-md:border-b md:w-56 md:border-r">
-        <div className="px-4 pt-4">
-          <p className="text-sm font-semibold tracking-tight">Design showcase</p>
-          <p className="text-xs text-zinc-500">{total} live previews</p>
+    <div className="min-h-dvh scroll-smooth bg-zinc-950 text-zinc-100 antialiased selection:bg-violet-400/30">
+      <header className="sticky top-0 z-40 bg-zinc-950/85 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-[1760px] flex-wrap items-center gap-x-6 gap-y-3 px-6 py-3">
+          <div className="mr-auto">
+            <p className="text-sm font-semibold tracking-tight">TringPlay 2.0</p>
+            <p className="text-[11px] text-zinc-500">Design showcase</p>
+          </div>
+          <Select
+            label="Theme"
+            value={settings.theme}
+            onChange={(theme) => setSettings((s) => ({ ...s, theme }))}
+          >
+            {themes.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.label}
+              </option>
+            ))}
+          </Select>
+          <Select
+            label="Font"
+            value={settings.font}
+            onChange={(font) =>
+              setSettings((s) => ({ ...s, font: font as ShowcaseSettings["font"] }))
+            }
+          >
+            <option value="theme">Theme default</option>
+            {fonts.map((f) => (
+              <option key={f} value={f}>
+                {f}
+              </option>
+            ))}
+          </Select>
+          <Select
+            label="Radius"
+            value={settings.radius}
+            onChange={(radius) => setSettings((s) => ({ ...s, radius }))}
+          >
+            {RADIUS_CHOICES.map((r) => (
+              <option key={r} value={r}>
+                {r === "theme" ? "Theme default" : r}
+              </option>
+            ))}
+          </Select>
+          <PresetToggle value={preset} onChange={setPreset} />
+          <div
+            className="flex rounded-md bg-zinc-900 p-0.5"
+            role="group"
+            aria-label="Colour scheme"
+          >
+            <button
+              type="button"
+              aria-pressed
+              className="flex cursor-default items-center gap-1.5 rounded bg-zinc-700 px-2.5 py-1.5 text-xs text-zinc-50"
+            >
+              <Moon className="size-3.5" />
+              Dark
+            </button>
+            <button
+              type="button"
+              disabled
+              title="Not supported: the design tokens define one dark palette and no light one."
+              className="flex cursor-not-allowed items-center gap-1.5 rounded px-2.5 py-1.5 text-xs text-zinc-600"
+            >
+              <Sun className="size-3.5" />
+              Light
+            </button>
+          </div>
         </div>
-        <label className="relative mx-3 block">
-          <Search className="pointer-events-none absolute top-2 left-2.5 size-3.5 text-zinc-500" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Find a component"
-            aria-label="Find a component"
-            className={cn(
-              "h-8 w-full rounded-lg bg-white/5 pr-2 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500",
-              FOCUS,
-            )}
-          />
-        </label>
         <nav
-          aria-label="Categories"
-          className="flex min-h-0 gap-1 px-3 pb-3 max-md:overflow-x-auto md:flex-1 md:flex-col md:gap-5 md:overflow-y-auto"
+          aria-label="Sections"
+          className="mx-auto flex max-w-[1760px] [scrollbar-width:none] gap-1 overflow-x-auto px-5 pb-2"
         >
-          {nav.length === 0 && <p className="px-2 text-xs text-zinc-500">No matches.</p>}
-          {nav.map((n) => (
-            <div key={n.title} className="flex gap-1 md:flex-col md:gap-0.5">
-              <p className="px-2 pb-1 text-[11px] font-medium text-zinc-500 max-md:hidden">
-                {n.title}
-              </p>
-              {n.items.map((g) => (
-                <button
-                  key={g.id}
-                  type="button"
-                  onClick={() => open(g.id)}
-                  aria-current={group.id === g.id ? "page" : undefined}
-                  className={cn(
-                    "flex shrink-0 cursor-pointer items-center justify-between gap-3 rounded-lg px-2.5 py-1.5 text-left text-[13px] transition-colors",
-                    group.id === g.id
-                      ? "bg-amber-400/15 font-medium text-amber-200"
-                      : "text-zinc-400 hover:bg-white/5 hover:text-zinc-100",
-                    FOCUS,
-                  )}
-                >
-                  {g.title}
-                  <span className="text-[11px] tabular-nums opacity-60">{g.specs.length}</span>
-                </button>
-              ))}
-            </div>
+          {groups.map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              onClick={() => goTo(g.id)}
+              className={cn(
+                "shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-xs transition-colors",
+                active === g.id ? "bg-zinc-100 text-zinc-950" : "text-zinc-500 hover:text-zinc-200",
+              )}
+            >
+              {g.title}
+            </button>
           ))}
         </nav>
-      </aside>
+      </header>
 
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <div className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-5 gap-y-2 border-b border-white/10 px-6 py-2.5">
-          {locked ? (
-            <p className="mr-auto text-xs text-zinc-500">
-              These previews use their own theme, font and radius.
-            </p>
-          ) : (
-            <div className="mr-auto flex flex-wrap items-center gap-x-5 gap-y-2">
-              <div className="flex items-center gap-1.5" role="group" aria-label="Theme">
-                {themes.map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => setSettings((s) => ({ ...s, theme: t.id }))}
-                    aria-pressed={settings.theme === t.id}
-                    aria-label={`Theme: ${t.label}`}
-                    title={t.label}
-                    className={cn(
-                      "size-6 cursor-pointer rounded-full ring-offset-2 ring-offset-zinc-950 transition-transform hover:scale-110",
-                      settings.theme === t.id ? "ring-2 ring-zinc-100" : "ring-1 ring-white/20",
-                      FOCUS,
-                    )}
-                    style={{
-                      background: `linear-gradient(135deg, ${t.colors.primary} 50%, ${t.colors.background} 50%)`,
-                    }}
+      <main className="mx-auto max-w-[1760px] px-6 pb-40">
+        <section className="py-20">
+          <p className="text-xs font-semibold tracking-[0.2em] text-violet-300/80 uppercase">
+            Design system
+          </p>
+          <h1 className="mt-4 max-w-3xl text-5xl font-bold tracking-tight text-balance text-zinc-50">
+            Every look TringPlay can ship, side by side.
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400">
+            {total} live previews of the real components, rendered from the same keywords and
+            schemas the clients use. Change the theme, font, radius or device width above, expand
+            any tile, or tick a few to compare them.
+          </p>
+        </section>
+
+        {groups.map((g) => {
+          const isStacked = stacked[g.id] ?? false;
+          return (
+            <section key={g.id} id={g.id} className="scroll-mt-32 py-12">
+              <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+                <div className="max-w-2xl">
+                  <p className="font-mono text-[11px] text-zinc-600">{g.config}</p>
+                  <h2 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-50">
+                    {g.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-500">{g.blurb}</p>
+                </div>
+                <div className="flex rounded-md bg-zinc-900 p-0.5" role="group" aria-label="Layout">
+                  {[
+                    { stackedValue: false, label: "Side by side", icon: Columns2 },
+                    { stackedValue: true, label: "Stacked", icon: Rows3 },
+                  ].map(({ stackedValue, label, icon: Icon }) => (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => setStacked((m) => ({ ...m, [g.id]: stackedValue }))}
+                      aria-pressed={isStacked === stackedValue}
+                      className={cn(
+                        "flex cursor-pointer items-center gap-1.5 rounded px-3 py-1.5 text-xs transition-colors",
+                        isStacked === stackedValue
+                          ? "bg-zinc-700 text-zinc-50"
+                          : "text-zinc-500 hover:text-zinc-200",
+                      )}
+                    >
+                      <Icon className="size-3.5" />
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {g.id === "themes" && <ThemeExtras themes={themes} fonts={fonts} />}
+              {g.id === "clients" && <ComparisonTable clients={clients} />}
+
+              <div className={cn("grid gap-x-8 gap-y-14", isStacked ? GRID[1] : GRID[g.cols])}>
+                {g.specs.map((spec) => (
+                  <Tile
+                    key={spec.id}
+                    spec={spec}
+                    settings={settings}
+                    preset={preset}
+                    compared={compare.some((s) => s.id === spec.id)}
+                    compareFull={compare.length >= MAX_COMPARE}
+                    onExpand={() => setExpanded([spec])}
+                    onCompare={() => toggleCompare(spec)}
                   />
                 ))}
-                <span className="ml-1.5 text-xs text-zinc-300">
-                  {themes.find((t) => t.id === settings.theme)?.label}
-                </span>
               </div>
-              <Select
-                label="Font"
-                value={settings.font}
-                onChange={(font) =>
-                  setSettings((s) => ({ ...s, font: font as ShowcaseSettings["font"] }))
-                }
-              >
-                <option value="theme">Theme default</option>
-                {fonts.map((f) => (
-                  <option key={f} value={f}>
-                    {f}
-                  </option>
-                ))}
-              </Select>
-              <Select
-                label="Radius"
-                value={settings.radius}
-                onChange={(radius) => setSettings((s) => ({ ...s, radius }))}
-              >
-                {RADIUS_CHOICES.map((r) => (
-                  <option key={r} value={r}>
-                    {r === "theme" ? "Theme default" : r}
-                  </option>
-                ))}
-              </Select>
-            </div>
-          )}
-          <Segmented label="Preview width" value={preset} options={PRESETS} onChange={setPreset} />
-          <Segmented
-            label="Arrangement"
-            value={isStacked ? "list" : "grid"}
-            options={[
-              { id: "grid", label: "Grid", icon: LayoutGrid },
-              { id: "list", label: "One per row", icon: Rows3 },
-            ]}
-            onChange={(v) => setStacked((m) => ({ ...m, [group.id]: v === "list" }))}
-          />
-        </div>
 
-        <main ref={scroller} className="min-h-0 flex-1 overflow-y-auto px-6 pt-6 pb-28">
-          <div className="mx-auto max-w-[1600px]">
-            <header className="mb-6">
-              <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">{group.title}</h1>
-              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-zinc-400">{group.blurb}</p>
-              <p className="mt-2 font-mono text-[11px] text-zinc-500">{group.config}</p>
-            </header>
-
-            {group.id === "themes" && <ThemeExtras themes={themes} fonts={fonts} />}
-            {group.id === "clients" && <ComparisonTable clients={clients} />}
-
-            <div className={cn("grid items-stretch gap-5", isStacked ? GRID[1] : GRID[group.cols])}>
-              {group.specs.map((spec) => (
-                <Tile
-                  key={spec.id}
-                  spec={spec}
-                  settings={settings}
-                  preset={preset}
-                  compared={compare.some((s) => s.id === spec.id)}
-                  compareFull={compare.length >= MAX_COMPARE}
-                  onExpand={() => setExpanded([spec])}
-                  onCompare={() => toggleCompare(spec)}
-                />
-              ))}
-            </div>
-
-            {group.unsupported.length > 0 && (
-              <div className="mt-8 rounded-xl bg-amber-400/5 p-5">
-                <p className="text-xs font-semibold text-amber-300">Unsupported: not in the code</p>
-                <ul className="mt-2 grid gap-1 text-xs text-zinc-400">
-                  {group.unsupported.map((u) => (
-                    <li key={u.keyword}>
-                      {u.title} <code className="text-zinc-500">({u.keyword})</code>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        </main>
-      </div>
+              {g.unsupported.length > 0 && (
+                <div className="mt-10 rounded-xl bg-amber-400/5 p-5">
+                  <p className="text-xs font-semibold text-amber-300">
+                    Unsupported — not in the code
+                  </p>
+                  <ul className="mt-2 grid gap-1 text-xs text-zinc-500">
+                    {g.unsupported.map((u) => (
+                      <li key={u.keyword}>
+                        {u.title} <code className="text-zinc-600">({u.keyword})</code>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {g.specs.some(themeLocked) && g.id !== "themes" && (
+                <p className="mt-6 text-[11px] text-zinc-600">
+                  These previews keep their own theme, so the theme, font and radius controls do not
+                  apply.
+                </p>
+              )}
+            </section>
+          );
+        })}
+      </main>
 
       {compare.length > 0 && (
         <div className="fixed inset-x-0 bottom-5 z-40 flex justify-center px-4">
@@ -606,7 +499,6 @@ export function ShowcaseApp({
           preset={preset}
           onPreset={setPreset}
           onClose={() => setExpanded(null)}
-          onStep={step}
         />
       )}
     </div>

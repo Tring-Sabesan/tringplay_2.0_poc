@@ -1,0 +1,44 @@
+# Keeps TringPlay Studio's vendored copy of the components (vendor/tringplay) current, so Studio never imports this repo.
+# Needs the secret STUDIO_REPO_TOKEN: a token with contents + pull-request write access to the Studio repo.
+# The Studio repo defaults to Tring-Sabesan/studio; the repository variable STUDIO_REPO ("owner/name") overrides it.
+# It opens a pull request there; nothing is pushed to the Studio repo's main branch.
+name: Sync Studio
+
+on:
+  push:
+    # Every branch, for testing: any push that touches these paths syncs. Narrow to [main] once it is proven.
+    branches: ["**"]
+    paths:
+      - "packages/**"
+      - "apps/web/src/showcase/**"
+      - "apps/web/src/app/globals.css"
+      - "apps/web/public/**"
+      - "clients/**"
+      - "scripts/sync-studio.ts"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.STUDIO_REPO || 'Tring-Sabesan/studio' }}
+          token: ${{ secrets.STUDIO_REPO_TOKEN }}
+          path: studio
+      - run: pnpm sync:studio studio
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.STUDIO_REPO_TOKEN }}
+          path: studio
+          branch: sync/tringplay
+          commit-message: "chore: sync TringPlay components"
+          title: "Sync TringPlay components"
+          body: "Automatic copy of the TringPlay 2.0 components, showcase, sample clients and assets from the web repo (see vendor/tringplay/SYNC.json for the source commit)."
