@@ -1,0 +1,1 @@
+import{H as e}from"./main-DWXNCyxF.js";import{A as t}from"./utilities-Bx1duTqb.js";var n=t(),r=({className:t,...r})=>n.jsx(`div`,{className:e(`skeleton rounded-md`,t),...r});export{r as t};

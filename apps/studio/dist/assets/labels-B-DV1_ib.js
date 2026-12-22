@@ -1,0 +1,1 @@
+import{i as e,t}from"./catalog-5Ud5BaI4.js";var n=[...e,...t],r=e=>n.find(t=>t.id===e)?.label??e;export{r as t};

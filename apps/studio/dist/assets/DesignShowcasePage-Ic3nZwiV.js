@@ -1,0 +1,1 @@
+import{A as e}from"./utilities-Bx1duTqb.js";var t=e();function n(){return t.jsx(`div`,{className:`flex h-full min-h-0 flex-col`,children:t.jsx(`iframe`,{title:`TringPlay design showcase`,src:`/showcase.html`,className:`size-full flex-1 border-0 bg-black`})})}export{n as default};
