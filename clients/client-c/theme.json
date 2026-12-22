@@ -1,0 +1,28 @@
+{
+  "colors": {
+    "background": "#0d1a52",
+    "foreground": "#fffdf5",
+    "card": "#162a78",
+    "card-foreground": "#fffdf5",
+    "secondary": "#213a9c",
+    "secondary-foreground": "#fffdf5",
+    "muted-foreground": "#b9c8fa",
+    "primary": "#ffc61a",
+    "primary-foreground": "#1b1650",
+    "destructive": "#ff5d73",
+    "destructive-foreground": "#ffffff",
+    "warning": "#ffd84d",
+    "warning-foreground": "#1b1650",
+    "border": "#3149b3",
+    "ring": "#4fd6ff",
+    "sky": "#4fd6ff",
+    "coral": "#ff6b5e",
+    "sun": "#ffc61a",
+    "mint": "#5eead4"
+  },
+  "fonts": {
+    "body": "nunito",
+    "heading": "fredoka"
+  },
+  "radius": "1.1rem"
+}

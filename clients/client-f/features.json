@@ -1,0 +1,12 @@
+{
+  "authentication": true,
+  "subscriptions": false,
+  "purchases": false,
+  "advertising": true,
+  "watchlist": true,
+  "search": true,
+  "continueWatching": true,
+  "recommendations": true,
+  "notifications": true,
+  "shorts": false
+}

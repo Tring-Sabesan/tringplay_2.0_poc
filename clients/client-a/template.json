@@ -1,0 +1,176 @@
+{
+  "components": {
+    "hero_section": {
+      "layout": "cinematic",
+      "autoplayMs": 7000
+    },
+    "buttons": {
+      "radius": "soft"
+    }
+  },
+  "sections": [
+    {
+      "id": "channels-1",
+      "type": "channels"
+    },
+    {
+      "id": "top10-1",
+      "type": "top10"
+    },
+    {
+      "id": "ad-1",
+      "type": "ad",
+      "layout": "banner",
+      "size": "md"
+    },
+    {
+      "id": "rail-1",
+      "type": "rail"
+    },
+    {
+      "id": "top10-2",
+      "type": "top10"
+    },
+    {
+      "id": "collection-1",
+      "type": "collection"
+    },
+    {
+      "id": "rail-2",
+      "type": "rail"
+    },
+    {
+      "id": "rail-3",
+      "type": "rail",
+      "display": "portrait"
+    },
+    {
+      "id": "ad-2",
+      "type": "ad",
+      "layout": "card",
+      "size": "md",
+      "imageSide": "left"
+    },
+    {
+      "id": "schedule-1",
+      "type": "schedule"
+    },
+    {
+      "id": "rail-4",
+      "type": "rail"
+    },
+    {
+      "id": "rail-5",
+      "type": "rail",
+      "display": "portrait"
+    },
+    {
+      "id": "podcast-square-1",
+      "type": "podcast-square"
+    },
+    {
+      "id": "topics-1",
+      "type": "topics"
+    }
+  ],
+  "details_page": {
+    "back": {
+      "label": "Back to home",
+      "href": "/home"
+    },
+    "video": {
+      "layout": "cinematic",
+      "blocks": [
+        {
+          "type": "info"
+        },
+        {
+          "type": "watch"
+        },
+        {
+          "type": "actions"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "facts"
+        },
+        {
+          "type": "related"
+        }
+      ]
+    },
+    "live": {
+      "layout": "cinematic",
+      "blocks": [
+        {
+          "type": "info"
+        },
+        {
+          "type": "watch"
+        },
+        {
+          "type": "actions"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "facts"
+        },
+        {
+          "type": "epg"
+        }
+      ]
+    },
+    "podcast": {
+      "layout": "cinematic",
+      "blocks": [
+        {
+          "type": "info"
+        },
+        {
+          "type": "watch"
+        },
+        {
+          "type": "actions"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "facts"
+        },
+        {
+          "type": "related"
+        }
+      ]
+    }
+  },
+  "player_page": {
+    "autoplay": false,
+    "backLabel": "Back to details",
+    "blocks": []
+  },
+  "auth": {
+    "methods": ["password", "google"]
+  },
+  "settings": {
+    "sections": ["playback", "display", "account"]
+  },
+  "variants": {
+    "compact_rail": {
+      "component": "rail"
+    },
+    "ranked_list": {
+      "component": "top10"
+    },
+    "featured_hero": {
+      "component": "hero",
+      "layout": "cinematic",
+      "height": "md"
+    }
+  },
+  "default_variant": "rail"
+}

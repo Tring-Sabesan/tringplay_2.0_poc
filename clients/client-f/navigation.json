@@ -1,0 +1,68 @@
+{
+  "items": [
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "/home",
+      "order": 1
+    },
+    {
+      "id": "top-stories",
+      "label": "Top stories",
+      "href": "/top-stories",
+      "order": 2,
+      "content": {
+        "kind": "video"
+      }
+    },
+    {
+      "id": "world",
+      "label": "World",
+      "href": "/world",
+      "order": 3,
+      "content": {
+        "category": "World"
+      }
+    },
+    {
+      "id": "business",
+      "label": "Business",
+      "href": "/business",
+      "order": 4,
+      "content": {
+        "category": "Business"
+      }
+    },
+    {
+      "id": "technology",
+      "label": "Technology",
+      "href": "/technology",
+      "order": 5,
+      "content": {
+        "category": "Technology"
+      }
+    },
+    {
+      "id": "sport",
+      "label": "Sport",
+      "href": "/sport",
+      "order": 6,
+      "content": {
+        "category": "Sport"
+      }
+    },
+    {
+      "id": "guide",
+      "label": "TV Guide",
+      "href": "/epg",
+      "order": 7
+    },
+    {
+      "id": "shorts",
+      "label": "Shorts",
+      "href": "/shorts",
+      "feature": "shorts",
+      "order": 8
+    }
+  ]
+}

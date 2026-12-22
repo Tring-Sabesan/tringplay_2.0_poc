@@ -1,0 +1,671 @@
+{
+  "id": "client-f",
+  "brand": {
+    "name": "Newsbeam",
+    "tagline": "Breaking news, live coverage and in-depth reporting. Every story, as it happens.",
+    "logo": "/clients/client-f/logo.svg"
+  },
+  "user": {
+    "initials": "AR"
+  },
+  "hero": {
+    "slides": [
+      {
+        "live": true,
+        "channel": "Newsbeam Live",
+        "title": "Newsbeam Live: Breaking News",
+        "category": "Live · Breaking",
+        "time": "Live now",
+        "summary": "Rolling coverage as the day's biggest stories develop, with reporters on location.",
+        "primary": "Watch live",
+        "href": "/details/live/newsbeam-live-breaking-news",
+        "secondary": "More details"
+      },
+      {
+        "live": false,
+        "channel": "Newsbeam Politics",
+        "title": "Parliament votes on the national climate bill",
+        "category": "Politics · Top story",
+        "time": "Featured",
+        "summary": "Lawmakers return for a final debate before the vote that could reshape energy policy for the next decade.",
+        "primary": "Watch now",
+        "href": "/details/video/parliament-votes-on-the-national-climate-bill",
+        "secondary": "More details"
+      },
+      {
+        "live": false,
+        "channel": "Newsbeam World",
+        "title": "Inside the rebuilding of a flooded river town",
+        "category": "World · Report",
+        "time": "Featured",
+        "summary": "A river town counts the cost of the floods and starts to rebuild, one street at a time.",
+        "primary": "Watch now",
+        "href": "/details/video/inside-the-rebuilding-of-a-flooded-river-town",
+        "secondary": "More details"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "channels-1",
+      "type": "channels",
+      "title": "Live news channels",
+      "live": true,
+      "items": [
+        {
+          "code": "D1",
+          "name": "Newsbeam Live",
+          "show": "Newsbeam Live: Breaking News",
+          "slot": "All day",
+          "watching": "61.4K",
+          "progress": 0.55,
+          "description": "Rolling coverage of the stories as they break, with reporters on location."
+        },
+        {
+          "code": "DW",
+          "name": "Newsbeam World",
+          "show": "World Tonight",
+          "slot": "8:00 – 9:00 PM",
+          "watching": "22.8K",
+          "progress": 0.4,
+          "description": "The day's international stories, analysed by our correspondents."
+        },
+        {
+          "code": "DB",
+          "name": "Newsbeam Business",
+          "show": "Market Close",
+          "slot": "4:30 – 5:30 PM",
+          "watching": "9.7K",
+          "progress": 0.7,
+          "description": "Closing bells, company results and what moves the markets next."
+        },
+        {
+          "code": "DS",
+          "name": "Newsbeam Sport",
+          "show": "Match Centre",
+          "slot": "7:00 – 9:30 PM",
+          "watching": "34.1K",
+          "progress": 0.3,
+          "description": "Live scores, goals and analysis from the evening's fixtures."
+        }
+      ]
+    },
+    {
+      "id": "top10-1",
+      "type": "top10",
+      "title": "Most read today",
+      "subtitle": "The stories everyone is watching",
+      "items": [
+        {
+          "type": "video",
+          "title": "Parliament votes on the national climate bill",
+          "trend": "same"
+        },
+        {
+          "type": "video",
+          "title": "Ceasefire talks resume as envoys meet in Geneva",
+          "trend": "+2"
+        },
+        {
+          "type": "video",
+          "title": "Inside the rebuilding of a flooded river town",
+          "trend": "new"
+        },
+        {
+          "type": "video",
+          "title": "Markets close higher on rate-cut hopes",
+          "trend": "+1"
+        },
+        {
+          "type": "video",
+          "title": "The race to build greener data centres",
+          "trend": "-1"
+        },
+        {
+          "type": "video",
+          "title": "Late winner sends the hosts into the semi-finals",
+          "trend": "same"
+        },
+        {
+          "type": "video",
+          "title": "Inflation falls to a two-year low",
+          "trend": "+4"
+        },
+        {
+          "type": "video",
+          "title": "Election observers report calm voting in the capital",
+          "trend": "-2"
+        },
+        {
+          "type": "video",
+          "title": "The high street in numbers: a festive sales check",
+          "trend": "new"
+        },
+        {
+          "type": "video",
+          "title": "Hands-on with the new foldable phones",
+          "trend": "same"
+        }
+      ]
+    },
+    {
+      "id": "ad-1",
+      "type": "ad",
+      "title": "Newsletter promo",
+      "sponsor": "From Newsbeam",
+      "heading": "The 7 a.m. briefing",
+      "body": "Five stories, two minutes. Start the day informed.",
+      "cta": "Sign up free",
+      "href": "/home"
+    },
+    {
+      "id": "rail-1",
+      "type": "rail",
+      "title": "Top headlines",
+      "items": [
+        {
+          "category": "Politics",
+          "time": "12 min ago",
+          "title": "Parliament votes on the national climate bill",
+          "duration": "4m",
+          "description": "Lawmakers return for a final debate before the vote that could reshape energy policy for the next decade.",
+          "badge": "breaking"
+        },
+        {
+          "category": "World",
+          "time": "1 hr ago",
+          "title": "Ceasefire talks resume as envoys meet in Geneva",
+          "duration": "3m",
+          "description": "Negotiators from both sides sit down again after a week of quiet diplomacy. Our correspondent reports from the lakeside venue.",
+          "badge": "developing"
+        },
+        {
+          "category": "Economy",
+          "time": "34 min ago",
+          "title": "Inflation falls to a two-year low",
+          "duration": "2m",
+          "description": "New figures show prices rising more slowly than expected, raising hopes of an interest-rate cut in the new year."
+        },
+        {
+          "category": "Weather",
+          "time": "2 hr ago",
+          "title": "Storm Elara: what to expect overnight",
+          "duration": "3m",
+          "description": "A band of heavy rain and strong gusts moves in from the west. Here is where warnings are in force."
+        },
+        {
+          "category": "Health",
+          "time": "2 hr ago",
+          "title": "Winter flu cases double in a week",
+          "duration": "3m"
+        },
+        {
+          "category": "Science",
+          "time": "3 hr ago",
+          "title": "First images from the deep-ocean survey",
+          "duration": "5m"
+        }
+      ]
+    },
+    {
+      "id": "rail-2",
+      "type": "rail",
+      "title": "World",
+      "items": [
+        {
+          "category": "World",
+          "time": "Today",
+          "title": "Inside the rebuilding of a flooded river town",
+          "duration": "6m"
+        },
+        {
+          "category": "World",
+          "time": "Today",
+          "title": "Election observers report calm voting in the capital",
+          "duration": "2m"
+        },
+        {
+          "category": "World",
+          "time": "Yesterday",
+          "title": "Summit ends with a pledge on shared water rights",
+          "duration": "3m"
+        },
+        {
+          "category": "World",
+          "time": "Yesterday",
+          "title": "A border crossing reopens after three years",
+          "duration": "4m"
+        },
+        {
+          "category": "World",
+          "time": "2 days ago",
+          "title": "Aid convoys reach the mountain villages",
+          "duration": "5m"
+        },
+        {
+          "category": "World",
+          "time": "2 days ago",
+          "title": "Why the new trade corridor matters",
+          "duration": "7m"
+        }
+      ]
+    },
+    {
+      "id": "schedule-1",
+      "type": "schedule",
+      "title": "Coming up on Newsbeam",
+      "items": [
+        {
+          "month": "Dec",
+          "day": "19",
+          "title": "Leaders' Debate: Live",
+          "when": "Fri · 8:00 PM",
+          "description": "The party leaders face questions from a studio audience."
+        },
+        {
+          "month": "Dec",
+          "day": "22",
+          "title": "Budget Special",
+          "when": "Mon · 7:00 PM",
+          "description": "Everything in the budget, explained line by line."
+        },
+        {
+          "month": "Dec",
+          "day": "31",
+          "title": "New Year's Eve Live",
+          "when": "Thu · 9:00 PM",
+          "description": "Counting down to midnight with reports from around the world."
+        }
+      ]
+    },
+    {
+      "id": "rail-3",
+      "type": "rail",
+      "title": "Business & markets",
+      "items": [
+        {
+          "category": "Business",
+          "time": "Today",
+          "title": "Markets close higher on rate-cut hopes",
+          "duration": "2m"
+        },
+        {
+          "category": "Business",
+          "time": "Today",
+          "title": "The high street in numbers: a festive sales check",
+          "duration": "4m"
+        },
+        {
+          "category": "Business",
+          "time": "Yesterday",
+          "title": "Start-ups bet big on battery recycling",
+          "duration": "6m"
+        },
+        {
+          "category": "Business",
+          "time": "Yesterday",
+          "title": "What the new energy price cap means for you",
+          "duration": "3m"
+        },
+        {
+          "category": "Business",
+          "time": "2 days ago",
+          "title": "Port workers vote on a pay offer",
+          "duration": "3m"
+        },
+        {
+          "category": "Business",
+          "time": "2 days ago",
+          "title": "The four-day week, one year on",
+          "duration": "8m"
+        }
+      ]
+    },
+    {
+      "id": "rail-4",
+      "type": "rail",
+      "title": "Technology",
+      "items": [
+        {
+          "category": "Technology",
+          "time": "Today",
+          "title": "The race to build greener data centres",
+          "duration": "5m"
+        },
+        {
+          "category": "Technology",
+          "time": "Today",
+          "title": "Hands-on with the new foldable phones",
+          "duration": "4m"
+        },
+        {
+          "category": "Technology",
+          "time": "Yesterday",
+          "title": "How schools are using AI tutors",
+          "duration": "6m"
+        },
+        {
+          "category": "Technology",
+          "time": "Yesterday",
+          "title": "Cyber agency warns of a wave of fake delivery texts",
+          "duration": "2m"
+        },
+        {
+          "category": "Technology",
+          "time": "2 days ago",
+          "title": "The satellite that watches wildfires",
+          "duration": "5m"
+        },
+        {
+          "category": "Technology",
+          "time": "2 days ago",
+          "title": "Repair rights: the law that could change your next phone",
+          "duration": "4m"
+        }
+      ]
+    },
+    {
+      "id": "rail-5",
+      "type": "rail",
+      "title": "Sport",
+      "items": [
+        {
+          "category": "Sport",
+          "time": "Today",
+          "title": "Late winner sends the hosts into the semi-finals",
+          "duration": "3m"
+        },
+        {
+          "category": "Sport",
+          "time": "Today",
+          "title": "Marathon record falls on a flat, fast course",
+          "duration": "2m"
+        },
+        {
+          "category": "Sport",
+          "time": "Yesterday",
+          "title": "Match report: a thriller under the lights",
+          "duration": "5m"
+        },
+        {
+          "category": "Sport",
+          "time": "Yesterday",
+          "title": "The coach rebuilding a club from the ground up",
+          "duration": "7m"
+        },
+        {
+          "category": "Sport",
+          "time": "2 days ago",
+          "title": "Transfer window: who is going where",
+          "duration": "4m"
+        },
+        {
+          "category": "Sport",
+          "time": "2 days ago",
+          "title": "Para-athletes prepare for the winter games",
+          "duration": "6m"
+        }
+      ]
+    },
+    {
+      "id": "podcast-square-1",
+      "type": "podcast-square",
+      "title": "Listen",
+      "subtitle": "Briefings and long reads, in your ears",
+      "items": [
+        {
+          "title": "The Daily Newsbeam",
+          "show": "Newsbeam Audio",
+          "category": "News",
+          "episode": "Ep 540 · Today",
+          "duration": "18 min",
+          "description": "The day's top stories in under twenty minutes."
+        },
+        {
+          "title": "Money Matters",
+          "show": "Newsbeam Audio",
+          "category": "Business",
+          "episode": "Ep 212 · Yesterday",
+          "duration": "26 min",
+          "description": "Plain-English answers to your money questions."
+        },
+        {
+          "title": "The World Tonight Podcast",
+          "show": "Newsbeam Audio",
+          "category": "World",
+          "episode": "Ep 98 · Yesterday",
+          "duration": "34 min",
+          "description": "Correspondents unpack the stories behind the headlines."
+        },
+        {
+          "title": "Full Time",
+          "show": "Newsbeam Audio",
+          "category": "Sport",
+          "episode": "Ep 77 · 2 days ago",
+          "duration": "41 min",
+          "description": "Match reaction and weekly talking points."
+        }
+      ]
+    },
+    {
+      "id": "topics-1",
+      "type": "topics",
+      "title": "Browse by topic",
+      "items": [
+        {
+          "name": "Politics",
+          "sub": "Power"
+        },
+        {
+          "name": "World",
+          "sub": "Abroad"
+        },
+        {
+          "name": "Business",
+          "sub": "Markets"
+        },
+        {
+          "name": "Technology",
+          "sub": "Future"
+        },
+        {
+          "name": "Sport",
+          "sub": "Live"
+        },
+        {
+          "name": "Health",
+          "sub": "Wellbeing"
+        },
+        {
+          "name": "Science",
+          "sub": "Discovery"
+        },
+        {
+          "name": "Weather",
+          "sub": "Forecast"
+        }
+      ]
+    }
+  ],
+  "series": {
+    "title": "Series",
+    "items": []
+  },
+  "epg": {
+    "title": "TV Guide",
+    "subtitle": "What's on now and next across our live channels. Times are in your local time.",
+    "channels": [
+      {
+        "code": "D1",
+        "name": "Newsbeam Live",
+        "programs": [
+          {
+            "title": "Morning Briefing",
+            "start": "06:00",
+            "end": "09:00",
+            "category": "News"
+          },
+          {
+            "title": "Newsbeam Live: Breaking News",
+            "start": "09:00",
+            "end": "17:00",
+            "category": "News"
+          },
+          {
+            "title": "Evening Report",
+            "start": "17:00",
+            "end": "20:00",
+            "category": "News"
+          },
+          {
+            "title": "Late Edition",
+            "start": "20:00",
+            "end": "24:00",
+            "category": "News"
+          }
+        ]
+      },
+      {
+        "code": "DW",
+        "name": "Newsbeam World",
+        "programs": [
+          {
+            "title": "World Today",
+            "start": "06:00",
+            "end": "12:00",
+            "category": "World"
+          },
+          {
+            "title": "Global Business",
+            "start": "12:00",
+            "end": "16:00",
+            "category": "Business"
+          },
+          {
+            "title": "World Tonight",
+            "start": "20:00",
+            "end": "21:00",
+            "category": "World"
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "columns": [
+      {
+        "title": "Links",
+        "links": [
+          "Help",
+          "Devices",
+          {
+            "label": "Terms",
+            "href": "/terms"
+          },
+          {
+            "label": "Privacy",
+            "href": "/privacy"
+          }
+        ]
+      }
+    ]
+  },
+  "legal": {
+    "privacy": {
+      "title": "Privacy policy",
+      "updated": "1 December 2026",
+      "intro": "This policy explains what Newsbeam collects when you watch, listen or create an account, and the choices you have.",
+      "sections": [
+        {
+          "heading": "Information we collect",
+          "paragraphs": [
+            "Account details you give us, such as your name and email address when you sign up, or the basic profile your Google account shares if you choose to sign in with Google.",
+            "Information about how you use the service, such as the films, live channels and podcasts you open, and technical details about your device and browser."
+          ]
+        },
+        {
+          "heading": "How we use it",
+          "paragraphs": [
+            "To run the service: sign you in, keep you signed in, play the content you choose and remember your preferences.",
+            "To keep the service secure, fix problems and understand which content is useful so we can improve it."
+          ]
+        },
+        {
+          "heading": "Who we share it with",
+          "paragraphs": [
+            "We use trusted providers to sign you in and deliver video and audio. They process your information on our behalf and only as needed to provide those services. We do not sell your personal information."
+          ]
+        },
+        {
+          "heading": "Settings stored on your device",
+          "paragraphs": [
+            "Your viewing settings, such as captions and video quality, are saved in your browser on this device. They are not sent to us. You can clear them at any time from the Settings page or by clearing your browser data."
+          ]
+        },
+        {
+          "heading": "Your choices",
+          "paragraphs": [
+            "You can ask to see, correct or delete the personal information we hold about you. Signing out stops the service from recognising you on that device."
+          ]
+        },
+        {
+          "heading": "Changes to this policy",
+          "paragraphs": [
+            "If we make material changes we will update the date above and, where appropriate, let you know in the service."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "updated": "1 December 2026",
+      "intro": "These terms apply to your use of Newsbeam. By using the service you agree to them.",
+      "sections": [
+        {
+          "heading": "Using the service",
+          "paragraphs": [
+            "You may use the service for your personal, non-commercial use. You are responsible for the device and connection you use to access it."
+          ]
+        },
+        {
+          "heading": "Your account",
+          "paragraphs": [
+            "Keep your sign-in details secure. You are responsible for activity on your account, and you should tell us promptly if you think it has been used without your permission."
+          ]
+        },
+        {
+          "heading": "Content",
+          "paragraphs": [
+            "Films, video, audio and other content on Newsbeam belongs to us or our content partners and is protected by copyright. You may watch and listen through the service, but you may not copy, download, redistribute or sell it unless we say so in writing."
+          ]
+        },
+        {
+          "heading": "Acceptable use",
+          "paragraphs": [
+            "Do not misuse the service: no attempts to break or bypass security or access controls, no automated scraping, and no interference with other people's use of the service."
+          ]
+        },
+        {
+          "heading": "Availability",
+          "paragraphs": [
+            "We aim to keep the service running, but we do not promise it will always be available or error free. Live schedules and content may change without notice."
+          ]
+        },
+        {
+          "heading": "Changes and ending access",
+          "paragraphs": [
+            "We may update these terms and will change the date above when we do. We may suspend or end access if these terms are broken."
+          ]
+        }
+      ]
+    }
+  },
+  "seo": {
+    "videoType": "VideoObject",
+    "homeTitle": "Newsbeam: breaking news, live coverage and reporting",
+    "keywords": ["news", "breaking news", "live news", "world news", "business", "sport"],
+    "twitter": {
+      "card": "summary_large_image"
+    }
+  }
+}

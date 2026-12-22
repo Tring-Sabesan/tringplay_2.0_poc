@@ -1,0 +1,9 @@
+node_modules
+.next
+pnpm-lock.yaml
+public
+next-env.d.ts
+.turbo
+config/generated
+# Studio keeps its own style and linter (oxlint)
+apps/studio

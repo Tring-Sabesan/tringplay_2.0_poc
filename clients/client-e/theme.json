@@ -1,0 +1,24 @@
+{
+  "colors": {
+    "background": "#050505",
+    "foreground": "#f5f4ee",
+    "card": "#121212",
+    "card-foreground": "#f5f4ee",
+    "secondary": "#1c1c1c",
+    "secondary-foreground": "#f5f4ee",
+    "muted-foreground": "#8c8c86",
+    "primary": "#c8f031",
+    "primary-foreground": "#0b0b0b",
+    "destructive": "#ff4d4f",
+    "destructive-foreground": "#ffffff",
+    "warning": "#ffb020",
+    "warning-foreground": "#0b0b0b",
+    "border": "#262626",
+    "ring": "#c8f031"
+  },
+  "fonts": {
+    "body": "jakarta",
+    "heading": "jakarta"
+  },
+  "radius": "0.75rem"
+}

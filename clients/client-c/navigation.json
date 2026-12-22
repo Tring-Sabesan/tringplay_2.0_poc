@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "/home",
+      "order": 1
+    },
+    {
+      "id": "live",
+      "label": "Watch Live",
+      "href": "/watch",
+      "order": 2,
+      "content": {
+        "kind": "live"
+      }
+    },
+    {
+      "id": "top-stories",
+      "label": "New Releases",
+      "href": "/top-stories",
+      "order": 3,
+      "content": {
+        "kind": "video"
+      }
+    },
+    {
+      "id": "shows",
+      "label": "Series",
+      "href": "/series",
+      "order": 4
+    },
+    {
+      "id": "sport",
+      "label": "Anime",
+      "href": "/sport",
+      "order": 5,
+      "content": {
+        "category": "Anime"
+      }
+    },
+    {
+      "id": "guide",
+      "label": "TV Guide",
+      "href": "/epg",
+      "order": 2.5
+    },
+    {
+      "id": "shorts",
+      "label": "Shorts",
+      "href": "/shorts",
+      "feature": "shorts",
+      "order": 6
+    }
+  ]
+}
