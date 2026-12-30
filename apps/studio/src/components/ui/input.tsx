@@ -2,7 +2,7 @@ import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from 'rea
 import { cn } from '@/lib/utils'
 
 export const inputBase =
-  'w-full rounded-md bg-surface-2 px-3 text-sm text-fg shadow-[inset_0_0_0_1px_var(--border-strong)] outline-none transition-[box-shadow,background-color] duration-150 placeholder:text-[#6E6E78] hover:bg-surface-3 focus:bg-surface-2 focus:shadow-[var(--focus-ring)] disabled:cursor-not-allowed disabled:bg-bg disabled:text-faint aria-[invalid=true]:bg-danger-tint/40 aria-[invalid=true]:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--danger)_55%,transparent)]'
+  'w-full rounded-md bg-surface-2 px-3 text-sm text-fg shadow-[inset_0_0_0_1px_var(--border-strong)] outline-none transition-[box-shadow,background-color] duration-150 placeholder:text-faint hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fg)_22%,transparent)] focus:bg-surface focus:shadow-[var(--focus-ring)] disabled:cursor-not-allowed disabled:bg-bg disabled:text-faint aria-[invalid=true]:bg-danger-tint/40 aria-[invalid=true]:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--danger)_55%,transparent)]'
 
 export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn(inputBase, 'h-9', className)} {...props} />

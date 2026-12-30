@@ -1,11 +1,15 @@
 import { Spinner } from '@/components/ui/spinner'
 import { FitFrame } from './FitFrame'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Plug } from 'lucide-react'
+import { Radio } from 'lucide-react'
+import { useContentClient } from '@/features/visual-builder/hooks/useContentClient'
+import { loadShowcaseClients } from '../../../showcase-host/clients'
 import { EmptyState } from '@/components/ui/empty-state'
 import { cn } from '@/lib/utils'
 import type { ClientConfig, PageKey } from '@/features/visual-builder/types/config'
 import { configMessage, previewUrl } from './livePreview'
+
+const SAMPLE_IDS = new Set(loadShowcaseClients().map((c) => c.client.id))
 
 /** Embeds the hosted TringPlay app for a configuration ID, mirroring draft changes via postMessage. */
 export function LivePreviewFrame({ config, page, width, reloadKey }: { config: ClientConfig; page: PageKey; width: number; reloadKey: number }) {
@@ -28,12 +32,16 @@ export function LivePreviewFrame({ config, page, width, reloadKey }: { config: C
     window.addEventListener('message', h); return () => window.removeEventListener('message', h)
   })
 
-  if (!src) {
+  // No hosted app: show the client's own home page, drawn from its files in `clients/<id>/`.
+  const contentClient = useContentClient(config.id)
+  const original = SAMPLE_IDS.has(config.id) ? config.id : contentClient
+  if (!src && page !== 'home') return <EmptyState icon={Radio} title="Home page only" className="h-full" description="The Live app view shows the client’s home page. Use Preview for the details page." />
+  if (!src)
     return (
-      <EmptyState icon={Plug} title="Hosted app not connected" className="h-full"
-        description="Set VITE_PREVIEW_URL to the URL of the hosted TringPlay web app. Studio will pass it this client’s configuration ID. Until then, use Canvas to edit visually." />
+      <FitFrame width={width} className="overflow-hidden rounded-xl bg-black shadow-pop">
+        <iframe key={`${original}-${reloadKey}`} src={`/preview.html?kind=client&variant=${original}`} title={`${original} home page`} className="size-full border-0" />
+      </FitFrame>
     )
-  }
   return (
     <FitFrame width={width} className="relative overflow-hidden rounded-xl bg-surface shadow-pop">
       <iframe key={reloadKey} ref={ref} src={src} title="Live preview" onLoad={() => { setLoaded(true); send() }} className={cn('size-full border-0 bg-white transition-opacity duration-300', loaded ? 'opacity-100' : 'opacity-0')} />

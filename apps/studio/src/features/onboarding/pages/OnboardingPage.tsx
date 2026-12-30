@@ -1,13 +1,12 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Baby, ArrowLeft, ArrowRight, Check, Clapperboard, Film, GraduationCap, ImagePlus, LayoutGrid, Music, Newspaper, Pencil, Sparkles, Trophy, Tv, type LucideIcon } from 'lucide-react'
+import { Baby, ArrowLeft, ArrowRight, Check, Clapperboard, Film, GraduationCap, ImagePlus, LayoutGrid, Music, Newspaper, Sparkles, Trophy, Tv, type LucideIcon } from 'lucide-react'
 import { z } from 'zod'
 import { AUTH_PROVIDERS, CATEGORIES, EXTRA_PROVIDERS, MEDIA_PROVIDERS, PLATFORMS, type Category } from '@/constants/catalog'
 import { clientService } from '@/features/clients/services/clientService'
 import type { Client, NewClient } from '@/features/clients/types/client'
 import { Modal } from '@/components/common/Modal'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Field, Input, Textarea } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
@@ -18,6 +17,7 @@ import { TemplateCard, TemplatePreview } from '@/features/templates/components/T
 import type { Template } from '@/features/templates/types'
 import { FEATURE_FIELDS } from '@/features/configuration/schemas/featureSchema'
 import { initialSettings } from '@/features/visual-builder/data/defaultConfig'
+import { ReviewStep } from '@/features/onboarding/steps/ReviewStep'
 
 const basicSchema = z.object({
   name: z.string().min(2, 'Name is required'),
@@ -35,20 +35,13 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 
 function Option({ on, onClick, title, hint, icon: Icon, multi }: { on: boolean; onClick: () => void; title: string; hint?: string; icon?: LucideIcon; multi?: boolean }) {
   return (
-    <button type="button" role={multi ? 'checkbox' : 'radio'} aria-checked={on} onClick={onClick} className={cn('group flex items-center gap-3.5 rounded-[10px] p-4 text-left transition-colors duration-150', on ? 'bg-brand-tint shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--brand)_45%,transparent)]' : 'bg-surface-2 hover:bg-surface-3')}>
+    <button type="button" role={multi ? 'checkbox' : 'radio'} aria-checked={on} onClick={onClick} className={cn('group flex items-center gap-3.5 rounded-lg p-4 text-left transition-colors duration-150', on ? 'bg-brand-tint shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--brand)_45%,transparent)]' : 'bg-surface-2 hover:bg-surface-3')}>
       {Icon && <span className={cn('grid size-8 shrink-0 place-items-center rounded-md transition-colors', on ? 'bg-brand text-brand-fg' : 'bg-surface-3 text-muted group-hover:bg-surface-2')}><Icon className="size-4" /></span>}
       <span className="min-w-0 flex-1"><span className="block text-sm font-medium">{title}</span>{hint && <span className="block text-[13px] text-muted">{hint}</span>}</span>
       <span className={cn('grid size-4 shrink-0 place-items-center transition-all', multi ? 'rounded' : 'rounded-full', on ? 'bg-brand text-brand-fg' : 'shadow-[inset_0_0_0_1.5px_var(--border-strong)]')}>{on && <Check className="size-3" strokeWidth={3} />}</span>
     </button>
   )
 }
-
-const Review = ({ title, onEdit, children, className }: { title: string; onEdit: () => void; children: React.ReactNode; className?: string }) => (
-  <div className={cn('min-w-0 rounded-xl bg-surface-2 p-4', className)}>
-    <div className="mb-2 flex items-center justify-between gap-3"><h3 className="text-[13px] text-muted">{title}</h3><Button variant="ghost" size="icon-sm" aria-label={`Edit ${title}`} onClick={onEdit}><Pencil /></Button></div>
-    <div className="text-sm">{children}</div>
-  </div>
-)
 
 const Group = ({ title, optional, children }: { title: string; optional?: boolean; children: React.ReactNode }) => (
   <div><div className="mb-2 text-sm font-semibold">{title}{optional && <span className="ml-2 text-[13px] font-normal text-faint">Optional</span>}</div>{children}</div>
@@ -132,7 +125,7 @@ export default function OnboardingPage() {
               <Field label="Contact email" error={errors.contactEmail}><Input aria-invalid={!!errors.contactEmail} value={d.contactEmail} onChange={(e) => set('contactEmail', e.target.value)} /></Field>
               <Field label="Description"><Textarea rows={3} value={d.description} onChange={(e) => set('description', e.target.value)} /></Field>
               <div><div className="mb-2 text-[13px] font-medium">Logo</div>
-                <label className="flex h-[76px] cursor-pointer items-center gap-3.5 rounded-[10px] border border-dashed border-border-strong bg-surface-2 p-3 text-[13px] text-muted transition-colors hover:bg-surface-3 hover:text-fg">
+                <label className="flex h-[76px] cursor-pointer items-center gap-3.5 rounded-lg border border-dashed border-border-strong bg-surface-2 p-3 text-[13px] text-muted transition-colors hover:bg-surface-3 hover:text-fg">
                   {d.logo ? <img src={d.logo} alt="" className="size-10 rounded-md object-contain" /> : <span className="grid size-10 place-items-center rounded-md bg-surface-3"><ImagePlus className="size-4" /></span>}
                   <span>{d.logo ? 'Replace logo' : 'Upload a logo'} <span className="text-faint">· PNG, JPG or SVG</span></span>
                   <input type="file" accept="image/*" hidden onChange={(e) => onLogo(e.target.files?.[0])} />
@@ -161,7 +154,7 @@ export default function OnboardingPage() {
                 <Group key={sec} title={sec}>
                   <div className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3">
                     {flags.filter((f) => (f.section ?? 'General') === sec).map((f) => (
-                      <div key={f.key} className={cn('rounded-xl bg-surface-2 p-4 ring-1', flagOn(f.key) ? 'ring-brand/35' : 'ring-transparent')}><div className="flex items-start justify-between gap-3"><div className="text-sm font-medium">{f.label}</div><Switch label={f.label} checked={flagOn(f.key)} onChange={(v) => setD((p) => ({ ...p, features: { ...p.features, [f.key]: v } }))} /></div><p className="mt-1.5 text-[13px] leading-5 text-muted">{f.description}</p></div>
+                      <div key={f.key} className={cn('rounded-xl bg-surface-2 p-4 ring-1', flagOn(f.key) ? 'ring-brand/35' : 'ring-border')}><div className="flex items-start justify-between gap-3"><div className="text-sm font-medium">{f.label}</div><Switch label={f.label} checked={flagOn(f.key)} onChange={(v) => setD((p) => ({ ...p, features: { ...p.features, [f.key]: v } }))} /></div><p className="mt-1.5 text-[13px] leading-5 text-muted">{f.description}</p></div>
                     ))}
                   </div>
                 </Group>
@@ -169,14 +162,7 @@ export default function OnboardingPage() {
               <p className="text-[13px] text-faint">Defaults follow the providers you picked. Everything can be changed later under Features.</p>
             </div>}
 
-            {step === 5 && <div className="grid gap-3 md:grid-cols-2">
-              <Review title="Client" onEdit={() => setStep(0)}><div className="font-medium">{d.name}</div><div className="font-mono text-xs text-faint">{d.id}{d.website && ` · ${d.website}`}</div></Review>
-              <Review title="Platforms" onEdit={() => setStep(0)}><div className="flex flex-wrap gap-1">{d.platforms.map((p) => <Badge key={p}>{p}</Badge>)}</div></Review>
-              <Review title="Category" onEdit={() => setStep(1)}>{d.category}</Review>
-              <Review title="Template" onEdit={() => setStep(2)}>{templateName}</Review>
-              <Review title="Providers" onEdit={() => setStep(3)}><div className="flex flex-wrap gap-1">{[d.mediaProvider, d.authProvider, ...d.extraProviders].map((p) => <Badge key={p} tone="brand">{label(p)}</Badge>)}</div></Review>
-              <Review className="md:col-span-2" title="Features" onEdit={() => setStep(4)}><div className="mb-1.5 text-[13px] text-muted">{enabled.length} of {flags.length} enabled</div><div className="flex flex-wrap gap-1">{enabled.map((f) => <Badge key={f.key}>{f.label}</Badge>)}</div></Review>
-            </div>}
+            {step === 5 && <ReviewStep client={d} template={all.find((t) => t.id === d.templateId)} flags={flags} isOn={flagOn} onEdit={setStep} onPreview={setPreview} />}
             </div>
             {create.error && <div role="alert" className="mt-4 rounded-lg bg-danger-tint px-3 py-2.5 text-[13px] text-danger-fg">{create.error.message}</div>}
           </section>
@@ -184,7 +170,7 @@ export default function OnboardingPage() {
           {step < 5 && (
             <aside aria-label="Summary" className="sticky top-0 hidden w-72 shrink-0 rounded-2xl bg-surface-2 p-4 xl:block">
               <div className="flex items-center gap-3 border-b border-border pb-3">
-                {d.logo ? <img src={d.logo} alt="" className="size-11 shrink-0 rounded-xl bg-bg/50 object-contain p-1" /> : <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-tint text-lg font-bold text-brand">{d.name[0]?.toUpperCase() ?? '?'}</span>}
+                {d.logo ? <img src={d.logo} alt="" className="size-11 shrink-0 rounded-xl bg-bg/50 object-contain p-1" /> : <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-tint text-lg font-semibold text-brand">{d.name[0]?.toUpperCase() ?? '?'}</span>}
                 <div className="min-w-0"><div className="truncate text-sm font-semibold">{d.name || 'New client'}</div><div className="truncate font-mono text-xs text-faint">{d.id || 'client-id'}</div></div>
               </div>
               <dl className="divide-y divide-border">

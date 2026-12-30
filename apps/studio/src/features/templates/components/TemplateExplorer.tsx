@@ -10,7 +10,7 @@ const DEVICES = [
   { id: 'mobile', label: 'Mobile', width: 390, icon: Smartphone },
 ] as const
 
-const chip = (on: boolean) => cn('inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors', on ? 'bg-[#2A2A30] text-fg' : 'text-muted hover:text-fg')
+const chip = (on: boolean) => cn('inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors', on ? 'bg-control text-fg' : 'text-muted hover:text-fg')
 
 /** Browse a sample client's real pages (home and details) at desktop, tablet or phone width. The frame scrolls and the links stay inside it. */
 export function TemplateExplorer({ t }: { t: Template }) {
@@ -44,7 +44,7 @@ export function TemplateExplorer({ t }: { t: Template }) {
           <a href={src} target="_blank" rel="noreferrer" className={cn(chip(false), 'ml-1')}><ExternalLink className="size-4" />Open full size</a>
         </div>
       </div>
-      <div ref={box} className="overflow-hidden rounded-[10px] bg-black ring-1 ring-white/5" style={{ height: height * scale }}>
+      <div ref={box} className="overflow-hidden rounded-lg bg-black ring-1 ring-white/5" style={{ height: height * scale }}>
         <div className="mx-auto origin-top" style={{ width: width * scale, height: height * scale }}>
           <iframe key={src + device} title={`${t.name} ${PAGES[page]}`} src={src} className="block origin-top-left border-0" style={{ width, height, transform: `scale(${scale})` }} />
         </div>

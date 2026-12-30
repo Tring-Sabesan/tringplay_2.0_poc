@@ -68,7 +68,7 @@ export default function LoginPage() {
         </div>
         <div className="text-xs text-faint">© 2026 TringPlay Studio</div>
       </div>
-      <div className="hidden min-h-[560px] min-w-0 flex-[1_1_480px] flex-col justify-between rounded-[14px] bg-surface p-14 lg:flex">
+      <div className="hidden min-h-[560px] min-w-0 flex-[1_1_480px] flex-col justify-between rounded-2xl bg-surface p-14 lg:flex">
         <div />
         <div className="flex max-w-[520px] flex-col gap-5">
           <h2 className="text-[44px] font-semibold leading-[1.08] tracking-[-0.035em]">One configuration.<br />Every screen your viewers watch on.</h2>

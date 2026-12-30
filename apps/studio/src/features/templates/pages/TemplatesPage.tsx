@@ -89,7 +89,7 @@ export default function TemplatesPage() {
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <SearchInput className="w-full max-w-[320px] flex-1" icon={<Search />} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search templates" aria-label="Search templates" />
         <div role="tablist" aria-label="Category" className="flex flex-wrap gap-1.5">
-          {['All', ...CATEGORIES.filter((c) => useTemplateStore.getState().all().some((t) => t.category === c))].map((c) => <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)} className={cn('h-[30px] rounded-full px-3 text-[13px] font-medium transition-colors', cat === c ? 'bg-[#2A2A30] text-fg' : 'text-muted hover:bg-surface-2 hover:text-fg')}>{c}</button>)}
+          {['All', ...CATEGORIES.filter((c) => useTemplateStore.getState().all().some((t) => t.category === c))].map((c) => <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)} className={cn('h-[30px] rounded-full px-3 text-[13px] font-medium transition-colors', cat === c ? 'bg-control text-fg' : 'text-muted hover:bg-surface-2 hover:text-fg')}>{c}</button>)}
         </div>
       </div>
       {list.length === 0 && <EmptyState icon={LayoutTemplate} title="No templates found" description="Try a different search or category." />}

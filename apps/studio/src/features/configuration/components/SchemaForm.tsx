@@ -99,7 +99,7 @@ function Row({ f, issues, card, extra }: { f: FieldDef; issues: Issue[]; card?: 
     return (
       <div
         id={`field-${f.key}`}
-        className={cn('flex scroll-mt-24 flex-col gap-2 rounded-xl bg-surface-2 p-4 ring-1 ring-transparent transition', !active && 'opacity-60', toggle && value === true && active && 'ring-brand/35', errs.length > 0 && 'ring-danger [&_input]:shadow-[inset_0_0_0_1px_var(--color-danger)]')}
+        className={cn('flex scroll-mt-24 flex-col gap-2 rounded-xl bg-surface-2 p-4 ring-1 ring-border transition', !active && 'opacity-60', toggle && value === true && active && 'ring-brand/35', errs.length > 0 && 'ring-danger [&_input]:shadow-[inset_0_0_0_1px_var(--color-danger)]')}
       >
         <div className="flex items-start gap-3">
           <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 text-sm font-medium">
@@ -156,7 +156,7 @@ export function ErrorSummary({ fields, issues }: { fields: FieldDef[]; issues: I
     })
   }
   return (
-    <div role="alert" className="bg-danger-tint flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[10px] px-4 py-3.5">
+    <div role="alert" className="bg-danger-tint flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg px-4 py-3.5">
       <AlertTriangle className="text-danger-fg size-4 shrink-0" />
       <span className="min-w-[240px] flex-1 text-sm">
         {errs.length} {errs.length === 1 ? 'field needs' : 'fields need'} attention before this can be published.

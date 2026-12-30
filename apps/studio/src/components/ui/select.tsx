@@ -19,10 +19,10 @@ export function Select({ value, onChange, options, placeholder, className, label
         <SelectPrimitive.Icon asChild><ChevronDown className="size-3.5 shrink-0 text-faint transition-transform duration-200 [[data-state=open]>&]:rotate-180" /></SelectPrimitive.Icon>
       </SelectPrimitive.Trigger>
       <SelectPrimitive.Portal>
-        <SelectPrimitive.Content position="popper" sideOffset={4} className="z-[70] max-h-72 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-lg bg-surface-2 p-1 text-[13px] shadow-pop data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-1 data-[side=top]:slide-in-from-bottom-1">
+        <SelectPrimitive.Content position="popper" sideOffset={4} className="z-[70] max-h-72 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-lg bg-surface p-1 dark:bg-surface-2 text-[13px] shadow-pop data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-1 data-[side=top]:slide-in-from-bottom-1">
           <SelectPrimitive.Viewport>
             {opts.map((o) => (
-              <SelectPrimitive.Item key={o.value} value={o.value === '' ? EMPTY : o.value} className="relative flex cursor-pointer select-none items-center gap-2 rounded-[5px] h-8 pl-7 pr-2 outline-none data-[highlighted]:bg-surface-3 data-[state=checked]:text-fg">
+              <SelectPrimitive.Item key={o.value} value={o.value === '' ? EMPTY : o.value} className="relative flex cursor-pointer select-none items-center gap-2 rounded-sm h-8 pl-7 pr-2 outline-none data-[highlighted]:bg-surface-3 data-[state=checked]:text-fg">
                 <span className="absolute left-2 grid size-3.5 place-items-center"><SelectPrimitive.ItemIndicator><Check className="size-3.5 text-brand" /></SelectPrimitive.ItemIndicator></span>
                 <SelectPrimitive.ItemText>{o.label}</SelectPrimitive.ItemText>
                 {o.hint && <span className="ml-auto text-xs text-muted">{o.hint}</span>}

@@ -33,7 +33,7 @@ export function LiveThumb({ clientId, layout, className }: { clientId?: string; 
     return () => window.removeEventListener('message', h)
   }, [layout])
   return (
-    <div ref={box} className={cn('relative aspect-[1280/800] w-full overflow-hidden rounded-[10px] bg-black', className)}>
+    <div ref={box} className={cn('relative aspect-[1280/800] w-full overflow-hidden rounded-lg bg-black', className)}>
       {w > 0 && <iframe ref={frame} title={clientId ?? 'Template preview'} loading="lazy" tabIndex={-1} src={layout ? '/preview.html?kind=compose' : `/preview.html?kind=client&variant=${clientId}`}
         className="pointer-events-none absolute left-0 top-0 origin-top-left border-0" style={{ width: 1280, height: 800, transform: `scale(${scale})` }} />}
     </div>
@@ -43,7 +43,7 @@ export function LiveThumb({ clientId, layout, className }: { clientId?: string; 
 export function TemplateThumb({ t, className }: { t: Template; className?: string }) {
   if (t.clientId || t.layout) return <LiveThumb clientId={t.clientId} layout={t.layout} />
   return (
-    <div className={cn('flex h-[168px] flex-col gap-2 overflow-hidden rounded-[10px] bg-surface-2 p-4', className)}>
+    <div className={cn('flex h-[168px] flex-col gap-2 overflow-hidden rounded-lg bg-surface-2 p-4', className)}>
       <div className="h-16 shrink-0 rounded-md" style={{ background: `color-mix(in srgb, ${t.accent} 80%, #111113)` }} />
       <div className="flex gap-1.5">{[0, 1, 2, 3].map((i) => <div key={i} className="h-11 flex-1 rounded bg-surface-3" />)}</div>
       <div className="h-1.5 w-2/5 rounded-sm bg-surface-3" />

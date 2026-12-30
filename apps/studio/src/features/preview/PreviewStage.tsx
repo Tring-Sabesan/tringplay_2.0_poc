@@ -31,7 +31,7 @@ const MODES = [
     value: 'live',
     label: 'Live app',
     icon: Radio,
-    tip: PREVIEW_BASE_URL ? 'Hosted TringPlay app' : 'Hosted app not connected'
+    tip: PREVIEW_BASE_URL ? 'Hosted TringPlay app' : 'The client’s original home page (without your draft edits)'
   }
 ] as const
 

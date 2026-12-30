@@ -85,7 +85,7 @@ export default function OverviewPage() {
             {visibleSections > 0
               ? <LiveThumb layout={config} className="shadow-pop" />
               : (
-                <a href={`${base}/builder`} target="_blank" rel="noreferrer" className="flex aspect-[1280/800] flex-col items-center justify-center gap-2 rounded-[10px] border border-dashed border-border-strong bg-bg/40 p-4 text-center transition-colors hover:bg-bg/70">
+                <a href={`${base}/builder`} target="_blank" rel="noreferrer" className="flex aspect-[1280/800] flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border-strong bg-bg/40 p-4 text-center transition-colors hover:bg-bg/70">
                   <Rows3 className="size-5 text-faint" />
                   <span className="text-sm font-medium">The home page is empty</span>
                   <span className="text-[13px] text-muted">Add components in the Visual Builder to see a preview here.</span>

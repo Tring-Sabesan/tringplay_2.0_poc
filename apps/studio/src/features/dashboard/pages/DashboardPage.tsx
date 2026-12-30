@@ -44,7 +44,7 @@ export default function DashboardPage() {
     <PageBody wide title="Dashboard" description="All clients at a glance." actions={<div className="hidden flex-wrap gap-2 xl:flex">{actionBar}</div>}>
       <div className="flex flex-wrap gap-2 xl:hidden">{actionBar}</div>
       <dl className="grid grid-cols-2 gap-8 pt-2 md:grid-cols-3 xl:grid-cols-6">
-        {stats.map(([l, v]) => <div key={l} className="flex flex-col gap-2"><dt className="text-[13px] text-muted">{l}</dt><dd className="text-[32px] font-semibold leading-10 tabular-nums tracking-[-0.03em]">{v}</dd></div>)}
+        {stats.map(([l, v]) => <div key={l} className="flex flex-col gap-2 bg-surface-2 rounded-[2px] shadow-[0_0_0_12px_var(--surface-2),0_0_0_13px_var(--border)]"><dt className="text-[13px] text-muted">{l}</dt><dd className="text-[32px] font-semibold leading-10 tabular-nums tracking-[-0.03em]">{v}</dd></div>)}
       </dl>
       <div className="grid gap-x-16 gap-y-12 pt-6 lg:grid-cols-3">
         <section className="lg:col-span-2">

@@ -4,7 +4,8 @@
 
 /* ─────────────────────────────────────────────────────────────
    TringPlay Studio design tokens
-   Neutral canvas · one indigo accent · hairline borders · 8px radius
+   Neutral canvas · one amber accent · hairline borders
+   Radius: chips 4 · controls 6 · menus 8 · cards 10 · dialogs 12
    ───────────────────────────────────────────────────────────── */
 @theme {
   --font-lexend: "Lexend", ui-sans-serif, system-ui, sans-serif;
@@ -34,18 +35,21 @@
   --color-warning-tint: var(--warning-tint);
   --color-danger-tint: var(--danger-tint);
   --color-info-tint: var(--info-tint);
+  --color-subtle: var(--subtle);
+  --color-control: var(--control);
   --color-frame: var(--bg);
   --color-sheet: var(--surface);
   --color-raised: var(--surface-2);
   --color-hover: var(--surface-3);
 
-  --radius-sm: 6px;
+  --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
-  --radius-xl: 12px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
 
-  --shadow-pop: 0 0 0 1px var(--border-strong), 0 16px 48px rgb(0 0 0 / .5);
-  --shadow-raise: none;
+  --shadow-pop: 0 0 0 1px var(--border-strong), 0 4px 12px rgb(0 0 0 / .18), 0 20px 48px -8px rgb(0 0 0 / .4);
+  --shadow-raise: 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / .2);
 
   --animate-fade-in: fade-in .32s cubic-bezier(.2,.8,.2,1) both;
   --animate-slide-in-right: slide-in-right .22s cubic-bezier(.2,.7,.2,1) both;
@@ -54,23 +58,25 @@
 }
 
 :root {
-  --bg: #ececef; --surface: #ffffff; --surface-2: #f4f4f6; --surface-3: #ebebee;
-  --border: #e6e6ea; --border-strong: #d6d6dc;
-  --fg: #111113; --muted: #5f5f6a; --faint: #8a8a95;
+  --bg: #f1f1f3; --surface: #ffffff; --surface-2: #f7f7f8; --surface-3: #eeeef1;
+  --subtle: #f4f4f6; --control: #dcdce1;
+  --border: rgb(17 18 23 / .08); --border-strong: rgb(17 18 23 / .14);
+  --fg: #121317; --muted: #565862; --faint: #6e707a;
   --brand: #EBA833; --brand-fg: #1B1404; --brand-hover: #f2b84e; --brand-tint: #fbf0d6;
-  --success: #12935a; --success-tint: #def5e9; --warning: #b86e00; --warning-tint: #fdebd8;
-  --danger: #d92d3a; --danger-fg: #c4232f; --danger-tint: #fde4e5; --info: #3b6fe0; --info-fg: #2c58bd; --info-tint: #e2eaff;
+  --success: #12935a; --success-tint: #e3f6ec; --warning: #a86200; --warning-tint: #fdeedd;
+  --danger: #d92d3a; --danger-fg: #c4232f; --danger-tint: #fde8e9; --info: #3b6fe0; --info-fg: #2c58bd; --info-tint: #e6edff;
   --focus-ring: 0 0 0 1px var(--brand), 0 0 0 4px rgb(235 168 51 / .22);
   --ease: cubic-bezier(.2,.8,.2,1);
   color-scheme: light;
 }
 .dark {
-  --bg: #09090A; --surface: #111113; --surface-2: #18181B; --surface-3: #1E1E22;
-  --border: #1F1F24; --border-strong: #26262B;
-  --fg: #EDEDEF; --muted: #A1A1AA; --faint: #8B8B95;
-  --brand: #EBA833; --brand-fg: #1B1404; --brand-hover: #F5BA4A; --brand-tint: #2A2213;
-  --success: #4FD18B; --success-tint: #132A1F; --warning: #FF9A62; --warning-tint: #2E1F14;
-  --danger: #FF6B6B; --danger-fg: #FF8A8A; --danger-tint: #2E1718; --info: #7EA6FF; --info-fg: #9DBBFF; --info-tint: #17203A;
+  --bg: #000000; --surface: #0A0A0B; --surface-2: #131316; --surface-3: #1D1D21;
+  --subtle: #141417; --control: #2E2F35;
+  --border: rgb(255 255 255 / .11); --border-strong: rgb(255 255 255 / .18);
+  --fg: #FAFAFA; --muted: #A1A1AA; --faint: #80808A;
+  --brand: #EBA833; --brand-fg: #1B1404; --brand-hover: #F5BA4A; --brand-tint: #292112;
+  --success: #4FD18B; --success-tint: #11261C; --warning: #FF9A62; --warning-tint: #2A1C13;
+  --danger: #FF6B6B; --danger-fg: #FF8F8F; --danger-tint: #2A1618; --info: #7EA6FF; --info-fg: #9DBBFF; --info-tint: #151D34;
   --focus-ring: 0 0 0 1px var(--brand), 0 0 0 4px rgb(235 168 51 / .18);
   color-scheme: dark;
 }
@@ -82,10 +88,22 @@ body {
   font-size: 14px; line-height: 1.5;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
+@layer base { h1, h2, h3 { letter-spacing: -0.012em; } }
 ::selection { background: color-mix(in srgb, var(--brand) 28%, transparent); }
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 input:focus-visible, textarea:focus-visible, select:focus-visible, [role="combobox"]:focus-visible { outline: none; }
 button, [role="button"], a { -webkit-tap-highlight-color: transparent; }
+
+/* Cards: every filled, rounded surface gets the same hairline edge. It sits in the components
+   layer, so a ring or shadow utility on the element (selected, focused) still wins. */
+@layer components {
+  :where(.bg-surface-2):where(.rounded-xl, .rounded-2xl) { box-shadow: inset 0 0 0 1px var(--border); }
+}
+
+/* App frame: the content sheet is an edged panel with a faint brand light from the top. */
+@layer components {
+  main { box-shadow: inset 0 0 0 1px var(--border); background-image: radial-gradient(70% 320px at 50% 0, color-mix(in srgb, var(--brand) 7%, transparent), transparent); }
+}
 
 /* Quiet scrollbars */
 * { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }

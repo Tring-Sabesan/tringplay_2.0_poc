@@ -26,11 +26,11 @@ const useRoute = () => {
   return { pathname, parts, clientId, module: clientId ? parts[2] ?? 'overview' : undefined }
 }
 
-const Mark = () => <div className="grid size-[26px] place-items-center rounded-[7px] bg-brand text-brand-fg"><Play className="size-3 fill-current" strokeWidth={1.75} /></div>
+const Mark = () => <div className="grid size-[26px] place-items-center rounded-md bg-brand text-brand-fg"><Play className="size-3 fill-current" strokeWidth={1.75} /></div>
 
 function NavItem({ to, label, icon: Icon, collapsed, onNavigate, badge, newTab }: { to: string; label: string; icon: React.ComponentType<{ className?: string }>; collapsed: boolean; onNavigate?: () => void; badge?: number; newTab?: boolean }) {
   const { pathname } = useLocation()
-  const cls = (isActive: boolean) => cn('group relative flex h-8 items-center rounded-md text-sm font-medium transition-colors duration-150 ease-[var(--ease)]', collapsed ? 'w-8 justify-center' : 'gap-2.5 px-2.5', isActive ? 'bg-surface-3 text-fg' : 'text-muted hover:bg-[#17171A] hover:text-fg')
+  const cls = (isActive: boolean) => cn('group relative flex h-8 items-center rounded-md text-sm font-medium transition-colors duration-150 ease-[var(--ease)]', collapsed ? 'w-8 justify-center' : 'gap-2.5 px-2.5', isActive ? 'bg-surface-3 text-fg' : 'text-muted hover:bg-subtle hover:text-fg')
   const content = (isActive: boolean) => <><Icon className={cn('size-4 shrink-0 transition-colors', isActive ? 'text-brand' : 'text-faint')} />{!collapsed && label}{!collapsed && newTab && <ArrowUpRight aria-hidden className="ml-auto size-3.5 shrink-0 text-faint transition-colors group-hover:text-fg" />}{!collapsed && !!badge && <span className="ml-auto grid h-[18px] min-w-[18px] place-items-center rounded-full bg-danger-tint px-1.5 text-[11px] font-semibold text-danger-fg">{badge}</span>}</>
   // The visual builder is a workspace of its own, so it opens in a new browser tab.
   const link = newTab
@@ -54,7 +54,7 @@ function Sidebar({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: (
   return (
     <nav className="flex h-full flex-col gap-5 overflow-y-auto px-2.5 pb-5 pt-2" aria-label="Primary">
       {clientId && client && !collapsed && (
-        <Link to="/clients" onClick={onNavigate} className="flex items-center gap-2.5 rounded-lg p-2 transition-colors hover:bg-[#17171A]">
+        <Link to="/clients" onClick={onNavigate} className="flex items-center gap-2.5 rounded-lg p-2 transition-colors hover:bg-subtle">
           <ClientAvatar size={32} name={client.name} color={client.color} logo={client.logo} />
           <div className="min-w-0 flex-1 leading-tight"><div className="truncate text-sm font-semibold">{client.name}</div><div className="mt-0.5 truncate text-xs text-faint">{client.category}</div></div>
           <ChevronsUpDown className="size-3.5 text-faint" />
@@ -70,7 +70,7 @@ function Sidebar({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: (
       ))}
       <div className="flex-1" />
       {clientId && errors.length > 0 && !collapsed && (
-        <button onClick={() => { navigate(`/c/${clientId}/overview`); onNavigate?.() }} className="rounded-[10px] bg-surface p-3.5 text-left transition-colors hover:bg-surface-2">
+        <button onClick={() => { navigate(`/c/${clientId}/overview`); onNavigate?.() }} className="rounded-lg bg-surface p-3.5 text-left transition-colors hover:bg-surface-2">
           <div className="text-[13px] font-medium">Needs attention</div>
           <div className="mt-1 text-xs text-danger-fg">{errors.length} required {errors.length === 1 ? 'field' : 'fields'} to complete</div>
         </button>
@@ -91,13 +91,13 @@ function Breadcrumbs() {
   const { data: clients = [] } = useQuery({ queryKey: ['clients'], queryFn: clientService.list })
   const client = clients.find((c) => c.id === clientId)
   const pretty = (s: string) => (s === 'json' ? 'JSON' : s).replace(/-/g, ' ').replace(/^./, (m) => m.toUpperCase())
-  const sep = <span className="text-[#3A3A41]">/</span>
+  const sep = <span className="text-faint/50">/</span>
   if (clientId) {
     return (
       <div className="flex min-w-0 overflow-hidden text-sm">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button aria-label="Selected client" className="flex min-w-0 items-center gap-2 rounded-md px-2 py-1 font-medium text-fg outline-none transition-colors hover:bg-[#17171A] data-[state=open]:bg-[#17171A]">
+              <button aria-label="Selected client" className="flex min-w-0 items-center gap-2 rounded-md px-2 py-1 font-medium text-fg outline-none transition-colors hover:bg-subtle data-[state=open]:bg-subtle">
                 {client && <ClientAvatar size={18} name={client.name} color={client.color} logo={client.logo} />}<span className="min-w-0 max-w-40 truncate max-lg:hidden">{client?.name ?? clientId}</span><ChevronDown className="size-3.5 text-faint" />
               </button>
             </DropdownMenuTrigger>
@@ -123,8 +123,8 @@ function FocusCrumb({ clientId }: { clientId: string }) {
   const { data: client } = useQuery({ queryKey: ['client', clientId], queryFn: () => clientService.get(clientId) })
   return (
     <div className="flex min-w-0 items-center gap-2 text-sm">
-      <Link to={`/c/${clientId}/overview`} aria-label="Back to overview" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1 text-muted transition-colors hover:bg-[#17171A] hover:text-fg"><ArrowLeft className="size-3.5" /><span className="hidden sm:inline">Back to overview</span></Link>
-      <span className="text-[#3A3A41]">/</span>
+      <Link to={`/c/${clientId}/overview`} aria-label="Back to overview" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1 text-muted transition-colors hover:bg-subtle hover:text-fg"><ArrowLeft className="size-3.5" /><span className="hidden sm:inline">Back to overview</span></Link>
+      <span className="text-faint/50">/</span>
       <span className="min-w-0 truncate font-medium text-fg">{client?.name ?? clientId}<span className="hidden md:inline"> · Visual Builder</span></span>
     </div>
   )
@@ -133,8 +133,8 @@ function FocusCrumb({ clientId }: { clientId: string }) {
 function TemplateCrumb() {
   return (
     <div className="flex min-w-0 items-center gap-2 text-sm">
-      <Link to="/templates" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1 text-muted transition-colors hover:bg-[#17171A] hover:text-fg"><ArrowLeft className="size-3.5" />Templates</Link>
-      <span className="text-[#3A3A41]">/</span>
+      <Link to="/templates" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1 text-muted transition-colors hover:bg-subtle hover:text-fg"><ArrowLeft className="size-3.5" />Templates</Link>
+      <span className="text-faint/50">/</span>
       <span className="min-w-0 truncate font-medium text-fg">Template Builder</span>
     </div>
   )
@@ -183,7 +183,7 @@ export function AppShell() {
       <div className="flex h-screen flex-col bg-bg">
         <header className="relative z-20 flex min-h-14 shrink-0 items-center gap-4 px-4 py-2.5">
           {!focus && <Button variant="ghost" size="icon" aria-label="Open menu" onClick={() => setDrawer(true)} className="lg:hidden"><Menu /></Button>}
-          <Link to="/dashboard" aria-label="TringPlay Studio home" className="flex shrink-0 items-center"><span className="sm:hidden"><Mark /></span><span className="hidden items-center gap-2 sm:flex"><img src="/tringplay-logo.svg" alt="TringPlay" className="h-[36px] w-auto" /></span></Link>
+          <Link to="/dashboard" aria-label="TringPlay Studio home" className="flex shrink-0 items-center"><span className="sm:hidden"><Mark /></span><span className="hidden items-center gap-2 sm:flex"><img src="/tringplay-logo.svg" alt="TringPlay" className="h-9 w-auto" /></span></Link>
           <div className="min-w-0 flex-1">{templateBuilder ? <TemplateCrumb /> : focus && clientId ? <FocusCrumb clientId={clientId} /> : <Breadcrumbs />}</div>
           <Tooltip content="Search or jump to… (⌘K)"><Button variant="ghost" size="icon" aria-label="Search" onClick={() => setPalette(true)}><Search /></Button></Tooltip>
           {clientId && <ClientActions clientId={clientId} showIssues={focus} />}

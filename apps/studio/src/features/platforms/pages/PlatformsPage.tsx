@@ -73,7 +73,7 @@ export default function PlatformsPage() {
                   const control = <Control f={f} value={value} onChange={(v) => setOverride(def.id, f.key, v)} />
                   const toggle = f.type === 'boolean'
                   return (
-                    <div key={f.key} className={cn('flex flex-col gap-2 rounded-xl bg-surface-2 p-4 ring-1', overridden ? 'ring-brand/50' : 'ring-transparent')}>
+                    <div key={f.key} className={cn('flex flex-col gap-2 rounded-xl bg-surface-2 p-4 ring-1', overridden ? 'ring-brand/50' : 'ring-border')}>
                       <div className="flex items-start gap-3">
                         <span className="min-w-0 flex-1 text-sm font-medium">{f.label}</span>
                         {toggle && control}

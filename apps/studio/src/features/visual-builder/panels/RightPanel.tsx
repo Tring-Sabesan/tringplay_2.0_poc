@@ -190,7 +190,7 @@ export function RightPanel() {
   useBuilderStore((s) => s.config) // re-render when titles change
   return (
     <div className="flex min-h-full flex-col">
-      <div className="sticky top-0 z-10 flex min-h-14 items-center justify-between bg-surface-2/90 px-4 py-2 backdrop-blur">
+      <div className="sticky top-0 z-10 flex min-h-14 items-center justify-between bg-surface-2/90 px-4 py-2 shadow-[inset_0_0_0_1px_var(--border)] backdrop-blur">
         <div className="min-w-0"><div className="text-xs text-faint">{selection ? 'Properties' : 'Page'}</div><div className="truncate text-[15px] font-semibold">{titleFor()}</div></div>
         {selection && <Button variant="ghost" size="icon-sm" aria-label="Clear selection" onClick={() => useBuilderStore.getState().select(null)}><X /></Button>}
       </div>

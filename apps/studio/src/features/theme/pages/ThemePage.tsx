@@ -41,7 +41,7 @@ function Swatch({ p, active, onApply, onRemove }: { p: ThemePreset; active: bool
   const t = p.theme
   return (
     <div className="group relative">
-      <button onClick={onApply} aria-pressed={active} className={cn('w-full overflow-hidden rounded-[10px] bg-surface-2 text-left transition-[background-color,box-shadow] duration-150 active:scale-[.98]', active ? 'shadow-[0_0_0_1.5px_var(--brand)]' : 'hover:bg-surface-3')}>
+      <button onClick={onApply} aria-pressed={active} className={cn('w-full overflow-hidden rounded-lg bg-surface-2 text-left transition-[background-color,box-shadow] duration-150 active:scale-[.98]', active ? 'shadow-[0_0_0_1.5px_var(--brand)]' : 'hover:bg-surface-3')}>
         <div className="flex h-9 items-end gap-1 p-1.5" style={{ background: t.background ?? '#0b0b10' }}>
           <i className="h-full w-3 rounded-sm" style={{ background: t.primary }} /><i className="h-2/3 w-6 rounded-sm" style={{ background: t.surface ?? '#16161d' }} /><i className="h-1/3 w-4 rounded-sm" style={{ background: t.text ?? '#fff', opacity: 0.8 }} />
         </div>

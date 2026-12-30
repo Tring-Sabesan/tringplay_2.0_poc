@@ -16,7 +16,7 @@ export function ConfirmHost() {
     <A.Root open={!!opts} onOpenChange={(o) => !o && close(false)}>
       <A.Portal>
         <A.Overlay className="fixed inset-0 z-[90] bg-black/50 backdrop-blur-[2px] data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
-        <A.Content className="fixed left-1/2 top-1/2 z-[90] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-xl bg-surface p-5 shadow-pop outline-none duration-200 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95">
+        <A.Content className="fixed left-1/2 top-1/2 z-[90] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-surface p-5 shadow-pop outline-none duration-200 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95">
           <A.Title className="text-sm font-semibold">{opts?.title}</A.Title>
           <A.Description className="mt-1.5 whitespace-pre-line text-[13px] text-muted">{opts?.description}</A.Description>
           <div className="mt-5 flex justify-end gap-2">

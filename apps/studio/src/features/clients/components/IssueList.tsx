@@ -24,7 +24,7 @@ export function IssueList({ issues, className }: { issues: Issue[]; className?: 
             {mod && clientId && <span className="inline-flex items-center gap-1 text-[13px] font-medium text-brand">Fix<ArrowRight className="size-3.5" /></span>}
           </>
         )
-        const cls = cn('flex items-center gap-3.5 rounded-[10px] px-4 py-3 text-fg', err ? 'bg-danger-tint' : 'bg-warning-tint')
+        const cls = cn('flex items-center gap-3.5 rounded-lg px-4 py-3 text-fg', err ? 'bg-danger-tint' : 'bg-warning-tint')
         return <li key={n}>{mod && clientId ? <Link to={`/c/${clientId}/${mod.slug}`} className={cn(cls, 'transition-opacity hover:opacity-90')}>{body}</Link> : <div className={cls}>{body}</div>}</li>
       })}
     </ul>

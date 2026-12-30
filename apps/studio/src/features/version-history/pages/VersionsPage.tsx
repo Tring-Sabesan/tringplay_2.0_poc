@@ -98,9 +98,9 @@ export default function VersionsPage() {
             return (
               <li key={v.id} className="relative pb-3.5 pl-7 last:pb-0">
                 {i < versions.length - 1 && <span className="absolute bottom-[-14px] left-[7px] top-[26px] w-0.5 bg-surface-3" />}
-                <span className={cn('absolute left-[2px] top-[18px] size-3 rounded-full ring-4 ring-surface', v.status === 'published' ? 'bg-success' : v.status === 'draft' ? 'bg-brand' : 'bg-[#3A3A41]')} />
+                <span className={cn('absolute left-[2px] top-[18px] size-3 rounded-full ring-4 ring-surface', v.status === 'published' ? 'bg-success' : v.status === 'draft' ? 'bg-brand' : 'bg-control')} />
                 <div className={cn('flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors', on ? 'bg-brand-tint' : 'hover:bg-surface-2')}>
-                  <button role="checkbox" aria-checked={on} aria-label={`Select v${v.number}`} onClick={() => togglePick(v.number)} className={cn('grid size-4 shrink-0 place-items-center rounded transition-colors', on ? 'bg-brand text-brand-fg' : 'bg-surface-3 hover:bg-[#2A2A30]')}>{on && <Check className="size-3" strokeWidth={3} />}</button>
+                  <button role="checkbox" aria-checked={on} aria-label={`Select v${v.number}`} onClick={() => togglePick(v.number)} className={cn('grid size-4 shrink-0 place-items-center rounded transition-colors', on ? 'bg-brand text-brand-fg' : 'bg-surface-3 hover:bg-control')}>{on && <Check className="size-3" strokeWidth={3} />}</button>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-[15px] font-semibold tabular-nums">v{v.number}</span>
@@ -118,7 +118,7 @@ export default function VersionsPage() {
                 </div>
               </li>)
           })}</ol>
-          <p className="mt-6 max-w-3xl rounded-[10px] bg-surface-2 px-4 py-3.5 text-[13px] text-muted">Rolling back creates a new version from an older one. Nothing is deleted, and nothing live changes until you publish.</p>
+          <p className="mt-6 max-w-3xl rounded-lg bg-surface-2 px-4 py-3.5 text-[13px] text-muted">Rolling back creates a new version from an older one. Nothing is deleted, and nothing live changes until you publish.</p>
         </section>)}
 
       {modal?.kind === 'json' && <Modal size="lg" title={`Configuration v${modal.v.number}`} onClose={() => setModal(null)}><JsonBlock className="max-h-[60vh] rounded-xl bg-[#0D0D0F]" text={JSON.stringify(generateJson(modal.v.config), null, 2)} /></Modal>}
