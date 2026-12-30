@@ -32,15 +32,21 @@ function readJson(file: string): unknown {
 export function loadShowcaseClients(): ClientConfig[] {
   const clientsDir = path.join(repoRoot(), "clients");
   const configs: ClientConfig[] = [];
-  for (const entry of fs.readdirSync(clientsDir, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
+  const dirs = [
+    path.join(repoRoot(), "config/app-config"),
+    ...fs
+      .readdirSync(clientsDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => path.join(clientsDir, entry.name)),
+  ];
+  for (const dir of dirs) {
     try {
       const raw = Object.fromEntries(
-        FILES.map((name) => [name, readJson(path.join(clientsDir, entry.name, `${name}.json`))]),
+        FILES.map((name) => [name, readJson(path.join(dir, `${name}.json`))]),
       );
       configs.push(clientConfigSchema.parse(raw));
     } catch (error) {
-      console.warn(`Design showcase: skipped clients/${entry.name}`, error);
+      console.warn(`Design showcase: skipped ${dir}`, error);
     }
   }
   return configs.sort((a, b) => a.client.id.localeCompare(b.client.id));

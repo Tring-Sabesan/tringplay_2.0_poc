@@ -8,7 +8,7 @@ import type { Template, TemplateSeed } from '../types'
 const CATEGORY: Record<string, Category> = { 'client-c': 'Kids', 'client-d': 'Sports', 'client-e': 'Movies', 'client-f': 'News' }
 
 /** The template's own name, describing its look; a client added later falls back to its brand name. */
-const NAME: Record<string, string> = { 'client-a': 'Classic', 'client-b': 'Spotlight', 'client-c': 'Playhouse', 'client-d': 'Arena', 'client-e': 'Marquee', 'client-f': 'Newsroom' }
+const NAME: Record<string, string> = { 'app-config': 'Classic', 'client-b': 'Spotlight', 'client-c': 'Playhouse', 'client-d': 'Arena', 'client-e': 'Marquee', 'client-f': 'Newsroom' }
 
 const HERO: Record<string, HeroVariant> = { cinematic: 'full', 'fade-left': 'split', thumbnails: 'carousel', peek: 'carousel', editorial: 'minimal', tilt: 'split' }
 const px = (rem: string | undefined) => (rem?.endsWith('rem') ? Math.round(parseFloat(rem) * 16) : undefined)

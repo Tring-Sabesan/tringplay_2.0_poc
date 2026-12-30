@@ -1,18 +1,25 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { DEFAULT_CLIENT_ID } from "@tringplay/constants";
 import { clientConfigSchema, type ClientConfig } from "@tringplay/schemas";
 
 export const ROOT = path.resolve(import.meta.dirname, "../..");
 export const CLIENTS_DIR = path.join(ROOT, "clients");
+/** The common configuration lives in config/app-config; every other client in clients/<id>. */
+export const clientDir = (id: string) =>
+  id === DEFAULT_CLIENT_ID
+    ? path.join(ROOT, "config", DEFAULT_CLIENT_ID)
+    : path.join(CLIENTS_DIR, id);
 const FILES = ["content", "template", "features", "providers", "theme", "navigation"] as const;
 
 export function listClientIds(): string[] {
-  return fs
+  const clients = fs
     .readdirSync(CLIENTS_DIR, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .map((d) => d.name)
     .sort();
+  return [DEFAULT_CLIENT_ID, ...clients];
 }
 
 type RawClient = Record<(typeof FILES)[number], unknown>;
@@ -22,11 +29,11 @@ function readJson(file: string): unknown {
 }
 
 export function readRawClient(id: string): RawClient {
-  const dir = path.join(CLIENTS_DIR, id);
+  const dir = clientDir(id);
   const out: Partial<RawClient> = {};
   for (const name of FILES) {
     const file = path.join(dir, `${name}.json`);
-    if (!fs.existsSync(file)) throw new Error(`clients/${id}/${name}.json is missing`);
+    if (!fs.existsSync(file)) throw new Error(`${path.relative(ROOT, file)} is missing`);
     out[name] = readJson(file);
   }
   return out as RawClient;

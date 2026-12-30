@@ -1,4 +1,4 @@
-export const DEFAULT_CLIENT_ID = "client-a";
+export const DEFAULT_CLIENT_ID = "app-config";
 
 /** Shown on any card (thumbnail) that has no image of its own. Lives in apps/web/public. */
 export const PLACEHOLDER_IMAGE = "/placeholder-card.svg";

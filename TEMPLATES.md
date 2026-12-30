@@ -75,21 +75,21 @@ Blocks (ordered, each with `enabled` / `order` / optional `feature`): `poster`, 
 
 ## 5. What each client picks
 
-|                | client-a (CineGrid) | client-b (BlueReel) | client-c (StarWave Kids)         | client-d (ArenaPlay)   |
-| -------------- | ------------------- | ------------------- | -------------------------------- | ---------------------- |
-| header         | classic             | tabs                | pills                            | bold                   |
-| card           | classic             | play                | soft                             | panel                  |
-| rail           | classic             | edge                | roomy                            | edge                   |
-| heading        | classic             | inline              | inline                           | classic                |
-| top10          | overlay             | tag                 | tag                              | overlay                |
-| footer         | classic             | filled              | filled                           | filled                 |
-| hero look      | classic             | classic             | playful                          | classic                |
-| background     | classic             | classic             | aurora                           | classic                |
-| hero layout    | cinematic           | thumbnails          | peek                             | fade-left              |
-| details layout | cinematic           | cinematic           | cinematic                        | split                  |
-| theme          | default             | blue, Jakarta       | indigo + coral, Nunito / Fredoka | lime on black, Jakarta |
+|                | app-config (CineGrid) | client-b (BlueReel) | client-c (StarWave Kids)         | client-d (ArenaPlay)   |
+| -------------- | --------------------- | ------------------- | -------------------------------- | ---------------------- |
+| header         | classic               | tabs                | pills                            | bold                   |
+| card           | classic               | play                | soft                             | panel                  |
+| rail           | classic               | edge                | roomy                            | edge                   |
+| heading        | classic               | inline              | inline                           | classic                |
+| top10          | overlay               | tag                 | tag                              | overlay                |
+| footer         | classic               | filled              | filled                           | filled                 |
+| hero look      | classic               | classic             | playful                          | classic                |
+| background     | classic               | classic             | aurora                           | classic                |
+| hero layout    | cinematic             | thumbnails          | peek                             | fade-left              |
+| details layout | cinematic             | cinematic           | cinematic                        | split                  |
+| theme          | default               | blue, Jakarta       | indigo + coral, Nunito / Fredoka | lime on black, Jakarta |
 
-client-a has no `ui` block, so it uses every default.
+app-config has no `ui` block, so it uses every default.
 
 ## 6. Switching a client
 
@@ -103,4 +103,4 @@ Run `pnpm dev` and open `/design-showcase`. It renders every keyword and layout 
 
 ## Section displays and ad tone (template only)
 
-`sections[].display` (or a variant's `display`): `mosaic` on a `rail` (one big tile, its `label` as the tag, beside four small ones), `list` on a `top10` (two-column ranked list with an optional per-item `trend` in content), `wave` on a `podcast-square` (audio cards with a waveform), `portrait` on a `rail` (vertical 2:3 poster cards, narrower columns; used by client-a). `tone: "solid"` on an `ad` draws a block of the primary colour with big type and a button. Example: client-e.
+`sections[].display` (or a variant's `display`): `mosaic` on a `rail` (one big tile, its `label` as the tag, beside four small ones), `list` on a `top10` (two-column ranked list with an optional per-item `trend` in content), `wave` on a `podcast-square` (audio cards with a waveform), `portrait` on a `rail` (vertical 2:3 poster cards, narrower columns; used by app-config). `tone: "solid"` on an `ad` draws a block of the primary colour with big type and a button. Example: client-e.

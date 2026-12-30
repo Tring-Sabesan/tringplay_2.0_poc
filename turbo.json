@@ -9,14 +9,14 @@
     "build": {
       "dependsOn": ["^build"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"],
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/clients/**"]
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/clients/**", "$TURBO_ROOT$/config/app-config/**"]
     },
     "typecheck": {
       "dependsOn": ["^typecheck"],
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/clients/**"]
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/clients/**", "$TURBO_ROOT$/config/app-config/**"]
     },
     "lint": {
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/clients/**"]
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/clients/**", "$TURBO_ROOT$/config/app-config/**"]
     },
     "lint:fix": {
       "cache": false

@@ -2,7 +2,7 @@
 // so nothing is loaded from here; the empty registries just mean "no feature or provider modules".
 import { sampleClientRaw } from '../clients'
 
-export const CLIENT_ID = 'client-a'
+export const CLIENT_ID = 'app-config'
 export const clientRaw = sampleClientRaw()
 type ModuleLoader = () => Promise<{ MODULE_ID: string }>
 export const featureRegistry: Record<string, ModuleLoader> = {}

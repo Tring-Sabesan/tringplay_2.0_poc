@@ -9,7 +9,7 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--brand)_82%,white),var(--brand))] text-brand-fg shadow-[inset_0_1px_0_rgb(255_255_255/.45),0_0_0_1px_color-mix(in_srgb,var(--brand)_80%,black),0_4px_14px_-4px_color-mix(in_srgb,var(--brand)_60%,transparent)] hover:brightness-110',
+        primary: 'bg-brand font-semibold text-brand-fg shadow-[0_1px_2px_rgb(0_0_0/.16)] hover:bg-brand-hover',
         secondary: 'bg-surface text-fg shadow-[inset_0_0_0_1px_var(--border-strong),0_1px_2px_rgb(0_0_0/.2)] hover:bg-surface-3',
         ghost: 'text-muted hover:bg-surface-3 hover:text-fg',
         danger: 'bg-danger-tint text-danger-fg hover:bg-[color-mix(in_srgb,var(--danger-tint)_82%,var(--danger))]',

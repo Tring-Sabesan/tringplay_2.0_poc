@@ -184,7 +184,7 @@ function Content({
         </>
       );
     case "client": {
-      // `client-a` is the home page; `client-a:video` / `:live` / `:podcast` is that client's details page.
+      // `app-config` is the home page; `app-config:video` / `:live` / `:podcast` is that client's details page.
       const [clientId, page = "home"] = variant.split(":");
       const target = clients.find((c) => c.client.id === clientId);
       if (!target) notFound();
@@ -247,7 +247,7 @@ export function PreviewPage({
   /** Every sample client, parsed with the production schema (the host decides where they come from). */
   clients: ClientConfig[];
 }>) {
-  const base = clients.find((c) => c.client.id === "client-a") ?? clients[0];
+  const base = clients.find((c) => c.client.id === "app-config") ?? clients[0];
   if (!base) notFound();
 
   const uiKey = UI_KIND[kind];

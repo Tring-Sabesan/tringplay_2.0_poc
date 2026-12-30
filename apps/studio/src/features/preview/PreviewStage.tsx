@@ -43,7 +43,7 @@ interface Props {
   selection?: Selection
   onSelect?: (s: Selection) => void
   onEditText?: (s: Selection, v: string) => void
-  /** The sample client whose posters, titles and sections fill the Preview (the client's chosen template; client-a otherwise). */
+  /** The sample client whose posters, titles and sections fill the Preview (the client's chosen template; app-config otherwise). */
   templateClientId?: string
   className?: string
   leading?: React.ReactNode
@@ -66,7 +66,7 @@ export function PreviewStage({ config, page, onPageChange, selection, onSelect, 
   }
   const body = (isFull: boolean) =>
     mode === 'preview' ? (
-      <ComposeFrame config={config} page={page} width={device} selection={selection ?? null} onSelect={isFull ? undefined : onSelect} content={templateClientId ?? 'client-a'} reloadKey={reload} />
+      <ComposeFrame config={config} page={page} width={device} selection={selection ?? null} onSelect={isFull ? undefined : onSelect} content={templateClientId ?? 'app-config'} reloadKey={reload} />
     ) : (
       <LivePreviewFrame config={config} page={page} width={device} reloadKey={reload} />
     )

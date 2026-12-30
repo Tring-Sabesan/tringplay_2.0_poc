@@ -96,7 +96,7 @@ const DESCRIPTION: Record<string, string> = {
 };
 
 const DEFAULT_THEME_NAME: Record<string, string> = {
-  "client-a": "Default",
+  "app-config": "Default",
   "client-b": "Blue",
   "client-c": "Indigo + Coral",
   "client-d": "Lime on Black",

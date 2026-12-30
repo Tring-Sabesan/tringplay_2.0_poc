@@ -15,7 +15,7 @@ import {
 import { clientConfigSchema } from "@tringplay/schemas";
 
 const readJson = (file: string): unknown =>
-  JSON.parse(fs.readFileSync(`clients/client-a/${file}.json`, "utf8"));
+  JSON.parse(fs.readFileSync(`config/app-config/${file}.json`, "utf8"));
 const base = clientConfigSchema.parse(
   Object.fromEntries(
     ["content", "template", "features", "providers", "theme", "navigation"].map((n) => [

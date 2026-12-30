@@ -9,7 +9,6 @@
   },
   "scripts": {
     "dev": "pnpm generate:registries && turbo run dev --filter=@tringplay/web",
-    "dev:a": "pnpm generate:registries client-a && turbo run dev --filter=@tringplay/web",
     "dev:b": "pnpm generate:registries client-b && turbo run dev --filter=@tringplay/web",
     "dev:c": "pnpm generate:registries client-c && turbo run dev --filter=@tringplay/web",
     "dev:d": "pnpm generate:registries client-d && turbo run dev --filter=@tringplay/web",
